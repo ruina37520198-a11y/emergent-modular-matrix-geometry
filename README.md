@@ -1,6 +1,9 @@
 # Emergent Modular Matrix Geometry (Part III-A: Papers XXI-XXV)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25695695.svg)](https://doi.org/10.5281/zenodo.25695695)
+
 **Author:** ruina37520198-a11y (Independent Researcher, Taiwan) | **ORCID:** [0009-0005-2916-6121](https://orcid.org/0009-0005-2916-6121)  
+**Zenodo Archive:** Concept DOI [`10.5281/zenodo.25695695`](https://doi.org/10.5281/zenodo.25695695) (always resolves to latest release; `v1.0.0` Part III-A DOI [`10.5281/zenodo.25695696`](https://doi.org/10.5281/zenodo.25695696))  
 **Part I Archive:** [causal-diamond-fuzzy-horizon-qg](https://github.com/ruina37520198-a11y/causal-diamond-fuzzy-horizon-qg) | Zenodo Concept DOI [`10.5281/zenodo.25288742`](https://doi.org/10.5281/zenodo.25288742)  
 **Part II Archive:** [matrix-spectral-action-unification](https://github.com/ruina37520198-a11y/matrix-spectral-action-unification) | Zenodo Concept DOI [`10.5281/zenodo.25442972`](https://doi.org/10.5281/zenodo.25442972)  
 **Series Scope:** Part III-A Initial Public Release (Papers XXI-XXV, `v1.0.0`) — 5 arXiv-formatted preprints (**160 pages total**) + 15 self-contained deterministic Python verification scripts (`papers/*/anc/`)  
