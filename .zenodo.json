@@ -1,0 +1,45 @@
+{
+  "title": "Emergent Modular Matrix Geometry: Modular Registers, No-Go H-J, Positivity-Conditioned Action Ranking, and Matrix Crystals (Part III-A: Papers XXI-XXV) and Deterministic Verification Suites",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-28",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "ruina37520198-a11y",
+      "affiliation": "Independent Researcher, Taiwan",
+      "orcid": "0009-0005-2916-6121"
+    }
+  ],
+  "description": "Initial public archival release of Part III-A (Papers XXI-XXV, 160 pages total) of an arXiv-formatted mathematical physics preprint series and 15 self-contained deterministic Python verification scripts, continuing Part I (Papers I-X, doi:10.5281/zenodo.25288742) and Part II (Papers XI-XX, doi:10.5281/zenodo.25442972). Contents: Paper XXI (31 pp.) realizes Barrett finite real spectral triples on finite quantum registers with Tomita-Takesaki modular flow, proving single-factor rigidity (k=0), KO-dimension-6 even-rank constraints (k = 2 mod 4), the CCvS entropic cutoff ghost pole (z_+ = 71.9725), and 4D biharmonic spherical condensation; Paper XXII (25 pp.) proves flat-spectrum collapse for unconstrained 8-matrix chiral actions (No-Go H) and extensive Spin(4) / Ramgoolam fuzzy-S^3 chiral zero-mode obstructions (generalized No-Go I), alongside KO-6 mass-hierarchy factorization, fixed-Nc_F scans, and beta=100,200,400 finite-chain Euclidean HMC; Paper XXIII (31 pp., 7,909 checks) proves coincident-brane chiral repulsion (No-Go J), characterizes the local Umegaki relative-entropy stabilization window on S^2_4 (critical L=2 crossing c_F = 0.27728), derives exact Wigner-6j Daleckii-Krein fuzzy-sphere tachyon mechanics (baseline N=5,7,9 and fixed-Nc_F scans), and establishes fixed-background Dirac propagation fronts and commutator bounds; Paper XXIV (37 pp., 53,778 checks) separates formal non-real-structure spectator C^k internal fluctuations from the faithful order-zero bimodule M_k(C) (J_F = dagger, reproducing No-Go J identically), analyzes tracial-reservoir reparametrization lambda_ent = M/beta with finite-M preference reversal, proves K^2 = (-1)^(N-1)I and exact O(2) crystal reduction, tests parameter-dependent fixed-lambda_F and 8-chain HMC Higgs susceptibility self-consistency (<= 1.18 sigma), and evaluates matter-ansatz radius-normalized arrival shifts (-0.19% to +2.13%); and Paper XXV (36 pp., 326,024 checks) proves positivity-conditioned unnormalized-action ranking of k=2 over k=6 in Cl_12 (16x = 2^(6-2) multiplicity at baseline N=2..5, Lambda_ref^2=1, reversing at N=364 where S_bare < 0), certifies 31 full-4N^2 Hessians through N=36 (27 strict minima, 4 saddles), maps O(2)-reduced tapered multi-sheet dome cascades through N=112 (plus fixed-lambda_F=3 checks at N=12,22,48), characterizes the species-locking coupling schedule (S^4_inf giving 1/(e(e-2)) = 0.5122 at X_* = 1), and derives the general-p counterterm law Xi_b^(f1,p)(d) = d^3/((d-2)(d+2)(d+p)). Manuscripts are licensed under CC BY 4.0; ancillary verification code under papers/*/anc/ is licensed under the MIT License.",
+  "keywords": [
+    "quantum gravity",
+    "spectral action",
+    "noncommutative geometry",
+    "Barrett matrix geometry",
+    "emergent spacetime",
+    "Tomita-Takesaki modular flow",
+    "fuzzy sphere",
+    "matrix models",
+    "Wigner 6j symbol",
+    "hybrid Monte Carlo",
+    "species scale",
+    "reproducible mathematical physics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25288742",
+      "relation": "continues",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25442972",
+      "relation": "continues",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Generative AI disclosure: Language models from OpenAI, Anthropic, and Google were used to assist with mathematical derivations, symbolic and numerical verification scripting, literature cross-checking, and manuscript preparation. Every numerical claim, symbolic identity, and certificate is independently reproducible via deterministic scripts in papers/*/anc/. The author assumes full responsibility for all content."
+}

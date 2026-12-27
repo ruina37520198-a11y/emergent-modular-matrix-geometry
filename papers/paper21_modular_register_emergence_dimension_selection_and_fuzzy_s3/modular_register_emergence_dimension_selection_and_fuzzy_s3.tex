@@ -1,0 +1,886 @@
+\pdfoutput=1
+\ifdefined\XeTeXversion\pdfoutput=0\relax\fi
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\ifdefined\XeTeXversion\else\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+
+\numberwithin{equation}{section}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{observation}[theorem]{Numerical Observation}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\GNS}{\mathrm{GNS}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\CCvS}{\mathrm{CCvS}}
+
+\newcommand{\AuthorName}{ruina37520198-a11y}
+\newcommand{\AuthorAffiliation}{Independent Researcher, Taiwan}
+
+\hypersetup{
+  pdftitle={Modular-Register Realization of Barrett Spectral Geometry: Single-Factor Rigidity, Bott-Periodic Dimension Constraints, the Entropic Ghost Obstruction, and Chiral Spherical Condensation},
+  pdfauthor={ruina37520198-a11y}
+}
+
+\title{\large\bfseries Modular-Register Realization of Barrett Spectral Geometry:\\[3pt]
+Single-Factor Rigidity, Bott-Periodic Dimension Constraints,\\[3pt]
+the Entropic Ghost Obstruction, and Chiral Spherical Condensation\\[8pt]
+\normalsize\mdseries Part~III-A, Proof Module~1 (Paper~XXI) of the Entire-Function Spectral Action Program}
+
+\author{\normalsize \AuthorName\\[3pt]\small\emph{\AuthorAffiliation}\\[2pt]\small\href{https://orcid.org/0009-0005-2916-6121}{ORCID: 0009-0005-2916-6121}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Which aspects of spectral geometry follow from faithful states on $M_N(\mathbb{C})$ and a Clifford register? Modular generators give $J$-odd commutators and $J$-even anticommutators satisfying Connes' first-order condition. On the bare GNS bimodule, first-order operators of definite $J$-parity reduce to a single matrix. States differing on its commutant are infinitely far apart, and positive density overlap gives continuum spectral dimension one. Steering with a two-qubit register realizes a normalized Barrett family and an eight-matrix Lorentzian Krein operator. For a KO-dimension~$6$ internal triple with $D_F\ne 0$, the Euclidean $(2k,0)$ chiral Pfaffian criterion and the Lorentzian Krein Weyl criterion each select $k\equiv 2\pmod 4$ within their respective signatures. Chamseddine, Connes and van Suijlekom~\cite{CCvS2019} established the entropy cutoff's Laplace representation, dual series and strict positivity of its density. We give an elementary alternative positivity proof and a 50-digit series check. Applying Paper~XX's Level~1 obstruction to this cutoff proves a positive real spin-$2$ zero. Numerically the corresponding ghost pole has $z_+=71.9725$ and residue $-3.4661$. In the imposed commutator sector, commuting equilibrium supports have zero four-dimensional volume for every positive regulator and empty interior in the unregulated problem. The round three-sphere is stationary at the unregulated virial radius. Twenty starts per parameter point at $N=6,8$ reveal commuting, reducible and irreducible stationary configurations, with multiple basins even at small regulator.
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% ===========================================================================
+\section{Introduction and causal-diamond benchmarks}
+\label{sec:intro}
+
+Part~I of this series (Papers~I--X~\cite{I,VII,VIII}) studied fuzzy horizons and area-deficit observables on four-dimensional Lorentzian causal diamonds $\mathcal D(p,q)=J^+(p)\cap J^-(q)$. Its benchmarks include the matter-coupled focusing inequalities of Paper~VII~\cite{VII} and the Einstein-frame conformal restoration of Paper~VIII~\cite{VIII}. Part~II (Papers~XI--XX~\cite{XII,XIII,XV,XVII,XX}) coupled finite Barrett matrix geometries~\cite{Barrett2015} to a $96$-dimensional Pati--Salam matter triple of KO-dimension~$6$. Related approaches include the polynomial ensembles of Barrett and Glaser~\cite{BarrettGlaser2016}, the phase-transition analysis of Khalkhali and Pagliaroli~\cite{KhalkhaliPagliaroli2021} and the reconstruction of manifolds from truncations by Glaser and Stern~\cite{GlaserStern2021}. Part~II used an entire-function variant of the Chamseddine--Connes spectral action~\cite{ChamseddineConnes1997},
+\begin{equation}
+  S[D,\Psi] = \Tr\!\left(D^2 e^{\alpha D^2/\Lambda^2}\right) + \frac{1}{2}\langle J\Psi, D\Psi \rangle,
+  \label{eq:master_action}
+\end{equation}
+and established finite-$N$ convergence, Pati--Salam benchmark stability, and the continuum Spectral Unitarity Trilemma of Paper~XX~\cite{XX}.
+
+A foundational tension, however, separates Part~I from a background-independent microscopic formulation. First, causal diamonds already presuppose causal order, light cones, a time orientation, and a smooth metric; adopting them as primitive axioms risks circularity if one seeks to derive geometry from quantum degrees of freedom. Second, Papers~VII and~VIII~\cite{VII,VIII} showed that at the spectral-action conformal coupling $\xi = 1/6$, any $\xi \neq 0$ free scalar area-deficit operator on a Jordan-frame causal diamond is unbounded below ($\inf\mathrm{Spec}\,D_{\infty,b}^{(0,\xi)} = -\infty$), requiring passage to the Einstein frame with $\Omega^2(\Phi) = 1 - \kappa^2\xi|\Phi|^2 > 0$ even classically. Third, in Part~II the $(4,0)$ Clifford register and eight-matrix Barrett Dirac ansatz were postulated directly as inputs rather than motivated from operator-algebraic modular data.
+
+Motivated by Tomita--Takesaki modular theory~\cite{Araki1976,ConnesRovelli1994,Borchers1992,Wiesbrock1993,Witten2021}, by the early conceptual program of Bertozzini, Conti, and Lewkeeratiyutkul~\cite{BertozziniContiLewkeeratiyutkul2010} proposing to reconstruct spectral geometries and quantum gravity from modular theory, and by source-register modular constructions, we turn that abstract program into a computable finite-dimensional matrix framework by opening Part~III with a focused, non-circular question:
+\begin{quote}\itshape
+Starting from a finite observable algebra $\Acal = M_N(\mathbb{C})$, faithful quantum states, and Tomita--Takesaki modular operators---and adjoining an explicit $k$-qubit Clifford register and KO-dimension~$6$ matter triple as algebraic inputs without presupposing a metric or causal diamonds---which structural constraints on Barrett spectral triples, spacetime dimensionality, entropic spectral actions, and chiral matrix condensation are mathematically forced, and which remain open?
+\end{quote}
+In this inverted research hierarchy, the causal-diamond focusing inequalities of Part~I are retained as low-energy infrared benchmarks that any emergent Lorentzian spacetime must eventually satisfy, rather than as microscopic axioms.
+
+Three sections develop these results. The scripts in \texttt{anc/} check the identities and report finite-dimensional experiments.
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Modular Dirac realization and single-factor rigidity (Section~\ref{sec:modular_emergence}).}
+  On $\Acal = M_N(\mathbb{C})$ acting on its GNS bimodule $\Hcal_\GNS$, Tomita--Takesaki modular theory yields self-modular commutators $K_\omega = -\ln\Delta_\omega = [h_\omega,\cdot]$ ($J$-odd) and antisymmetrized relative modular anticommutators $A_{\sigma|\omega} = -\ln\Delta_{\sigma|\omega} + \ln\Delta_{\omega|\sigma} = \{h_\sigma - h_\omega,\cdot\}$ ($J$-even), both obeying Connes' zeroth- and first-order conditions (Theorem~\ref{thm:tomita_connes}). On the bare GNS bimodule ($k=0$), however, every $J$-definite first-order Hermitian operator collapses rigidly to a single matrix ($\dim_{\mathbb{R}} = N^2$ or $N^2-1$), forcing $d_D(\phi_1,\phi_2) = +\infty$ for any pair of states differing on $\{H\}'$ (Theorem~\ref{thm:single_factor_rigidity}(a)--(b)). This follows directly from the finite-bimodule first-order decomposition on the single-factor GNS space (Krajewski~\cite[Sec.~3.4]{Krajewski1998}, Paschke and Sitarz~\cite{PaschkeSitarz1998}, and Barrett~\cite{Barrett2015}). Conditionally on the limiting eigenvalue density, the continuum spectral dimension tends to $1$ when the overlap $I_\rho$ is positive, diverges linearly for gapped anticommutator spectra, and tends to $2\alpha+2$ at a gapless edge $\rho(v)\sim c v^\alpha$ with $I_\rho=0$ (Theorem~\ref{thm:single_factor_rigidity}(c)). Adjoining a $k$-qubit binary Clifford register $\Hcal_\reg = (\mathbb{C}^2)^{\otimes k}$ as a bimodule enlargement and steering conditional states from a single global pure entangled state $|\Psi_{SE}\rangle$ realizes a normalized modular subfamily of $(4,0)$ Barrett Dirac operators at $k=2$ with explicit finite Connes diameter bound whenever the joint commutant is trivial, together with a \emph{uniform-$J$-parity} eight-matrix Lorentzian Krein-self-adjoint modular Dirac operator $D_{\mathrm{Lor}}^{(8)}$ (Theorem~\ref{thm:steered_register}). Since steering from a full-Schmidt-rank state reaches every faithful state, the only constraint on the subfamily is trace normalization. A numerical comparison between unconstrained random Gaussian matrices and a six-generator fuzzy $S^2\times S^2$ comparator Laplacian on finite diffusion windows motivates a dynamical analysis.
+  \item \textbf{Bott-periodic dimension constraints and the CCvS entropic ghost obstruction (Section~\ref{sec:dim_and_ccvs}).}
+  With a KO-dimension~$6$ internal triple and $D_F\ne0$, the Euclidean $(2k,0)$ Pfaffian criterion and the Lorentzian Krein Weyl criterion independently select $k\equiv2\pmod4$ in their respective signature classes (Theorem~\ref{thm:dim_selection}). The smallest register has $k=2$, in keeping with the four-dimensional motivation of the internal signs~\cite{Connes2006,Barrett2007}. We specify the choice of bilinear for mixed signatures below. For the fermionic entropy cutoff, Chamseddine, Connes and van Suijlekom (CCvS)~\cite[Sec.~4]{CCvS2019} established the Laplace representation, both dual series and strict positivity of $\rho_\CCvS$. We give an elementary alternative proof and compare the series at 50-digit precision. The new application in Theorem~\ref{thm:ccvs_nogo}(c) places this cutoff in Paper~XX's Level~1 positive-density class~\cite{XX}. Its finite fourth moment forces a spin-$2$ sign change. Numerically the corresponding spacelike ghost pole is simple, at $z_+=71.9725$ with residue $-3.4661$.
+  \item \textbf{Flat spectra, equilibrium support and finite-matrix stationary points (Section~\ref{sec:fuzzy_s3}).}
+  Minimizing a strictly convex regulated or unregulated chiral single-trace potential over unrestricted Dirac eigenvalues forces a flat-squared spectrum ($D^2 = x_*\one$ or $D=0$) with zero Weyl plateau; restricting to the pure self-modular $k=2$ subspace $D_K = \sum_{\mu=1}^4 (i\gamma^\mu\gamma_5)\otimes [h_\mu,\cdot]$ enforces $\dim\ker D_K \ge 4$ and yields the exact quartic decomposition $\Tr(D_K^4) = 4\Tr(\Delta_{\mathrm{mod}}^2) + 8N\sum_{\mu<\nu}\|[h_\mu,h_\nu]\|_F^2$ (Theorem~\ref{thm:flatness_and_trD4}). On the commuting slice, strict positivity of the regulated bi-Laplacian and real analyticity imply that the equilibrium support has zero four-dimensional Lebesgue measure for $\delta>0$. For $\delta=0$ we prove empty interior and derive the virial radius of a stationary $S^3_R$ (Theorem~\ref{thm:biharmonic_s3}). Five commuting benchmarks at $N=200$ agree with the angular-average estimate. Lifting commutativity within $D_K$, we compare twenty starts at each of eight parameter points and one separately disclosed start. The lowest sampled energies occur in commuting, reducible hybrid or irreducible four-axis configurations, depending on the parameters (Numerical Observation~\ref{obs:fuzzy_phases}).
+\end{enumerate}
+
+\paragraph{Scope boundaries.}
+We separate proven algebraic/analytic theorems from finite-$N$ numerical evidence and algebraic inputs throughout. The $k$-qubit Clifford register and internal KO-dimension~$6$ matter triple are explicit algebraic inputs, not derived solely from $\Acal = M_N(\mathbb{C})$. Likewise, the inner modular automorphisms $\Delta_{\rho}^{it}$ of a single faithful state supply a thermal modular parameter in the sense of Connes--Rovelli~\cite{ConnesRovelli1994}; no dynamical relation between this flow and $D_{\mathrm{Lor}}^{(8)}$ is claimed, and physical relativistic time is not derived. Theorems~\ref{thm:tomita_connes}, \ref{thm:single_factor_rigidity}, \ref{thm:steered_register}, \ref{thm:dim_selection}, \ref{thm:ccvs_nogo}(a--b) (together with analytic root existence in~\ref{thm:ccvs_nogo}(c)), \ref{thm:flatness_and_trD4}, and~\ref{thm:biharmonic_s3} are analytic proofs confirmed by high-precision or floating-point numerical checks; the numerical simplicity and residue evaluation in Theorem~\ref{thm:ccvs_nogo}(c), the $N=200$ spherical condensation approximations, and the $N=6,8$ non-commuting minimization results (Numerical Observation~\ref{obs:fuzzy_phases}) are numerical optimization or quadrature results. Open problems are itemized in Section~\ref{sec:conclusions}.
+
+% ===========================================================================
+\section{Modular Operators, Single-Factor Rigidity and Steered Registers}
+\label{sec:modular_emergence}
+
+\subsection{Direct Tomita--Takesaki operators and Connes' first-order conditions}
+
+Let $\Acal = M_N(\mathbb{C})$ be a finite-dimensional Type~$\mathrm{I}_N$ observable algebra ($N \ge 2$). Its standard Hilbert--Schmidt GNS representation acts on $\Hcal_\GNS = M_N(\mathbb{C})$ equipped with the inner product $\langle X, Y \rangle := \Tr(X^\dagger Y)$ (antilinear in the first argument, linear in the second). Left and right multiplications are denoted by
+\begin{equation}
+  L(a) X := a X, \qquad R(b) X := X b, \qquad \pi(a) := L(a),
+  \label{eq:lr_ops}
+\end{equation}
+and the canonical anti-unitary modular conjugation is $J X := X^\dagger$. Clearly $J^2 = +\one$, $\langle JX, JY\rangle = \langle Y, X\rangle$, and the opposite representation $b^\circ := J\pi(b^\dagger)J^{-1}$ satisfies $b^\circ X = J(b^\dagger X^\dagger) = X b = R(b) X$.
+
+Any faithful state $\omega(a) = \Tr(\rho_\omega a)$ is represented by a strictly positive density matrix $\rho_\omega \in M_N(\mathbb{C})$ ($\rho_\omega > 0$, $\Tr\rho_\omega = 1$) with modular Hamiltonian $h_\omega := -\ln\rho_\omega \in \Herm(N)$ and cyclic separating GNS vector $\Omega_\omega = \rho_\omega^{1/2} \in \Hcal_\GNS$. Given two faithful states $\sigma,\omega$, the Araki relative Tomita operator $S_{\sigma|\omega} : \Hcal_\GNS \to \Hcal_\GNS$~\cite{Araki1976} is the antilinear map defined uniquely by
+\begin{equation}
+  S_{\sigma|\omega}(a \rho_\omega^{1/2}) := a^\dagger \rho_\sigma^{1/2} \qquad (\forall\, a \in M_N(\mathbb{C})).
+  \label{eq:tomita_def}
+\end{equation}
+Writing $X = a \rho_\omega^{1/2}$ gives $S_{\sigma|\omega}(X) = \rho_\omega^{-1/2} X^\dagger \rho_\sigma^{1/2}$. In the standard row-stacked matrix-unit basis $\{E_{ij}\}_{i,j=1}^N$ of $\Hcal_\GNS \cong \mathbb{C}^{N^2}$ ($\vec X_{(i-1)N+j} = X_{ij}$), the antilinear operator acts as $S_{\sigma|\omega}(\vec X) = M_S \overline{\vec X}$ (entrywise complex conjugation followed by left multiplication by a complex $N^2 \times N^2$ matrix $M_S$); its antilinear adjoint acts as $S_{\sigma|\omega}^\dagger(\vec Y) = M_S^T \overline{\vec Y}$, so the linear positive-definite relative modular operator $\Delta_{\sigma|\omega} := S_{\sigma|\omega}^\dagger S_{\sigma|\omega}$ has matrix representation $M_S^T \overline{M_S}$, and its generator is $K_{\sigma|\omega} := -\ln \Delta_{\sigma|\omega}$.
+
+Recall that Connes' real structure $J$, zeroth-order condition $[\pi(a), b^\circ] = 0$, and first-order condition $[[D,\pi(a)], b^\circ] = 0$ are the axioms of a real spectral triple~\cite{Connes1996}.
+
+\begin{theorem}[Tomita--Takesaki Generators and Connes' First-Order Conditions]
+\label{thm:tomita_connes}
+Part~(a) reviews standard finite-dimensional Tomita--Takesaki theory for faithful states $\omega,\sigma$ on $M_N(\mathbb C)$, including Araki's relative modular operator~\cite{Araki1976}. Parts~(b)--(c) identify the $J$-parities and first-order properties of the two combinations $K_\omega$ and $A_{\sigma|\omega}$ used here.
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item $\Delta_{\sigma|\omega}(X) = \rho_\sigma X \rho_\omega^{-1} = L(\rho_\sigma) R(\rho_\omega^{-1}) X$, and therefore
+  \begin{equation}
+    K_{\sigma|\omega} := -\ln\Delta_{\sigma|\omega} = L(h_\sigma) - R(h_\omega).
+    \label{eq:K_rel}
+  \end{equation}
+  \item The self-modular generator $K_\omega := K_{\omega|\omega} = [h_\omega,\cdot]$ is Hermitian, $J$-odd ($J K_\omega = - K_\omega J$), and satisfies Connes' zeroth- and first-order conditions:
+  \begin{equation}
+    [\pi(a), b^\circ] = 0, \qquad [[K_\omega, \pi(a)], b^\circ] = 0 \qquad (\forall\, a,b \in \Acal).
+    \label{eq:connes_K}
+  \end{equation}
+  \item The antisymmetrized relative modular generator
+  \begin{equation}
+    A_{\sigma|\omega} := K_{\sigma|\omega} - K_{\omega|\sigma} = L(h_\sigma - h_\omega) + R(h_\sigma - h_\omega) = \{h_\sigma - h_\omega, \cdot\}
+    \label{eq:A_rel}
+  \end{equation}
+  is Hermitian, $J$-even ($J A_{\sigma|\omega} = + A_{\sigma|\omega} J$), and likewise satisfies Connes' first-order condition $[[A_{\sigma|\omega}, \pi(a)], b^\circ] = 0$ for all $a,b \in \Acal$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any $X, Y \in \Hcal_\GNS$, $\langle S_{\sigma|\omega} X, Y \rangle = \Tr(\rho_\sigma^{1/2} X \rho_\omega^{-1/2} Y) = \Tr(X \rho_\omega^{-1/2} Y \rho_\sigma^{1/2})$, so the antilinear adjoint satisfies $S_{\sigma|\omega}^\dagger Y = \rho_\sigma^{1/2} Y^\dagger \rho_\omega^{-1/2}$ (checking $\langle X, S_{\sigma|\omega}^\dagger Y\rangle = \langle Y, S_{\sigma|\omega} X\rangle$ by cyclicity of the trace). Composing yields
+\[
+  \Delta_{\sigma|\omega}(X) = S_{\sigma|\omega}^\dagger\bigl(\rho_\omega^{-1/2} X^\dagger \rho_\sigma^{1/2}\bigr) = \rho_\sigma X \rho_\omega^{-1} = L(\rho_\sigma) R(\rho_\omega^{-1}) X.
+\]
+Since $L(\rho_\sigma)$ and $R(\rho_\omega^{-1})$ are commuting positive-definite Hermitian operators on $\Hcal_\GNS$, taking the negative logarithm gives~\eqref{eq:K_rel}. Setting $\sigma = \omega$ yields $K_\omega = L(h_\omega) - R(h_\omega) = [h_\omega,\cdot]$, while subtracting $K_{\omega|\sigma} = L(h_\omega) - R(h_\sigma)$ yields~\eqref{eq:A_rel}. For any Hermitian $H \in \Herm(N)$, $J L(H) J^{-1}(X) = J(H X^\dagger) = X H = R(H) X$ and $J R(H) J^{-1}(X) = L(H) X$, proving $J K_\omega J^{-1} = -K_\omega$ and $J A_{\sigma|\omega} J^{-1} = +A_{\sigma|\omega}$. Finally, $[L(a), R(b)] = 0$ gives the zeroth-order condition, and for any $O_\pm = L(H) \pm R(H)$ we have $[O_\pm, L(a)] = L([H,a])$, which commutes with $b^\circ = R(b)$, establishing the first-order condition for both $K_\omega$ and $A_{\sigma|\omega}$.
+\end{proof}
+
+Ancillary Script~1 builds $M_S$ directly from~\eqref{eq:tomita_def}, computes $\Delta_{\sigma|\omega} = M_S^T \overline{M_S}$ and $K_{\sigma|\omega} = -\ln\Delta_{\sigma|\omega}$ numerically without invoking~\eqref{eq:K_rel}, and verifies all identities of Theorem~\ref{thm:tomita_connes} for random faithful states at $N=3,4$ to machine precision ($\le 1.06\times 10^{-12}$; Table~\ref{tab:sec2_benchmarks}).
+
+\subsection{Single-factor modular rigidity no-go on the bare GNS bimodule}
+
+The decomposition $D=L(X)+R(Y)$ in part~(a) is the finite-bimodule first-order decomposition of Krajewski~\cite[Sec.~3.4]{Krajewski1998} on the single matrix factor. See also Paschke and Sitarz~\cite{PaschkeSitarz1998} and Barrett~\cite{Barrett2015}. The algebraic step is identical. Our $k=0$ bimodule is ungraded and admits $J$-odd operators, so the full statement lies outside the hypotheses of the graded, $J$-commuting classification. We include a direct proof to track the scalar ambiguity. Parts~(b)--(c) give the resulting distance obstruction and conditional spectral-dimension rigidity.
+
+\begin{theorem}[Single-Factor Modular Rigidity No-Go, $k=0$]
+\label{thm:single_factor_rigidity}
+Let $D = D^\dagger \in \mathrm{End}(\Hcal_\GNS)$ be any Hermitian operator on the bare GNS bimodule $\Hcal_\GNS = M_N(\mathbb{C})$ satisfying Connes' first-order condition $[[D,\pi(a)], b^\circ] = 0$ for all $a,b \in M_N(\mathbb{C})$ and definite $J$-parity $J D = \varepsilon' D J$ ($\varepsilon' \in \{+1,-1\}$). Then:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Single-matrix collapse.} If $\varepsilon' = +1$, there exists a unique $H \in \Herm(N)$ such that $D = \{H,\cdot\} = L(H) + R(H)$ (real solution dimension $N^2$). If $\varepsilon' = -1$, there exists a unique traceless $H \in \Herm_0(N)$ such that $D = [H,\cdot] = L(H) - R(H)$ (real solution dimension $N^2 - 1$).
+  \item \textbf{Disconnected Connes spectral distance.} For every such $D$, $[D, \pi(a)] = L([H,a])$ vanishes on the entire commutant $\{H\}' \subset M_N(\mathbb{C})$ ($\dim_{\mathbb{C}} \{H\}' \ge N$). Consequently, any two states $\phi_1, \phi_2$ on $\Acal$ that disagree on $\{H\}'$ have infinite Connes distance $d_D(\phi_1,\phi_2) = +\infty$. (This part holds for every Hermitian first-order $D$, without assuming definite $J$-parity; see the proof.)
+  \item \textbf{Conditional continuum spectral dimension.}
+  Write $h_i$ for the eigenvalues of $H$. The eigenvalues of $D^2$ are $(h_i+\varepsilon'h_j)^2$ for all ordered pairs $(i,j)$. Suppose the empirical measure $N^{-1}\sum_i\delta_{h_i}$ converges weakly to a probability density $\rho$. Define
+  \[
+    \begin{aligned}
+      g(u)&=\int_{\mathbb R}\rho(v)\rho(\varepsilon'(u-v))\,\dd v,\\
+      P_{\rm cont}(\sigma)&=\lim_{N\to\infty}N^{-2}\Tr(e^{-\sigma D^2})
+       =\int_{\mathbb R}g(u)e^{-\sigma u^2}\,\dd u .
+    \end{aligned}
+  \]
+  Set $d_s^{\rm cont}=-2\sigma P'_{\rm cont}/P_{\rm cont}$. The continuum limits below take $N\to\infty$ first at fixed $\sigma$, then $\sigma\to\infty$. At fixed $N$ on the commutator branch $\varepsilon'=-1$, at least $N$ diagonal zero modes survive, so $d_s(\sigma)\to0$ as $\sigma\to\infty$.
+  \begin{enumerate}
+    \renewcommand{\labelenumii}{\textup{(c\arabic{enumii})}}
+    \item \emph{Positive overlap.} If $\rho \in L^2(\mathbb{R})$ and
+    \begin{equation}
+      I_\rho := g(0) = \int_{\mathbb{R}} \rho(v)\rho(-\varepsilon' v)\,\dd v > 0
+      \label{eq:overlap_cond}
+    \end{equation}
+    (automatic for the commutator branch $\varepsilon'=-1$, where $I_\rho = \int \rho(v)^2\,\dd v$; for the anticommutator branch $\varepsilon'=+1$ it is the reflection overlap $\int \rho(v)\rho(-v)\,\dd v$), then
+    \begin{equation}
+      \begin{aligned}
+        P_{\mathrm{cont}}(\sigma) &= I_\rho\sqrt{\frac{\pi}{\sigma}} + o(\sigma^{-1/2}), \\
+        -\sigma P'_{\mathrm{cont}}(\sigma) &= \frac{I_\rho}{2}\sqrt{\frac{\pi}{\sigma}} + o(\sigma^{-1/2}) \qquad (\sigma \to \infty),
+      \end{aligned}
+      \label{eq:laplace_1d}
+    \end{equation}
+    and hence $d_s^{\mathrm{cont}}(\sigma) \to 1$.
+    \item \emph{Gapped spectra.} If $\varepsilon'=+1$ and $h_i \ge a > 0$ for all $i$ (so $D^2 \ge 4a^2\one$), then $d_s(\sigma) \ge 8a^2\sigma$ at finite $N$; if $\operatorname{supp}(\rho) \subset [a,b]$ with $a > 0$, then $d_s^{\mathrm{cont}}(\sigma) \ge 8a^2\sigma$ diverges linearly without a plateau.
+    \item \emph{Gapless edge, $I_\rho = 0$.} If $\varepsilon'=+1$, $\operatorname{supp}(\rho) \subset [0,\infty)$, and $\rho(v) = c\,v^\alpha(1+o(1))$ as $v \to 0^+$ with $c > 0$, $\alpha \ge 0$, then $I_\rho = 0$, $g(u) = C u^{2\alpha+1}(1+o(1))$ as $u \to 0^+$ with $C = c^2\Gamma(\alpha+1)^2/\Gamma(2\alpha+2)$, and $d_s^{\mathrm{cont}}(\sigma) \to 2\alpha+2$. For example, $\rho(v) = 2v$ on $[0,1]$ gives $g(u) = \frac{2}{3}u^3$ on $[0,1]$ and $d_s^{\mathrm{cont}}(\sigma) \to 4$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) For every $a \in M_N(\mathbb{C})$, the first-order condition states that $[D, L(a)]$ lies in the commutant of $R(M_N(\mathbb{C}))$ in $\mathrm{End}(M_N(\mathbb{C}))$, which is $L(M_N(\mathbb{C}))$. Hence $[D, L(a)] = L(\delta(a))$ for a linear map $\delta : M_N(\mathbb{C}) \to M_N(\mathbb{C})$. By the Leibniz identity for commutators, $\delta(ab) = \delta(a)b + a\delta(b)$, so $\delta$ is a derivation of the simple algebra $M_N(\mathbb{C})$. Every derivation of $M_N(\mathbb{C})$ is inner, so there exists $X \in M_N(\mathbb{C})$ with $\delta(a) = [X,a]$, giving $[D - L(X), L(a)] = 0$ for all $a$. Since $L(M_N(\mathbb{C}))' = R(M_N(\mathbb{C}))$, there exists $Y \in M_N(\mathbb{C})$ such that $D = L(X) + R(Y)$. Taking adjoints gives $L(X^\dagger - X) = R(Y - Y^\dagger)$, so $X^\dagger - X = -2i\lambda \one_N$ and $Y - Y^\dagger = -2i\lambda \one_N$ for some $\lambda \in \mathbb{R}$; replacing $(X,Y)$ by $(X - i\lambda\one_N, Y + i\lambda\one_N)$ makes both $X$ and $Y$ Hermitian without changing $D$. Now $J D J^{-1} = L(Y) + R(X)$. If $\varepsilon' = +1$, then $L(Y - X) = R(Y - X)$ forces $Y - X = \mu\one_N$ ($\mu\in\mathbb{R}$), and setting $H = X + \frac{\mu}{2}\one_N \in \Herm(N)$ yields $D = L(H) + R(H)$ uniquely. If $\varepsilon' = -1$, then $L(X + Y) = -R(X + Y)$; applying both sides to $\one_N$ yields $X + Y = -(X + Y)$, hence $Y = -X$, and taking the traceless part $H = X - \frac{\Tr X}{N}\one_N \in \Herm_0(N)$ yields $D = L(H) - R(H)$ uniquely.
+
+(b) The first part of the proof of~(a), which does not use $J$, shows that every Hermitian first-order $D$ has the form $D = L(X) + R(Y)$ with $X, Y \in \Herm(N)$; under definite $J$-parity, $X = H$ up to a scalar. Hence $[D, L(a)] = L([X,a]) = 0$ whenever $a \in \{X\}'$. Since $X$ is Hermitian, $\{X\}'$ contains all polynomials in $X$ and has complex dimension $\ge N$. If $\phi_1(a_0) \neq \phi_2(a_0)$ for some $a_0 \in \{X\}'$, then $t a_0$ has $\|[D, \pi(t a_0)]\|_{\mathrm{op}} = 0 \le 1$ for all $t > 0$, whence $d_D(\phi_1,\phi_2) \ge t|\phi_1(a_0)-\phi_2(a_0)| \to +\infty$.
+
+(c) Diagonalizing $H = U\operatorname{diag}(h_1,\dots,h_N)U^\dagger$ gives $\mathrm{Spec}(D^2) = \{(h_i + \varepsilon' h_j)^2\}$. Since $e^{-\sigma(x+\varepsilon' y)^2}$ and $(x+\varepsilon' y)^2 e^{-\sigma(x+\varepsilon' y)^2}$ are bounded and continuous, weak convergence of the product measures gives, at fixed $\sigma > 0$, $P_{\mathrm{cont}}(\sigma) = \int_{\mathbb{R}} g(u) e^{-\sigma u^2}\,\dd u$ and $-\sigma P'_{\mathrm{cont}}(\sigma) = \sigma \int_{\mathbb{R}} u^2 g(u) e^{-\sigma u^2}\,\dd u$, where $g$ is the probability density of $u = x + \varepsilon' y$.
+(c1) For $\rho \in L^2$, $g$ is the convolution of two $L^2$ functions, hence bounded by $\|\rho\|_2^2$ (Cauchy--Schwarz) and uniformly continuous (continuity of translations in $L^2$). Substituting $u = w/\sqrt{\sigma}$,
+\[
+  \begin{aligned}
+    \sqrt{\sigma}\,P_{\mathrm{cont}}(\sigma) &= \int_{\mathbb{R}} g\bigl(w/\sqrt{\sigma}\bigr) e^{-w^2}\,\dd w, \\
+    \sqrt{\sigma}\,\bigl(-\sigma P'_{\mathrm{cont}}(\sigma)\bigr) &= \int_{\mathbb{R}} w^2 g\bigl(w/\sqrt{\sigma}\bigr) e^{-w^2}\,\dd w,
+  \end{aligned}
+\]
+and dominated convergence (dominating functions $\|\rho\|_2^2 e^{-w^2}$ and $\|\rho\|_2^2 w^2 e^{-w^2}$) gives the limits $I_\rho\sqrt{\pi}$ and $I_\rho\sqrt{\pi}/2$, i.e.~\eqref{eq:laplace_1d}; since $I_\rho > 0$, $d_s^{\mathrm{cont}}(\sigma) \to 1$.
+(c2) When $\varepsilon'=+1$ and $h_i \ge a > 0$, every eigenvalue satisfies $(h_i+h_j)^2 \ge 4a^2$, so $-P'(\sigma)/P(\sigma) \ge 4a^2$ and $d_s(\sigma) \ge 8a^2\sigma$; the same bound holds for $P_{\mathrm{cont}}$ when $\operatorname{supp}(\rho) \subset [a,b]$, $a > 0$, since then $\operatorname{supp}(g) \subset [2a, 2b]$.
+(c3) Here $\operatorname{supp}(g) \subset [0,\infty)$, $I_\rho = \int \rho(v)\rho(-v)\,\dd v = 0$, and $g(u) = \int_0^u \rho(v)\rho(u-v)\,\dd v = c^2 u^{2\alpha+1} B(\alpha+1,\alpha+1)(1+o(1))$. Since $g$ is integrable, Watson's lemma gives $P_{\mathrm{cont}}(\sigma) \sim \frac{C}{2}\Gamma(\alpha+1)\,\sigma^{-(\alpha+1)}$ and $-\sigma P'_{\mathrm{cont}}(\sigma) \sim (\alpha+1)\frac{C}{2}\Gamma(\alpha+1)\,\sigma^{-(\alpha+1)}$, so $d_s^{\mathrm{cont}}(\sigma) \to 2\alpha+2$. For $\rho(v) = 2v$ on $[0,1]$ ($c=2$, $\alpha=1$), $g(u) = \int_0^u 4v(u-v)\,\dd v = \frac{2}{3}u^3$ for $0 \le u \le 1$.
+\end{proof}
+
+\begin{remark}[Convergence rates in Theorem~\ref{thm:single_factor_rigidity}(c1)]
+If $\rho \in H^1(\mathbb{R})$, then $g' $ and $g''$ are convolutions of $L^2$ functions ($\rho$, $\rho'$ and their reflections), so $g \in C^2$ with bounded derivatives; Taylor's theorem with the odd term integrating to zero against the Gaussian then gives $d_s^{\mathrm{cont}}(\sigma) = 1 + \frac{g''(0)}{2 I_\rho}\sigma^{-1} + o(\sigma^{-1})$. Densities with a hard edge are not in $H^1$: if $g(u) = I_\rho - \kappa|u| + O(u^2)$ near $0$, then $P_{\mathrm{cont}} = I_\rho\sqrt{\pi/\sigma} - \kappa\sigma^{-1} + O(\sigma^{-3/2})$, $-\sigma P'_{\mathrm{cont}} = \frac{I_\rho}{2}\sqrt{\pi/\sigma} - \kappa\sigma^{-1} + O(\sigma^{-3/2})$, and
+\[
+  d_s^{\mathrm{cont}}(\sigma) = 1 - \frac{\kappa}{I_\rho\sqrt{\pi\sigma}} + O(\sigma^{-1}).
+\]
+The uniform density $\rho = \frac{1}{2}\one_{[-1,1]}$ has $g(u) = (2-|u|)/4$ on $[-2,2]$ ($I_\rho = \frac{1}{2}$, $\kappa = \frac{1}{4}$, a kink at $u=0$), so $d_s^{\mathrm{cont}}(\sigma) = 1 - \frac{1}{2\sqrt{\pi\sigma}} + O(\sigma^{-1})$, i.e.\ $0.9718 + O(\sigma^{-1})$ at $\sigma = 100$ and $0.9859 + O(\sigma^{-1})$ at $\sigma = 400$. At $\sigma=100,400$ the uniform $N=200$ grid gives $0.971074,0.985670$, compared with $0.970972,0.985693$ from the exact continuum heat trace. The absolute discrepancies are about $1.0\times10^{-4}$ and $2.3\times10^{-5}$, respectively (Script~1).
+\end{remark}
+
+Ancillary Script~1 provides numerical SVD verification of the linear system of Theorem~\ref{thm:single_factor_rigidity}(a) on $\Herm(N^2)$ at $N=2$ (nullspace dimensions $4,3$) and $N=3$ (dimensions $9,8$). In all four cases the smallest nonzero singular value is $2.000$, which is the nonzero singular value of the $J$-parity block $X \mapsto JXJ^{-1} - \varepsilon' X$ (an involution minus $\varepsilon'$ times the identity has singular values $0$ and $2$). It also verifies $\dim\ker[K_\omega,\pi(\cdot)] = 4$ at $N=4$, the hard-edge uniform $N=200$ values $d_s(100) = 0.9711$ and $d_s(400) = 0.9857$ on $[-1,1]$, the gapped $\varepsilon'=+1$ example on $[1,2]$ giving $d_s(2) = 19.648 > 16$, and the gapless-edge limit $d_s^{\mathrm{cont}} \to 4$ for $\rho(v) = 2v$ (Table~\ref{tab:sec2_benchmarks}).
+
+\subsection{Steered Clifford registers and Lorentzian Krein operators}
+
+Theorem~\ref{thm:single_factor_rigidity} proves that the bare single-factor GNS bimodule cannot host multiple non-commuting coordinate matrices. To escape single-factor rigidity without introducing a spacetime manifold, we adjoin a $k$-qubit binary Clifford register $\Hcal_\reg := (\mathbb{C}^2)^{\otimes k}$ of dimension $2^k$ as an explicit algebraic input, forming the enlarged bimodule
+\begin{equation}
+  \Hcal_M := \Hcal_\reg \otimes \Hcal_\GNS, \qquad \pi(a) := \one_{2^k} \otimes L(a), \qquad J_M := J_\reg \otimes J_\GNS,
+  \label{eq:register_bimodule}
+\end{equation}
+equipped with the Jordan--Wigner generators of $\mathrm{Cl}(2k,\mathbb{C})$ and chirality $\gamma_\reg := \sigma_z^{\otimes k}$. At $k=2$ ($\dim\Hcal_\reg = 4$), the Euclidean generators
+\begin{equation}
+  \gamma^1 = \sigma_x \otimes \one_2,\quad \gamma^2 = \sigma_y \otimes \one_2,\quad \gamma^3 = \sigma_z \otimes \sigma_x,\quad \gamma^4 = \sigma_z \otimes \sigma_y,\quad \gamma_5 = \sigma_z \otimes \sigma_z
+  \label{eq:jw_k2}
+\end{equation}
+with charge conjugation $C_\reg = \gamma^2 \gamma^4$ ($J_\reg \xi := C_\reg \xi^*$) satisfy $J_\reg^2 = -\one_4$ and $J_\reg \gamma_5 = +\gamma_5 J_\reg$ (KO-dimension~$4$). The $8$-dimensional real space of odd Hermitian matrices in $\mathrm{End}(\Hcal_\reg)$ splits into $4$ $J_\reg$-even vectors $\gamma^\mu$ and $4$ $J_\reg$-odd axials $i\gamma^\mu\gamma_5$.
+
+\paragraph{Signature conventions.} A Clifford label $(p,q)$ always counts $p$ generators squaring to $+\one$ and $q$ squaring to $-\one$, and we use $s = p - q \pmod 8$; Barrett~\cite{Barrett2015} assigns KO-dimension $q - p \pmod 8$ to a type $(p,q)$, and for the Euclidean type $(4,0)$ of the main construction both conventions give $s = 4$. For Lorentzian operators we use the customary (time, space) labels: $(1,3)$ and, in Section~\ref{sec:dim_and_ccvs}, $(1,2k-1)$ denote the mostly-plus metric $\mathrm{diag}(-1,+1,\dots,+1)$, i.e.\ one generator squaring to $-\one$ (Clifford label $(2k-1,1)$), while $(2k-1,1)$ denotes the mostly-minus convention (Clifford label $(1,2k-1)$). These two Lorentzian labels describe one physical signature in two sign conventions.
+
+Consider a single global pure entangled state $|\Psi_{SE}\rangle = \sum_{i,a}\psi_{ia}|i\rangle|a\rangle \in \mathbb{C}^N \otimes \mathbb{C}^{d_E}$ ($d_E \ge N$) with faithful reduced state $\rho_0 = \Tr_E(|\Psi_{SE}\rangle\langle\Psi_{SE}|) = \psi\psi^\dagger > 0$, i.e.\ full Schmidt rank $N$. Applying eight positive POVM effect operators $0 < E_r \le \one_E$ (up to positive normalization, corresponding to post-selected branches of a POVM $\{p_r E_r, \one_E - \sum_r p_r E_r\}$) steers eight conditional faithful system states
+\begin{equation}
+  \rho_r := \frac{\Tr_E\bigl[(\one_S \otimes E_r)|\Psi_{SE}\rangle\langle\Psi_{SE}|\bigr]}{\Tr\bigl[(\one_S \otimes E_r)|\Psi_{SE}\rangle\langle\Psi_{SE}|\bigr]} \qquad (r = 1,\dots,8),
+  \label{eq:steering}
+\end{equation}
+which generate four relative modular anticommutators $A_\mu := A_{\rho_\mu|\rho_0} = \{h_\mu - h_0, \cdot\}$ and four self-modular commutators $K_\mu := K_{\rho_{4+\mu}} = [h_{4+\mu}, \cdot]$ ($\mu = 1,\dots,4$). (With $\Tr_E[(\one_S\otimes E)|\Psi_{SE}\rangle\langle\Psi_{SE}|] = \psi E^T \psi^\dagger$; Script~1 parametrizes the effect by $E^T$, which ranges over the same positive operators.)
+
+\begin{remark}[Steering from one full-Schmidt-rank state is surjective]
+If $\rho_0 = \psi\psi^\dagger > 0$, then $W := \rho_0^{-1/2}\psi$ is a co-isometry ($WW^\dagger = \one_N$), and for every faithful target state $\rho$ the effect $E^T := c\,W^\dagger \rho_0^{-1/2}\rho\,\rho_0^{-1/2} W + \epsilon\,(\one_E - W^\dagger W)$ with $0 < c \le \|\rho_0^{-1/2}\rho\rho_0^{-1/2}\|^{-1}$ and $0 < \epsilon \le 1$ satisfies $0 < E \le \one_E$ and $\psi E^T\psi^\dagger = c\rho$, so~\eqref{eq:steering} returns exactly $\rho$. Hence steering from one entangled state imposes no constraint on the eight conditional states beyond faithfulness and normalization (verified numerically in Script~1). In terms of $D_{\mathrm{mod}}$ below, the self-modular data $h_{4+\mu}$ enter only through traceless parts, which are unconstrained, while for fixed $\rho_0$ the relative data $H_\mu := h_\mu - h_0$ are constrained only by the four trace normalizations $\Tr e^{-(h_0+H_\mu)} = \Tr e^{-h_0} = 1$: a codimension-$4$ condition that selects exactly one point on each scalar-shift orbit $H_\mu + \mathbb{R}\one_N$ (note $\{H_\mu + c\one_N,\cdot\} = \{H_\mu,\cdot\} + 2c$). In particular no nonzero $H_\mu$ can be positive or negative semidefinite, since $H \ge 0$, $H \ne 0$ forces $\Tr e^{-(h_0+H)} < \Tr e^{-h_0}$ by Weyl monotonicity of eigenvalues. Steering therefore realizes this normalized subfamily of the $8$-matrix Barrett space, not a dynamically selected one.
+\end{remark}
+
+\begin{theorem}[Steered $k=2$ Barrett Dirac Operator and Uniform-$J$-Parity Lorentzian Krein Operator]
+\label{thm:steered_register}
+Let $|\Psi_{SE}\rangle \in \mathbb{C}^N \otimes \mathbb{C}^{d_E}$ be a pure state with faithful steered states~\eqref{eq:steering} on the $k=2$ register bimodule~\eqref{eq:register_bimodule}.
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Exact $(4,0)$ Barrett spectral triple.} With $C_\reg = \gamma^2\gamma^4$, the modular-register Dirac operator
+  \begin{equation}
+    D_{\mathrm{mod}} := \sum_{\mu=1}^4 \gamma^\mu \otimes A_{\rho_\mu|\rho_0} + \sum_{\mu=1}^4 (i\gamma^\mu\gamma_5) \otimes K_{\rho_{4+\mu}}
+    \label{eq:D_mod}
+  \end{equation}
+  is Hermitian, anticommutes with $\gamma_M = \gamma_5 \otimes \one_{N^2}$, satisfies $J_M^2 = -\one$, $J_M D_{\mathrm{mod}} = +D_{\mathrm{mod}} J_M$, $J_M \gamma_M = +\gamma_M J_M$, and obeys Connes' zeroth- and first-order conditions, realizing a normalized modular subfamily of $(4,0)$ Barrett matrix geometries~\cite{Barrett2015}.
+  \item \textbf{Connected Connes spectral distance.} Whenever the joint commutant of $\{h_\mu - h_0, h_{4+\mu}\}_{\mu=1}^4$ is trivial ($\mathbb{C}\one_N$), the map $a \mapsto [D_{\mathrm{mod}}, \pi(a)]$ has one-dimensional kernel $\mathbb{C}\one_N$ and smallest nonzero Frobenius singular value $\sigma_{\min} > 0$ on traceless matrices; every pair of states $\phi_1,\phi_2$ on $M_N(\mathbb{C})$ then has finite Connes distance bounded explicitly by
+  \begin{equation}
+    d_{D_{\mathrm{mod}}}(\phi_1,\phi_2) \le \frac{4N}{\sigma_{\min}} < \infty.
+    \label{eq:connes_diam_bound}
+  \end{equation}
+  \item \textbf{Uniform-$J$-parity eight-matrix Lorentzian Krein modular operator.} Define the $0$-indexed Lorentzian modular aliases $K_\mu^{(L)} := K_{\rho_{5+\mu}} = [h_{5+\mu},\cdot]$ and $A_\mu^{(L)} := A_{\rho_{1+\mu}|\rho_0} = \{h_{1+\mu} - h_0, \cdot\}$ for $\mu = 0,1,2,3$. Take the fundamental symmetry $\eta := \gamma^1 \otimes \one_{N^2}$ ($\eta^\dagger = \eta$, $\eta^2 = \one$), the (time, space) $= (1,3)$ gammas $\gamma_L = (i\gamma^1, \gamma^2, \gamma^3, \gamma^4)$, the purely imaginary unitary charge conjugation $C_{\mathrm{imag}} := i\gamma^3$, the register real structure $J_\reg^{(L)}\xi := C_{\mathrm{imag}}\xi^*$, and $J_M^{(L)} := J_{\reg}^{(L)} \otimes J_\GNS$. Then $J_M^{(L)}$ has the KO-$6$ sign pattern
+  \begin{equation}
+    (J_M^{(L)})^2 = +\one, \qquad J_M^{(L)}\gamma_M = -\gamma_M J_M^{(L)}, \qquad J_M^{(L)}\eta = -\eta J_M^{(L)},
+    \label{eq:JL_signs}
+  \end{equation}
+  and the eight-matrix operator
+  \begin{equation}
+    D_{\mathrm{Lor}}^{(8)} := \sum_{\mu=0}^3 (i\gamma_L^\mu) \otimes K_\mu^{(L)} + \sum_{\mu=0}^3 (i\gamma_L^\mu \gamma_5) \otimes A_\mu^{(L)}
+    \label{eq:D_Lor}
+  \end{equation}
+  is Krein-self-adjoint ($\eta D_{\mathrm{Lor}}^{(8)\dagger} \eta = D_{\mathrm{Lor}}^{(8)}$), anticommutes with $\gamma_M$, obeys \emph{uniform} real-structure parity $J_M^{(L)} D_{\mathrm{Lor}}^{(8)} = +D_{\mathrm{Lor}}^{(8)} J_M^{(L)}$ ($\varepsilon_M' = +1$, compatible with Theorem~\ref{thm:dim_selection}(c)), and satisfies Connes' zeroth- and first-order conditions.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) By Theorem~\ref{thm:tomita_connes}, each $A_\mu$ is Hermitian and $J_\GNS$-even while each $K_\mu$ is Hermitian and $J_\GNS$-odd. Since $\gamma^\mu$ is Hermitian, odd under $\gamma_5$, and $J_\reg$-even, while $i\gamma^\mu\gamma_5$ is Hermitian, odd under $\gamma_5$, and $J_\reg$-odd, every term in~\eqref{eq:D_mod} is Hermitian, anticommutes with $\gamma_M$, and commutes with $J_M$. Linearity of the first-order condition in $D$ completes (a).
+
+(b) For any $a \in M_N(\mathbb{C})$ with $\|[D_{\mathrm{mod}}, \pi(a)]\|_{\mathrm{op}} \le 1$, shifting $a$ by a scalar leaves both $[D_{\mathrm{mod}},\pi(a)]$ and $\phi_1(a)-\phi_2(a)$ invariant, so we may assume $\Tr(a) = 0$. Since $\dim\Hcal_M = 4N^2$, $\|[D_{\mathrm{mod}},\pi(a)]\|_F \le \sqrt{4N^2}\|[D_{\mathrm{mod}},\pi(a)]\|_{\mathrm{op}} \le 2N$. Because $\sigma_{\min}$ is the smallest singular value of $a \mapsto [D_{\mathrm{mod}},\pi(a)]$ on traceless matrices, $\|a\|_{\mathrm{op}} \le \|a\|_F \le 2N/\sigma_{\min}$, whence $|\phi_1(a)-\phi_2(a)| \le 2\|a\|_{\mathrm{op}} \le 4N/\sigma_{\min}$.
+
+(c) For the vectors $O_\mu := i\gamma_L^\mu = (-\gamma^1, i\gamma^2, i\gamma^3, i\gamma^4)$, $O_0 = -\gamma^1$ is Hermitian and commutes with $\eta = \gamma^1$ while $O_j = i\gamma^{j+1}$ ($j=1,2,3$) is anti-Hermitian and anticommutes with $\eta$, so $\eta O_\mu^\dagger \eta = O_\mu$ for all $\mu=0,\dots,3$. For the axials $\tilde O_\mu := i\gamma_L^\mu\gamma_5 = O_\mu\gamma_5$, since $\gamma_5$ is Hermitian and anticommutes with both $O_\mu$ and $\eta$, $\eta(O_\mu\gamma_5)^\dagger\eta = \eta\gamma_5 O_\mu^\dagger\eta = (-\gamma_5\eta)O_\mu^\dagger\eta = -\gamma_5 O_\mu = +O_\mu\gamma_5$, so all four axials are also Krein-self-adjoint. Since $\gamma^3 = \sigma_z\otimes\sigma_x$ is real, $C_{\mathrm{imag}} = i\gamma^3$ is purely imaginary, unitary and anti-Hermitian, with $C_{\mathrm{imag}}C_{\mathrm{imag}}^* = \gamma^3\gamma^3 = \one$; as $\gamma^3$ anticommutes with $\gamma_5$ and with $\gamma^1$ (both real), conjugation gives $C_{\mathrm{imag}}\gamma_5^* C_{\mathrm{imag}}^\dagger = -\gamma_5$ and $C_{\mathrm{imag}}(\gamma^1)^* C_{\mathrm{imag}}^\dagger = -\gamma^1$, which together with $J_\GNS^2 = \one$ proves~\eqref{eq:JL_signs}. Direct conjugation shows $C_{\mathrm{imag}} O_\mu^* C_{\mathrm{imag}}^\dagger = -O_\mu$ for all $\mu$ ($J_\reg^{(L)}$-odd), while the sign flip of $\gamma_5$ makes all four axials $J_\reg^{(L)}$-even, $C_{\mathrm{imag}} \tilde O_\mu^* C_{\mathrm{imag}}^\dagger = +\tilde O_\mu$. Pairing $O_\mu$ with $J_\GNS$-odd $K_{\rho_{5+\mu}}$ and $\tilde O_\mu$ with $J_\GNS$-even $A_{\rho_{1+\mu}|\rho_0}$ therefore yields uniform parity $J_M^{(L)} D_{\mathrm{Lor}}^{(8)} = +D_{\mathrm{Lor}}^{(8)} J_M^{(L)}$ across all eight terms (mixing $K_0$ and $A_j$ on the same vector basis $O_\mu$ would break uniform parity). The first-order condition follows by linearity as in~(a).
+\end{proof}
+
+\begin{remark}[Inner modular flow of a single state]
+For the state $\rho_5$, $\Delta_{\rho_5}^{it} = e^{-itK_{\rho_5}}$ acts on $\Hcal_\GNS$ by $X \mapsto e^{-ith_5}Xe^{+ith_5}$, i.e.\ it is the standard inner modular automorphism $\mathrm{Ad}(e^{-ith_5})$ of $\rho_5$. Consequently $\Delta_{\rho_5}^{it} K_j^{(L)} \Delta_{\rho_5}^{-it} = [e^{-ith_5}h_{5+j}e^{ith_5},\cdot]$ and $\Delta_{\rho_5}^{it} A_\mu^{(L)} \Delta_{\rho_5}^{-it} = \{e^{-ith_5}(h_{1+\mu}-h_0)e^{ith_5},\cdot\}$, which Script~1 confirms numerically for $A_1^{(L)}$ and $K_1^{(L)}$. This is a kinematical identity: no dynamical relation between this modular flow and $D_{\mathrm{Lor}}^{(8)}$ is claimed.
+\end{remark}
+
+\begin{remark}[Sampled spectral-dimension contrast and dynamical motivation]
+For any finite invertible Hermitian matrix $D$, the large-$\sigma$ spectral dimension diverges as $d_s(\sigma) \sim 2\sigma\lambda_{\min}^2$ once $\sigma \gg \lambda_{\min}^{-2}$; geometric plateaus therefore appear only in an intermediate diffusion window below the finite-size gap scale. In Ancillary Script~1, drawing eight unconstrained independent traceless Hermitian Gaussian matrices normalized by $1/\sqrt{N}$ at $N=16$ inside the $(4,0)$ Barrett Dirac operator~\eqref{eq:D_mod} gives $d_s(\sigma)$ rising monotonically from $0.1484$ at $\sigma = 0.005$ to $0.9531$ at the upper endpoint $\sigma = 1.0$ of the sampled window, where it is still increasing (so $0.9531$ is an endpoint value, not a plateau). As a comparator we use the fuzzy $S^2_{100}\times S^2_{100}$ scalar Laplacian $\Delta_{S^2\times S^2} := \sum_{a=1}^3 [J_a,\cdot]^2 + \sum_{a=1}^3 [J'_a,\cdot]^2$, with spectrum $l(l+1) + l'(l'+1)$; it displays a four-dimensional plateau, $d_s$ ranging from $3.9733$ to $3.9973$ (rounded) on $\sigma \in [10^{-3}, 0.02]$ with $d_s(0.002) = 3.9973$. This comparator is \emph{not} of the form $\Delta_{\mathrm{mod}} = \sum_{\mu=1}^4 K_\mu^2$: it uses six $SU(2)$ generators rather than four, and so lies outside the $k=2$ four-matrix family. Moreover, the random $N=16$ ensemble is not constrained to the normalized steered subfamily, and the comparison contrasts a full $8$-matrix Dirac square with a scalar Laplacian. The contrast therefore serves only as numerical motivation for the dynamical spectral-action analysis of Section~\ref{sec:fuzzy_s3}.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{Verification benchmarks for Section~\ref{sec:modular_emergence} (Ancillary Script~1). Throughout, numerical upper bounds are rounded outward (upward in the last printed digit) from the JSON values. Other estimates are rounded to nearest.}
+\label{tab:sec2_benchmarks}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.7cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{5.0cm} @{}}
+\toprule
+Result & Test configuration & Verified value / bound \\
+\midrule
+Thm.~\ref{thm:tomita_connes} ($K_\omega, A_{\sigma|\omega}$) & Direct $M_S$, $N=3,4$ & Identities $\le 6.54\times 10^{-14}$; 1st-order $\le 1.06\times 10^{-12}$ \\
+Thm.~\ref{thm:single_factor_rigidity}(a) (SVD check) & Bare $\Hcal_\GNS$, $N=2,3$ & $\dim_{\mathbb{R}} = (4,3),(9,8)$; $\sigma_{\min}^{\mathrm{nz}} = 2.000$ ($J$-parity block) \\
+Thm.~\ref{thm:single_factor_rigidity}(b--c) (1D, gap, edge) & $N=4$; $N=200$ ($[-1,1]$, $[1,2]$); continuum $\rho=2v$ & $\ker=4$; hard-edge $d_s(400)=0.9857$; gapped $d_s(2)=19.648$; edge $d_s\to 4$ \\
+Thm.~\ref{thm:steered_register}(a--b) (steered $(4,0)$) & One $|\Psi_{SE}\rangle$, $N=4, d_E=16$ & $\dim\ker=1$, $\sigma_{\min}=5.7764$, $d_D \le 2.7700$ \\
+Thm.~\ref{thm:steered_register}(c) (8-mat Krein) & $D_{\mathrm{Lor}}^{(8)}$ ($C_{\mathrm{imag}}$, $\varepsilon_M'=+1$) & Krein $3.08\times 10^{-15}$; $J$-even $1.46\times 10^{-13}$ \\
+Remark (inner flow of $\rho_5$) & $A_1^{(L)}$, $K_1^{(L)}$ at $t=0.73$ & Conjugation identity $\le 2.72\times 10^{-14}$ \\
+Remark (windowed $d_s$ contrast) & Random $N=16$ ($\sigma\le 1$) vs.\ six-generator $S^2_{100}\times S^2_{100}$ & Random $d_s(1)=0.9531$ (still rising); $S^2\times S^2$: $d_s(0.002)=3.9973$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{Bott-Periodic Dimension Constraints and the CCvS Fermionic Entropy Ghost Obstruction}
+\label{sec:dim_and_ccvs}
+
+\subsection{Independent Euclidean Pfaffian and Lorentzian Krein admissibility (k = 2 mod 4)}
+
+Consider a $k$-qubit Clifford register $\Hcal_\reg = (\mathbb{C}^2)^{\otimes k}$ ($d=2k$) tensored with a fixed internal finite real spectral triple $(\Acal_F, \Hcal_F, D_F, J_F, \gamma_F)$ of KO-dimension~$6$ ($J_F^2 = +\one$, $J_F D_F = +D_F J_F$, $J_F \gamma_F = -\gamma_F J_F$), taken here as an explicit algebraic input. KO-dimension~$6$ for the finite space was introduced by Connes~\cite{Connes2006} and Barrett~\cite{Barrett2007} specifically to obtain total KO-dimension compatible with four-dimensional spacetime (resolving fermion doubling and permitting right-handed Majorana masses in the Standard Model, and in the Pati--Salam triples of~\cite{XII}). The condition $k \equiv 2 \pmod 4$ derived below is therefore a structural consistency constraint on the register, not an independent ab initio derivation of $d=4$. On $\Hcal_{\mathrm{tot}} = \Hcal_M \otimes \Hcal_F$ we use the product Dirac operator $D_{\mathrm{tot}} = D_M \otimes \one_F + \gamma_M \otimes D_F$ and the standard product real structure
+\begin{equation}
+  J_{\mathrm{tot}} := J_M \otimes J_F \quad (k \text{ even}), \qquad J_{\mathrm{tot}} := J_M \otimes J_F\gamma_F \quad (k \text{ odd}),
+  \label{eq:Jtot_def}
+\end{equation}
+where $J_M = J_\reg \otimes J_\GNS$ carries the Euclidean register signs of KO-dimension $s_\reg$ with $\varepsilon'_M=+1$ (the convention of the KO sign table). For $D_F \neq 0$ this is the choice for which $J_{\mathrm{tot}}$ has definite parity on the full $D_{\mathrm{tot}}$ and the KO-dimensions add, $s_{\mathrm{tot}} = s_\reg + 6 \pmod 8$. Let $\gamma_{\mathrm{tot}} = \gamma_M \otimes \gamma_F$ and $\Hcal_+ := \frac{1}{2}(\one + \gamma_{\mathrm{tot}})\Hcal_{\mathrm{tot}}$ be the positive-chirality Weyl subspace on which the Grassmann fermionic action is evaluated.
+
+\paragraph{Scope of the two tests.}
+Building on Connes~\cite{Connes2006}, Barrett~\cite{Barrett2007} and the KO classification of chiral integrals in Barrett~\cite[Sec.~5]{Barrett2024}, we give the explicit Pfaffian modulus identity for this product and enumerate all eight choices of $(C,\varepsilon'_M,J_F^{\rm eff})$ in \emph{each} metric convention. Equivalently, the two signatures give sixteen trials, eight of which match the mass parity (two choices of $C$, two matched parity/internal pairs and two metric signs). For odd $k$ the matched pairs are reversed and chirality alone suffices. Either signature-class test selects the same congruence without invoking the other. Assigning the one-time mixed signatures to the Krein test is a modeling choice. The Hermitian sign audit in (b) remains valid on $(5,1)$ and $(1,5)$, and (c) implies no inconsistency of Hermitian constructions there.
+
+\begin{theorem}[Independent Euclidean Pfaffian and Lorentzian Krein Admissibility]
+\label{thm:dim_selection}
+For a $k$-qubit Clifford register $\Hcal_\reg = (\mathbb{C}^2)^{\otimes k}$ ($d=2k$, $k \ge 0$) tensored with a KO-dimension~$6$ internal matter triple $F$ whose internal operator is nonzero, $D_F \neq 0$:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Euclidean $(2k,0)$ chiral Pfaffian admissibility.} Let $D_{\mathrm{tot}} = D_M \otimes \one_F + \gamma_M \otimes D_F$ with $D_M$ odd-chiral and Hermitian with $\varepsilon'_M=+1$ (the KO sign-table convention), $D_F \neq 0$, and let $J_{\mathrm{tot}}$ be the standard product real structure~\eqref{eq:Jtot_def}, which has definite parity on the full operator $D_{\mathrm{tot}}$. Then the positive-chirality Grassmann bilinear form $M_+ := (U_{J_{\mathrm{tot}}}^\dagger D_{\mathrm{tot}})|_{\Hcal_+}$ is admissible as a non-identically-zero skew-symmetric form ($M_+^T = -M_+$) if and only if $s_{\mathrm{tot}} = (2k + 6) \pmod 8 = 2$, i.e.,
+  \begin{equation}
+    k \equiv 2 \pmod 4 \qquad (d = 4, 12, 20, \dots).
+    \label{eq:k_mod_4}
+  \end{equation}
+  Whenever $k \equiv 2 \pmod 4$ and $D_{\mathrm{tot}}$ is invertible (non-degenerate), the chiral Pfaffian is nonzero and obeys the exact magnitude identity $|\Pf(M_+)| = \det(D_{\mathrm{tot}}^2)^{1/8}$. The exclusion of $d = 8$ ($k=4$) uses $D_F \neq 0$: if $D_F = 0$, the alternative real structure $J' = J_M \otimes J_F\gamma_F$ commutes with $D_{\mathrm{tot}} = D_M \otimes \one_F$, squares to $-\one$ and anticommutes with $\gamma_{\mathrm{tot}}$, and yields a nonzero skew form at $d=8$; for $D_F \neq 0$, $J'$ reverses the sign of the mass term $\gamma_M\otimes D_F$ and has no definite parity when the kinetic term is nonzero.
+  \item \textbf{Hermitian sign audit across signatures.} Across all $15$ Clifford signatures $(p,q)$ with $p+q = 2k$ for $k = 1,2,3$, the formal Hermitian sign condition $s_{\mathrm{tot}} = (p - q + 6) \pmod 8 = 2$ holds exclusively for $(4,0),(0,4)$ at $k=2$ and for $(5,1),(1,5)$ at $k=3$; the latter are the six-dimensional Lorentzian signatures in Clifford labelling.
+  \item \textbf{Lorentzian Krein chiral Weyl admissibility.} In either Lorentzian sign convention, (time, space) $= (1,2k-1)$ or $(2k-1,1)$ ($k \ge 1$), with fundamental symmetry $\eta = \gamma^1 \otimes \one_{N^2} \otimes \one_F$, consider any Krein-self-adjoint product Dirac operator $D_{\mathrm{tot},L} = D_{\mathrm{Lor},M} \otimes \one_F + i\gamma_M \otimes D_F$ whose geometric factor $D_{\mathrm{Lor},M}$ is odd-chiral ($\{D_{\mathrm{Lor},M}, \gamma_M\} = 0$) and obeys uniform real-structure parity $J_M D_{\mathrm{Lor},M} = \varepsilon_M' D_{\mathrm{Lor},M} J_M$ ($\varepsilon_M' \in \{+1,-1\}$, as explicitly realized by $D_{\mathrm{Lor}}^{(8)}$ in Theorem~\ref{thm:steered_register}(c) at $k=2$), with $D_F \neq 0$. In each metric convention, among all $8$ combinations of Jordan--Wigner charge conjugation ($C_{\mathrm{imag}}$ or $C_{\mathrm{real}}$), geometric parity ($\varepsilon_M' = \pm 1$), and internal real structure ($J_F$ or $J_F\gamma_F$), we retain those giving uniform parity for both terms. The chiral Krein bilinear form $M_L := (U_{J_{\mathrm{tot}}}^\dagger \eta_{\mathrm{tot}} D_{\mathrm{tot},L})|_{\Hcal_+}$ obeys:
+  \begin{itemize}
+    \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item for every odd $k$ ($d=2,6,10,\dots$), $\varepsilon_{\mathrm{tot}}'' = (-1)^k = -1$, forcing $M_L \equiv 0$ identically;
+    \item for every even $k$ ($d=4,8,12,\dots$), $\varepsilon_{\mathrm{tot}}'' = +1$ and, for the parity-matched pairs $(J_F, \varepsilon_M'=+1)$ and $(J_F\gamma_F, \varepsilon_M'=-1)$, $M_L^T = (-1)^{k/2} M_L$.
+  \end{itemize}
+  Hence a non-identically-zero Grassmann-antisymmetric Lorentzian Krein chiral Weyl action (with non-vanishing kinetic and mass blocks for $D_{\mathrm{Lor},M}, D_F \neq 0$, and full rank whenever $D_{\mathrm{tot},L}$ is invertible) is admissible if and only if $k \equiv 2 \pmod 4$. The two sign conventions describe the same Lorentzian signature, so they provide a consistency check rather than independent evidence.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Write $J_{\mathrm{tot}} \psi = U_J \psi^*$ in an orthonormal basis where $\gamma_{\mathrm{tot}}$ is real diagonal. The relations $J_{\mathrm{tot}}^2 = \varepsilon_{\mathrm{tot}}\one$ and $J_{\mathrm{tot}} D_{\mathrm{tot}} = \varepsilon_{\mathrm{tot}}' D_{\mathrm{tot}} J_{\mathrm{tot}}$ read $U_J^* = \varepsilon_{\mathrm{tot}} U_J^\dagger$ and $D_{\mathrm{tot}}^* U_J^\dagger = \varepsilon_{\mathrm{tot}}' U_J^\dagger D_{\mathrm{tot}}$. Since $D_{\mathrm{tot}} = D_{\mathrm{tot}}^\dagger$ implies $D_{\mathrm{tot}}^T = D_{\mathrm{tot}}^*$, the bilinear matrix $M := U_J^\dagger D_{\mathrm{tot}}$ obeys
+\begin{equation}
+  M^T = D_{\mathrm{tot}}^* (U_J^\dagger)^T = \varepsilon_{\mathrm{tot}} D_{\mathrm{tot}}^* U_J^\dagger = \varepsilon_{\mathrm{tot}} \varepsilon_{\mathrm{tot}}' M.
+  \label{eq:eucl_transpose}
+\end{equation}
+Because $D_{\mathrm{tot}}\gamma_{\mathrm{tot}} = -\gamma_{\mathrm{tot}} D_{\mathrm{tot}}$, $D_{\mathrm{tot}}$ maps $\Hcal_+$ into $\Hcal_-$, so $M = U_J^\dagger D_{\mathrm{tot}}$ maps $\Hcal_+$ into $\Hcal_+$ (rather than vanishing identically on $\Hcal_+$) if and only if $J_{\mathrm{tot}}\gamma_{\mathrm{tot}} = -\gamma_{\mathrm{tot}} J_{\mathrm{tot}}$, i.e.\ $\varepsilon_{\mathrm{tot}}'' = -1$. In the KO-dimension table for even $s_{\mathrm{tot}} \in \{0,2,4,6\}$, $\varepsilon_{\mathrm{tot}}'' = -1$ occurs at $s_{\mathrm{tot}} \in \{2,6\}$, where $\varepsilon_{\mathrm{tot}}' = +1$; requiring Grassmann antisymmetry $\varepsilon_{\mathrm{tot}}\varepsilon_{\mathrm{tot}}' = -1$ uniquely selects $\varepsilon_{\mathrm{tot}} = -1$, i.e.\ $s_{\mathrm{tot}} = 2 \pmod 8$. For Euclidean $(2k,0)$, $s_\reg = 2k \pmod 8$, so $(2k+6) \equiv 2 \pmod 8 \iff k \equiv 2 \pmod 4$. Moreover, when $\varepsilon_{\mathrm{tot}}'' = -1$, $U_J^\dagger(\Hcal_-) = \Hcal_+$ and $D_{\mathrm{tot}}(\Hcal_+) \subset \Hcal_-$, so the restriction $M_+ = (U_J^\dagger D_{\mathrm{tot}})|_{\Hcal_+}$ loses no image components and satisfies $M_+^\dagger M_+ = (D_{\mathrm{tot}} U_J U_J^\dagger D_{\mathrm{tot}})|_{\Hcal_+} = D_{\mathrm{tot}}^2|_{\Hcal_+}$. Because $D_{\mathrm{tot}}$ anticommutes with $\gamma_{\mathrm{tot}}$, $D_{\mathrm{tot}}^2$ is isospectral on $\Hcal_+$ and $\Hcal_-$ (whenever $D_{\mathrm{tot}}$ is invertible, $D_{\mathrm{tot}}|_{\Hcal_+} : \Hcal_+ \to \Hcal_-$ is an isomorphism intertwining $D_{\mathrm{tot}}^2|_{\Hcal_+}$ and $D_{\mathrm{tot}}^2|_{\Hcal_-}$), giving $|\det M_+|^2 = \det(D_{\mathrm{tot}}^2|_{\Hcal_+}) = \det(D_{\mathrm{tot}}^2)^{1/2}$ and therefore $|\Pf(M_+)| = |\det M_+|^{1/2} = \det(D_{\mathrm{tot}}^2)^{1/8}$; in particular $M_+$ has full rank exactly when $D_{\mathrm{tot}}$ is invertible. Finally, $D_F \ne 0$ enters through the definite parity of $J_{\mathrm{tot}}$ on $D_{\mathrm{tot}}$: since $J_M\gamma_M J_M^{-1} = \varepsilon_M''\gamma_M$, the mass term $\gamma_M\otimes D_F$ has the same $J_{\mathrm{tot}}$-parity as $D_M\otimes\one_F$ only for the choice~\eqref{eq:Jtot_def}, so the sign table above applies with $s_{\mathrm{tot}} = s_\reg + 6$. For $D_F = 0$ (e.g.\ at $k=4$, $s_\reg = 0$), the mass term is absent and the alternative $J' = J_M\otimes J_F\gamma_F$, with $(\varepsilon,\varepsilon',\varepsilon'') = (-1,+1,-1)$, gives a nonzero skew form, as checked in Script~2. Statement (b) follows identically from $s_\reg = (p-q)\pmod 8$.
+
+(c) Use the Jordan--Wigner basis of $\mathrm{Cl}(2k,\mathbb C)$. The odd generators $g_1, g_3, \dots, g_{2k-1}$ are real symmetric. The even generators $g_2, g_4, \dots, g_{2k}$ are imaginary antisymmetric. Here $\gamma_\reg = \sigma_z^{\otimes k}$ is real diagonal, and $\eta = g_1$. For mostly-plus signature $(1,2k-1)$, set $\gamma_L = (i g_1, g_2, \dots, g_{2k})$ and define the Krein-self-adjoint basis $O_a := i\gamma_L^a = (-g_1, i g_2, i g_3, \dots, i g_{2k})$. For mostly-minus signature $(2k-1,1)$, set $\gamma_L = (g_1, i g_2, \dots, i g_{2k})$ and define the Krein-self-adjoint basis directly without an extra factor of $i$: $O_a := \gamma_L^a = (+g_1, i g_2, i g_3, \dots, i g_{2k})$ (which preserves $\eta O_a^\dagger \eta = O_a$, whereas multiplying by $i$ would reverse Krein-adjoint parity). In \emph{both} signatures, the $2k$ matrices $O_a$ consist of $k+1$ real matrices $\{\pm g_1, i g_2, i g_4, \dots, i g_{2k}\}$ and $k-1$ imaginary matrices $\{i g_3, i g_5, \dots, i g_{2k-1}\}$. Both canonical charge conjugations---$C_{\mathrm{imag}}$ (product of the $k-1$ imaginary $O_a$) and $C_{\mathrm{real}}$ (product of the $k+1$ real $O_a$)---contain $k \pm 1$ anticommuting gamma factors, so each obeys $C \gamma_\reg^* C^\dagger = (-1)^{k-1}\gamma_\reg$. Tensoring with either $J_F$ or $J_F\gamma_F$ (both anticommuting with $\gamma_F$) yields
+\begin{equation}
+  \varepsilon_{\mathrm{tot}}'' = (-1)^{k-1} \cdot (-1) = (-1)^k.
+  \label{eq:lor_chirality_sign}
+\end{equation}
+Because $\eta_{\mathrm{tot}}$ and $D_{\mathrm{tot},L}$ both anticommute with $\gamma_{\mathrm{tot}}$, their product $\eta_{\mathrm{tot}} D_{\mathrm{tot},L}$ \emph{commutes} with $\gamma_{\mathrm{tot}}$. Therefore $M_L = (U_{J_{\mathrm{tot}}}^\dagger \eta_{\mathrm{tot}} D_{\mathrm{tot},L})|_{\Hcal_+}$ is non-identically-zero on $\Hcal_+$ only if $J_{\mathrm{tot}}$ commutes with $\gamma_{\mathrm{tot}}$, i.e.\ $\varepsilon_{\mathrm{tot}}'' = +1$. By~\eqref{eq:lor_chirality_sign}, every odd $k$ forces $M_L \equiv 0$.
+
+Now let $k = 2m$ be even ($\varepsilon_{\mathrm{tot}}'' = +1$). Since $\eta_{\mathrm{tot}} D_{\mathrm{tot},L}$ is Hermitian (by Krein self-adjointness), repeating~\eqref{eq:eucl_transpose} with $J_{\mathrm{tot}}\eta_{\mathrm{tot}} = \varepsilon_\eta \eta_{\mathrm{tot}} J_{\mathrm{tot}}$ and $J_{\mathrm{tot}} D_{\mathrm{tot},L} = \varepsilon_L' D_{\mathrm{tot},L} J_{\mathrm{tot}}$ gives $M_L^T = \varepsilon_{\mathrm{tot}} \varepsilon_\eta \varepsilon_L' M_L$. Because $J_M(i\gamma_M)J_M^{-1} = -i(-1)^{k-1}\gamma_M = +i\gamma_M$ for even $k$, uniform total parity across both kinetic and mass terms requires $(\varepsilon_M' = +1, J_F)$ (giving $\varepsilon_L' = +1, \varepsilon_F = +1$) or $(\varepsilon_M' = -1, J_F\gamma_F)$ (giving $\varepsilon_L' = -1, \varepsilon_F^{(\gamma)} = -1$); in both compatible pairs $\varepsilon_F^{(\mathrm{eff})} \varepsilon_L' = +1$, reducing the transpose sign to $\varepsilon_r \varepsilon_\eta$. For $C_{\mathrm{imag}}$ ($r = 2m-1$ imaginary anti-Hermitian factors, none equal to $\eta=g_1$), $C^* = -C$ and $C^2 = (-1)^{r(r-1)/2}(-1)^r\one$, so $\varepsilon_r = (-1)^{r(r-1)/2} = (-1)^{m-1}$ while $\varepsilon_\eta = (-1)^r = -1$, giving $\varepsilon_r\varepsilon_\eta = (-1)^m$. For $C_{\mathrm{real}}$ ($r = 2m+1$ real factors: $\pm g_1$ with square $+\one$ and $2m$ factors $i g_{2j}$ with square $-\one$), $\varepsilon_r = (-1)^{r(r-1)/2}(-1)^{2m} = (-1)^m$ while $\eta=g_1$ commutes with itself and anticommutes with the other $2m$ factors, giving $\varepsilon_\eta = +1$ and again $\varepsilon_r\varepsilon_\eta = (-1)^m = (-1)^{k/2}$. Thus $M_L^T = -M_L$ holds if and only if $m$ is odd, i.e.\ $k \equiv 2 \pmod 4$. For full rank: $D_{\mathrm{tot},L}$ maps $\Hcal_+$ to $\Hcal_-$, the unitary $\eta_{\mathrm{tot}}$ maps $\Hcal_-$ back to $\Hcal_+$, and for $\varepsilon''_{\mathrm{tot}} = +1$ the unitary $U_J^\dagger$ preserves $\Hcal_+$, so $M_L$ is invertible on $\Hcal_+$ whenever $D_{\mathrm{tot},L}$ is invertible.
+\end{proof}
+
+\begin{corollary}[Minimality of the $k=2$, $d=4$ Register]
+\label{cor:k2_minimal}
+The smallest register admitted by either test has $k=2$ and $d=4$. Its eight odd Clifford matrices are four $1$-forms and their four Hodge-dual $3$-forms. We count higher forms only after removing both the vectors and their duals. At the first Bott repeat $k=6$ ($d=12$), the twelve $1$-forms and twelve dual $11$-forms account for $24$ matrices, leaving $2{,}048-24=2{,}024$ higher forms.
+\end{corollary}
+
+Ancillary Script~2 confirms Theorem~\ref{thm:dim_selection} on an $8$-dimensional random KO-$6$ sign-class internal operator across $k=0\dots 3$ (Euclidean) and $k=1\dots 4$ (exhaustive Lorentzian Krein sweep in both sign conventions and all $8$ sign choices, explicitly including all $8$ vector$+$axial terms of $D_{\mathrm{Lor}}^{(8)}$ at $k=2$), on a random $96$-dimensional KO-$6$ sign-class internal operator (matching the three-generation Pati--Salam Hilbert-space dimension) at $k=2$ ($\dim\Hcal_+ = 768$, $|\ln|\Pf(M_+)| - \ln\det(D^2)^{1/8}| = 1.02\times 10^{-12}$, with the Pfaffian phase constant relative to a reference draw across independent draws; the absolute phase is convention-dependent and is not asserted), across all $15$ signatures at $k=1,2,3$, and on the $d=8$ role of $D_F \neq 0$ (Table~\ref{tab:dim_selection}). Every admissible form is nonzero with full rank, since in each case $M_+^\dagger M_+$ or $M_L$ is unitarily related to the invertible $D_{\mathrm{tot}}^2|_{\Hcal_+}$ or $D_{\mathrm{tot},L}|_{\Hcal_+}$.
+
+\begin{table}[t]
+\centering
+\caption{Independent tests with $D_F\ne0$ (Script~2). The signs $s_\reg,s_{\rm tot}$ and Pfaffian column refer to $(2k,0)$. Krein counts give full-rank antisymmetric forms among eight trials per metric convention. The signature audit lists all $(p,q)$ with $s_{\rm tot}=2$ for $k=1,2,3$.}
+\label{tab:dim_selection}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{} r r r r r c c c l @{}}
+\toprule
+$k$ & $d$ & $s_\reg$ & $s_{\mathrm{tot}}$ & $2^{2k-1}$ & Eucl.\ Pf & Lor.\ Krein & Audit $s_{\mathrm{tot}}=2$ & Status \\
+\midrule
+$0$ & $0$  & $0$ & $6$ & $0$     & No (sym.)  & ---          & None            & Excluded (Grassmann $0$) \\
+$1$ & $2$  & $2$ & $0$ & $2$     & No (chiral)& $0/8,\;0/8$  & None            & Excluded \\
+$\mathbf{2}$ & $\mathbf{4}$ & $\mathbf{4}$ & $\mathbf{2}$ & $\mathbf{8}$ & \textbf{Yes} & $\mathbf{4/8,\;4/8}$ & $(4,0),(0,4)$ & \textbf{Smallest admissible} \\
+$3$ & $6$  & $6$ & $4$ & $32$    & No (chiral)& $0/8,\;0/8$  & $(5,1),(1,5)$   & Krein form zero \\
+$4$ & $8$  & $0$ & $6$ & $128$   & No (KO)  & $0/8,\;0/8$  & ---             & Excluded (needs $D_F\neq 0$) \\
+$5$ & $10$ & $2$ & $0$ & $512$   & No (KO)& $0$ (Bott)   & ---             & Excluded \\
+$6$ & $12$ & $4$ & $2$ & $2{,}048$& Yes (KO) & Yes (Bott) & ---             & $24$ vector/dual, $2{,}024$ higher \\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright
+The odd count $2^{2k-1}$ applies for $k\ge1$. At $k=0$ it would give $1/2$, whereas the odd subspace is zero. KO denotes sign-table predictions ($k=4,5,6$), distinct from the separate $d=8$ mass-term check. Krein entries at $k=5,6$ follow by Bott periodicity. Script~2's raw degree counts include duals among degrees above one. The last column groups them with vectors as in Corollary~\ref{cor:k2_minimal}.
+\end{table}
+
+\subsection{Complete monotonicity and the spacelike spin-2 pole of the CCvS fermionic entropy cutoff}
+
+We next test the leading information-theoretic proposal for deriving a bosonic spectral action from quantum states: the Chamseddine--Connes--van Suijlekom (CCvS) identity~\cite{CCvS2019} showing that the von Neumann entropy of a second-quantized fermionic KMS state equals $\Tr\bigl(f_\CCvS(D^2/\Lambda^2)\bigr)$ with
+\begin{equation}
+  f_\CCvS(v) := h(\sqrt{v}) = \ln\!\bigl(1 + e^{-\sqrt{v}}\bigr) + \frac{\sqrt{v}}{1 + e^{\sqrt{v}}} \qquad (v \ge 0).
+  \label{eq:f_ccvs}
+\end{equation}
+Chamseddine, Connes and van Suijlekom established the entropy cutoff, its moments, the Laplace representation, both dual series in~\eqref{eq:rho_ccvs_dual} and strict positivity of $\rho_\CCvS(t)$ for $t>0$~\cite[Sec.~4, Lemma~4.3, Proposition~4.4 and Lemma~4.5]{CCvS2019}. Their positivity argument immediately after Proposition~4.4 uses the Jacobi triple product. Parts~(a)--(b) review these results, with an elementary alternative positivity proof and a 50-digit check of the dual series. The contribution of part~(c) is the application of Paper~XX's general Level~1 positive-density obstruction~\cite{XX} to the entropy cutoff and the numerical determination of its ghost pole and residue.
+
+On flat four-dimensional Euclidean space (with $z = k_E^2/\Lambda^2$, continued to Lorentzian momenta via $k_E^2 = +p^2$ in the mostly-plus $(-,+,+,+)$ convention where $z > 0$ is spacelike, or equivalently $k_E^2 = -p^2$ in mostly-minus), the transverse-traceless spin-$2$ propagator of a single-trace spectral action $\Tr(f(D^2/\Lambda^2))$ with $f(v) = \int_0^\infty \rho(t) e^{-tv}\,\dd t$ and positive moments $M_2 := \int_0^\infty f(v)\,\dd v$, $M_4 := \int_0^\infty v f(v)\,\dd v$ is $G_2(z) = [z\,\Pi_2(z)]^{-1}$, where~\cite{BarvinskyVilkovisky1990,VIII,XX}
+\begin{equation}
+  \Pi_2(z) = 1 + \frac{6 z}{M_2} \int_0^\infty \rho(t)\, F_W(t z)\,\dd t, \qquad
+  F_W(u) = \frac{1}{3u} + \frac{2(f_s(u)-1)}{u^2} + \frac{f_s(u)-1}{2u},
+  \label{eq:Pi2_def}
+\end{equation}
+with $f_s(u) = \int_0^1 e^{-u\xi(1-\xi)}\,\dd\xi$. The massless graviton pole at $z=0$ has residue $+1$.
+
+\begin{theorem}[Complete Monotonicity and Spacelike Spin-2 Pole of the CCvS Cutoff]
+\label{thm:ccvs_nogo}
+The CCvS fermionic entropy cutoff~\eqref{eq:f_ccvs} satisfies:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Zeta moments (cf.~\cite{CCvS2019}).} $M_0 = f_\CCvS(0) = \ln 2$, $M_2 = \frac{9}{2}\zeta(3) \approx 5.409256$, and $M_4 = \frac{225}{4}\zeta(5) \approx 58.327186$.
+  \item \textbf{Laplace density and positivity (cf.~\cite{CCvS2019}).} For all $v \ge 0$, $f_\CCvS(v) = \int_0^\infty \rho_\CCvS(t) e^{-tv}\,\dd t$, where the spectral density admits two dual convergent series on $(0,\infty)$,
+  \begin{equation}
+    \rho_\CCvS(t) = \sum_{n=1}^\infty (-1)^{n-1} \frac{n^2}{4\sqrt{\pi}\, t^{5/2}} e^{-n^2/(4t)}
+    = \sum_{k=0}^\infty \!\left(2\pi^2(2k+1)^2 - \frac{1}{t}\right) e^{-\pi^2(2k+1)^2 t},
+    \label{eq:rho_ccvs_dual}
+  \end{equation}
+  and satisfies $\rho_\CCvS(t) > 0$ strictly for every $t \in (0,\infty)$. Hence $f_\CCvS$ is strictly completely monotone on $(0,\infty)$. Our alternative proof splits the two series at $t_0=0.06$, using termwise positivity above the split and an alternating-series bound below it. Script~2 compares the two sums at $t=0.1$ using 50 working digits.
+  \item \textbf{Level~1 obstruction and the CCvS ghost pole.} The spin-$2$ factor~\eqref{eq:Pi2_def} obeys $\Pi_2(0)=1$, $\Pi_2'(0) = -3 M_0/(10 M_2) = -0.038442$, and $\lim_{z\to+\infty} z\,\Pi_2(z) = -6 M_4/M_2 = -75\zeta(5)/\zeta(3) \approx -64.697088 < 0$. This is the Level~1 sign change for a positive Laplace density with finite $M_4$ and $0<M_2<\infty$. Thus $\Pi_2$ has at least one positive real zero, giving a spacelike pole of $G_2$. Float64 nested adaptive quadrature (Script~2) gives $\Pi_2(71.97)\approx+9.91\times10^{-6}$ and $\Pi_2(71.98)\approx-3.02\times10^{-5}$. The numerical root and slope are
+  \begin{equation}
+    z_+^\CCvS = 71.9724709334, \qquad \Pi_2'(z_+^\CCvS) = -4.008608\times 10^{-3} < 0,
+    \label{eq:z_plus_ccvs}
+  \end{equation}
+  at which the Euclidean propagator $G_2(z) = [z\,\Pi_2(z)]^{-1}$ has negative residue
+  $\operatorname{Res}_{z_+^\CCvS} G_2 = [z_+^\CCvS \Pi_2'(z_+^\CCvS)]^{-1} = -3.466091 < 0$,
+  opposite in sign to the massless graviton residue $+1$ at $z=0$. Uniqueness of the zero on $(0,72)$ is not proved analytically (the kernel $u F_W(u)$ is not monotone); Script~2 records $\Pi_2$ on a coarse grid of $(0,71.9]$ as numerical evidence only.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Substituting $v=x^2$ ($\dd v = 2x\,\dd x$) and integrating $\ln(1+e^{-x})$ by parts once yields $\int_0^\infty 2x^p h(x)\,\dd x = \frac{2(p+2)}{p+1}\int_0^\infty \frac{x^{p+1}}{1+e^x}\,\dd x = \frac{2(p+2)}{p+1}(1 - 2^{-(p+1)})\Gamma(p+2)\zeta(p+2)$. Setting $p=1$ and $p=3$ yields $M_2 = \frac{9}{2}\zeta(3)$ and $M_4 = \frac{225}{4}\zeta(5)$, while $f_\CCvS(0) = \ln 2$.
+
+(b) Expanding~\eqref{eq:f_ccvs} for $x = \sqrt{v} > 0$ gives $f_\CCvS(v) = \sum_{n=1}^\infty (-1)^{n-1}\bigl(\frac{1}{n} e^{-n\sqrt{v}} + \sqrt{v} e^{-n\sqrt{v}}\bigr)$. Using $\mathcal{L}^{-1}[e^{-n\sqrt{v}}](t) = \frac{n}{2\sqrt{\pi}t^{3/2}} e^{-n^2/(4t)}$ and $\mathcal{L}^{-1}[\sqrt{v} e^{-n\sqrt{v}}](t) = \bigl(\frac{n^2}{4\sqrt{\pi}t^{5/2}} - \frac{1}{2\sqrt{\pi}t^{3/2}}\bigr)e^{-n^2/(4t)}$, the $t^{-3/2}$ terms cancel identically for every $n \ge 1$, leaving the nonnegative functions $\rho_n(t) := \frac{n^2}{4\sqrt{\pi}\,t^{5/2}} e^{-n^2/(4t)}$ with $\int_0^\infty \rho_n(t) e^{-tv}\,\dd t = (\frac{1}{n} + \sqrt{v})e^{-n\sqrt{v}}$. For $v > 0$, $\sum_n \int_0^\infty \rho_n(t)e^{-tv}\,\dd t = \sum_n (\frac{1}{n}+\sqrt{v})e^{-n\sqrt{v}} < \infty$, so by Tonelli's theorem $\sum_n \rho_n e^{-tv}$ is integrable and Fubini's theorem justifies exchanging the alternating sum with the Laplace integral; $v = 0$ then follows from continuity of both sides as $v \to 0^+$ (monotone convergence for the integral of the positive density established below). This gives the first equality of~\eqref{eq:rho_ccvs_dual}. Applying Poisson summation to the alternating Gaussian sum (the Jacobi $\theta_4$ modular transformation) gives
+\[
+  1 + 2\sum_{n=1}^\infty (-1)^n e^{-n^2/(4t)} = 4\sqrt{\pi t} \sum_{k=0}^\infty e^{-\pi^2(2k+1)^2 t} \qquad (t > 0).
+\]
+Differentiating both sides with respect to $t$ yields $-2\sqrt{\pi t}\,\rho_\CCvS(t)$ on the left and $4\sqrt{\pi t}\sum_{k=0}^\infty\bigl(\frac{1}{2t}-\pi^2(2k+1)^2\bigr)e^{-\pi^2(2k+1)^2 t}$ on the right; dividing by $-2\sqrt{\pi t}$ gives the second equality of~\eqref{eq:rho_ccvs_dual}. For an elementary alternative to the triple-product argument, split at $t_0 = 0.06$. For $t \ge t_0$, every summand in the large-$t$ series has prefactor $2\pi^2(2k+1)^2 - t^{-1} \ge 2\pi^2 - t_0^{-1} \approx +3.07254 > 0$; for $0 < t \le t_0$, the magnitudes $a_n(t) := n^2 e^{-n^2/(4t)}$ in the small-$t$ alternating series decrease strictly for all $n \ge 1$ because $a_{n+1}/a_n = (\frac{n+1}{n})^2 e^{-(2n+1)/(4t)} \le 4 e^{-3/(4t_0)} \approx 1.491\times 10^{-5} < 1$, so by Leibniz's test $\rho_\CCvS(t) > (a_1(t)-a_2(t))/(4\sqrt{\pi}t^{5/2}) > 0$. Differentiating under the integral sign (the elementary direction of Bernstein's theorem: a Laplace transform of a positive density is completely monotone) gives $(-1)^n f_\CCvS^{(n)}(v) = \int_0^\infty t^n\rho_\CCvS(t)e^{-tv}\,\dd t > 0$ for all $n \ge 0$, $v > 0$, so $f_\CCvS$ is strictly completely monotone on $(0,\infty)$.
+
+(c) As $u \to +\infty$, $f_s(u) = \frac{2}{u} + \frac{4}{u^2} + O(u^{-3})$, whence $F_W(u) = -\frac{1}{6u} - \frac{1}{u^2} + O(u^{-3})$. Set $\varphi(u) := u^2 F_W(u) + \frac{u}{6} + 1$; since $F_W$ is continuous on $[0,\infty)$ with $F_W(0) = -\frac{1}{20}$, $\varphi$ is bounded on $(0,\infty)$, $\varphi(0^+) = 1$, and $\varphi(u) = O(u^{-1})$ as $u \to \infty$. Using $\int_0^\infty t^{-1}\rho_\CCvS(t)\,\dd t = M_2$ and $\int_0^\infty t^{-2}\rho_\CCvS(t)\,\dd t = M_4$ in~\eqref{eq:Pi2_def}, the Einstein term cancels exactly and
+\[
+  z\,\Pi_2(z) = -\frac{6M_4}{M_2} + \frac{6}{M_2}\int_0^\infty \frac{\rho_\CCvS(t)}{t^2}\,\varphi(tz)\,\dd t .
+\]
+The integrand is dominated by $\|\varphi\|_\infty \rho_\CCvS(t)t^{-2}$, which is integrable because $\rho_\CCvS > 0$ and $M_4 < \infty$, and tends to $0$ pointwise as $z \to \infty$; dominated convergence gives $\lim_{z\to+\infty} z\,\Pi_2(z) = -6M_4/M_2 = -75\zeta(5)/\zeta(3) < 0$. Hence $\Pi_2(0)=1 > 0$ and $\Pi_2(z) < 0$ for large $z$ force a positive root by the Intermediate Value Theorem. Script~2 numerically verifies the $\theta_4$ seam agreement $1.46\times 10^{-51}$ at $t=0.1$ (the only $50$-digit computation; the moments and all quadratures are float64), maximum Laplace reconstruction error $\approx 1.11\times 10^{-16}$, the sign-change bracket $[71.97, 71.98]$, and the integral derivative $\Pi_2'(z_+^\CCvS) = \frac{6}{M_2}\int_0^\infty \rho_\CCvS(t) g'(t z_+^\CCvS)\,\dd t = -4.008608\times 10^{-3} < 0$ (where $g(u):=u F_W(u)$, agreeing with central finite differences to within $1.17\times 10^{-12}$), numerically identifying a simple spacelike pole with residue $-3.466091$ (without rigorous interval-arithmetic error bounds on the quadrature).
+\end{proof}
+
+Thus, within the flat four-dimensional single-trace continuum framework of Paper~XX (Level~1), replacing a prescribed cutoff function by the CCvS fermionic von Neumann entropy does not remove the spacelike spin-$2$ pole. We stress a physical caveat: $z_+ \approx 72$ corresponds to $|k| = \sqrt{z_+}\,\Lambda \approx 8.5\,\Lambda$, well above the cutoff scale, where the truncated flat-space form-factor expansion of a single-trace action need not be physically reliable; the result is a statement about this continuum propagator, not about a full non-perturbative theory. Alternative directions investigated in Part~II include retaining the finite-$N$ entire matrix action~\eqref{eq:master_action} as the microscopic definition or departing from the single-trace continuum structure via Clifford-graded multi-kernel completions (Paper~XX~\cite{XX}).
+
+% ===========================================================================
+\section{Flat Spectra, Biharmonic Support Bounds and Finite-Matrix Stationary Points}
+\label{sec:fuzzy_s3}
+
+\subsection{Flat-spectrum obstruction and exact self-modular quartic decomposition}
+
+We study the magnitude of the chiral Pfaffian on the minimal register. By Theorem~\ref{thm:dim_selection}(a), for $D_{\mathrm{tot}}=D_M\otimes\one_F+\gamma_M\otimes D_F$ with $D_F^2=\delta^2\one_F$, $\delta>0$, odd chirality of $D_M$ gives $D_{\mathrm{tot}}^2=(D_M^2+\delta^2\one)\otimes\one_F$. The unnormalized contribution from $n_F$ identical Pfaffians is therefore
+\[
+  -\ln|\Pf(M_+)|^{n_F}=-\frac{n_F\dim\Hcal_F}{8}\ln\det(D_M^2+\delta^2\one).
+\]
+We retain the geometric bosonic trace of~\eqref{eq:master_action} in cutoff units, set $D_M=D_K$ as a sector restriction and omit the Pfaffian phase. Script~2 checks relative phase constancy only on its sampled draws. For one $96$-dimensional internal space the log coefficient is $-12$ before normalization. Dividing the entire effective action by $4N$ gives $-3/N=-c_F/4$, hence $c_F=12/N$ in~\eqref{eq:S_pure}. We also explore other positive $c_F$ by the exact change of scale below. This dictionary assumes a geometric bosonic trace and a uniform internal mass in the fermionic determinant.
+
+First, recall from Paper~XIII~\cite{XIII} why an unrestricted eigenvalue spectrum of $D$ cannot yield a geometric manifold.
+
+\begin{theorem}[Flat-Spectrum Obstruction and Self-Modular Quartic Decomposition]
+\label{thm:flatness_and_trD4}
+For the chiral entire spectral action on finite-dimensional Dirac operators:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Unrestricted flat-squared collapse (unregulated and regulated).} For any $\kappa, \alpha, c_F > 0$ and $\delta \ge 0$, the chiral potential $V_\delta(x) = \kappa x e^{\alpha x} - c_F \ln(x + \delta^2)$ has strictly positive second derivative
+  \[
+    V_\delta''(x) = \kappa\alpha(2+\alpha x)e^{\alpha x} + \frac{c_F}{(x+\delta^2)^2} > 0
+  \]
+  on $(0,\infty)$ (and on $[0,\infty)$ for $\delta > 0$). If $\delta = 0$ or $\kappa\delta^2 < c_F$, then $V_\delta$ has a unique interior minimizer $x_* > 0$, forcing $D^2 = x_*\one$ with linear $d_s(\sigma) = 2\sigma x_*$; if $\delta > 0$ and $\kappa\delta^2 \ge c_F$, then $V_\delta'(x) > 0$ for all $x > 0$, forcing the boundary minimizer $x_* = 0$ ($D = 0$, $d_s(\sigma) \equiv 0$). In either case, minimizing $\sum_i V_\delta(\lambda_i^2)$ over unconstrained Hermitian matrices produces a flat-squared spectrum with zero Weyl plateau.
+  \item \textbf{Exact self-modular trace identities and compulsory zero modes.} On the pure self-modular $k=2$ register subspace
+  \begin{equation}
+    D_K := \sum_{\mu=1}^4 (i\gamma^\mu\gamma_5) \otimes K_\mu, \qquad K_\mu := [h_\mu, \cdot] = L(h_\mu) - R(h_\mu), \qquad h_\mu \in \Herm(N),
+    \label{eq:DK_def}
+  \end{equation}
+  let $\Delta_{\mathrm{mod}} := \sum_{\mu=1}^4 K_\mu^2$. Then $\dim\ker(D_K) \ge 4$ identically (forbidding $D_K^2 = x_*\one$ for any $x_* > 0$), and for all $h_1,\dots,h_4 \in \Herm(N)$:
+  \begin{align}
+    \Tr(D_K^2) &= 8N \sum_{\mu=1}^4 \bigl\|h_\mu - \tfrac{\Tr h_\mu}{N}\one_N\bigr\|_F^2,
+    \label{eq:TrDK2} \\
+    \Tr(D_K^4) &= 4 \Tr(\Delta_{\mathrm{mod}}^2) + 8N \sum_{1 \le \mu < \nu \le 4} \bigl\|[h_\mu, h_\nu]\bigr\|_F^2.
+    \label{eq:TrDK4}
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Strict convexity follows from $V_\delta''(x) > 0$, with $V_\delta'(0^+) = \kappa - c_F/\delta^2$ (for $\delta > 0$, or $-\infty$ for $\delta = 0$) and $V_\delta'(+\infty) = +\infty$. Thus the unique minimizer on $[0,\infty)$ is $x_* > 0$ when $\kappa\delta^2 < c_F$ (or $\delta=0$) and $x_* = 0$ when $\kappa\delta^2 \ge c_F$. At $D^2 = x_*\one$, $\Tr(e^{-\sigma D^2}) = (\dim\Hcal)\,e^{-\sigma x_*}$, giving $d_s(\sigma) = 2\sigma x_*$. (At $\delta=0,\kappa=0.30,\alpha=1,c_F=12$, Script~3 gives $x_* = 1.944196$, $V_0''(x_*)=11.4433$.)
+
+(b) For every $\xi \in \Hcal_\reg$, $\xi \otimes \one_N \in \ker(D_K)$ since $[h_\mu, \one_N] = 0$, giving $\dim\ker(D_K) \ge 4$. Set $\Gamma^\mu := i\gamma^\mu\gamma_5$. Using $\{\Gamma^\mu, \Gamma^\nu\} = 2\delta^{\mu\nu}\one_4$,
+\begin{equation}
+  D_K^2 = \one_4 \otimes \Delta_{\mathrm{mod}} + \sum_{1 \le \mu < \nu \le 4} (\Gamma^\mu \Gamma^\nu) \otimes [K_\mu, K_\nu].
+  \label{eq:DK_sq}
+\end{equation}
+Taking the trace kills the $\mu < \nu$ terms since $\Tr_4(\Gamma^\mu\Gamma^\nu) = 0$; using $\Tr_{M_N}(\ad_X^\dagger \ad_X) = 2N\|X\|_F^2 - 2|\Tr X|^2$ yields~\eqref{eq:TrDK2}. Squaring~\eqref{eq:DK_sq} and using $\Tr_4(\Gamma^\mu\Gamma^\nu\Gamma^\rho\Gamma^\sigma) = -4(\delta^{\mu\rho}\delta^{\nu\sigma} - \delta^{\mu\sigma}\delta^{\nu\rho})$ for $\mu<\nu,\rho<\sigma$ together with $[K_\mu, K_\nu] = \ad_{[h_\mu, h_\nu]}$ (anti-Hermitian, with traceless $[h_\mu,h_\nu]$) gives
+\[
+  \Tr(D_K^4) = 4\Tr(\Delta_{\mathrm{mod}}^2) + 4\sum_{\mu<\nu} \Tr_{M_N}\!\bigl(\ad_{[h_\mu,h_\nu]}^\dagger \ad_{[h_\mu,h_\nu]}\bigr)
+  = 4\Tr(\Delta_{\mathrm{mod}}^2) + 8N \sum_{\mu<\nu} \|[h_\mu,h_\nu]\|_F^2,
+\]
+proving~\eqref{eq:TrDK4}.
+\end{proof}
+
+Ancillary Script~3 verifies~\eqref{eq:TrDK2}--\eqref{eq:TrDK4} at $N=4,5$ to relative error $\le 2.11\times 10^{-16}$, and verifies the $N=16$ near-commuting connectivity crossover ($\eta_{\mathrm{nc}}>0$ collapses $\dim\ker\Delta_{\mathrm{mod}}$ from $16$ to $1$ while $d_{s,\max}$ varies smoothly from $1.9162$ to $1.9129$ at $\eta_{\mathrm{nc}}=0.02$). While~\eqref{eq:TrDK4} exhibits an explicit positive Yang--Mills commutator penalty at quartic order in the expansion of $\Tr(D_K^2 e^{\alpha D_K^2})$, it does not by itself prove global near-commuting dominance for the full non-commuting entire action; that competition is analyzed numerically in Section~\ref{sec:fuzzy_phases}.
+
+\subsection{Biharmonic support bounds and three-sphere stationarity}
+
+Consider first the commuting slice $[h_\mu, h_\nu] = 0$, where simultaneous diagonalization yields $h_\mu = \operatorname{diag}(x_{1,\mu}, \dots, x_{N,\mu})$, defining $N$ points $\mathbf{x}_1,\dots,\mathbf{x}_N \in \mathbb{R}^4$. Then $D_K^2 = \one_4 \otimes \Delta_{\mathrm{mod}}$ has eigenvalues $r_{ij}^2 := \|\mathbf{x}_i - \mathbf{x}_j\|^2$ with fourfold spinor multiplicity. The regulated chiral entire action $S_{\mathrm{pure}}$ of~\eqref{eq:S_pure} below carries an overall factor $\frac{1}{4}$ which exactly cancels this fourfold multiplicity, so on the commuting slice it reduces to
+\begin{equation}
+  E_N[X] := \frac{1}{N} \sum_{i,j=1}^N F(r_{ij}^2) - c_F \sum_{i,j=1}^N \ln(r_{ij}^2 + \delta^2).
+  \label{eq:commuting_energy}
+\end{equation}
+Because $F(0)=0$ and $r_{ii}^2 = 0$, the $N$ diagonal terms contribute only the configuration-independent constant $-c_F N \ln\delta^2$. Subtracting this diagonal constant and dividing by $N$ gives the normalized off-diagonal functional
+\begin{equation}
+  \frac{1}{N} E_N[X] + c_F \ln\delta^2 = \frac{1}{N^2}\sum_{i\neq j} F(r_{ij}^2) - \frac{c_F}{N}\sum_{i\neq j}\ln(r_{ij}^2 + \delta^2),
+  \label{eq:commuting_norm}
+\end{equation}
+whose formal continuum limit as $N \to \infty$ with $c_F' := N c_F > 0$ fixed (for a compactly supported Radon probability measure $\rho$ on $\mathbb{R}^4$, and either at fixed $\delta > 0$ or with $\delta = 0$ in the limit $\delta \to 0^+$) is
+\begin{equation}
+  \mathcal{E}_\delta[\rho] := \iint_{\mathbb{R}^4 \times \mathbb{R}^4} \Bigl[ F(\|\mathbf{x}-\mathbf{y}\|^2) - c_F' \ln\bigl(\|\mathbf{x}-\mathbf{y}\|^2 + \delta^2\bigr) \Bigr] \dd\rho(\mathbf{x})\,\dd\rho(\mathbf{y}).
+  \label{eq:continuum_energy}
+\end{equation}
+In two dimensions, $-\ln r^2$ is the fundamental solution of $-\Delta_2$, so quadratic confinement produces a uniform 2D disk. In four dimensions, $-\ln r^2$ is instead (up to normalization) the fundamental solution of the \emph{bi-Laplacian} $\Delta_4^2$, a comparatively weak repulsion.
+
+\paragraph{Related work.}
+Balagu\'e, Carrillo, Laurent and Raoul~\cite{BalagueCarrilloLaurentRaoul2013} relate the repulsive singularity of an interaction to the dimension of a local minimizer's support. The special case $F(u)=u$, $\delta=0$ here falls directly under Chafa\"i, Saff and Womersley~\cite[Theorem~1.2]{ChafaiSaffWomersley2023}. Indeed,
+\[
+  \iint |x-y|^2\,\dd\rho(x)\dd\rho(y)
+    =2\int |x|^2\,\dd\rho(x)-2\left|\int x\,\dd\rho(x)\right|^2 .
+\]
+Translation to the centroid leaves the pair energy invariant and removes the last term. This gives logarithmic repulsion with a quadratic external field in dimension four. Their theorem proves equilibrium condensation on a sphere in this case.
+
+In matrix models, Berenstein, Correa and V\'azquez~\cite{BerensteinCorreaVazquez2006} obtain an eigenvalue distribution on $S^5$. Filev and O'Connor study the approach to commutativity~\cite{FilevOConnor2013}, the critical role of $p=4$ in commuting $SO(p)$ models~\cite{FilevOConnor2014} and commuting quantum matrix models~\cite{FilevOConnor2015}. Theorem~\ref{thm:biharmonic_s3} gives a direct proof for the logarithmic pair interaction with finite regulator and an entire, convex confining term with nonnegative Taylor coefficients. The coefficient hypothesis controls the bi-Laplacian. For this broader class the spherical conclusion at $\delta=0$ concerns stationarity.
+
+\begin{theorem}[Equilibrium Support in Four Dimensions and $S^3_R$ Stationarity]
+\label{thm:biharmonic_s3}
+Let $\Delta_4 := \sum_{\mu=1}^4 \partial_\mu^2$ be the Euclidean Laplacian on $\mathbb{R}^4$, let $c_F' > 0$, $\delta \ge 0$, and let $F(u) = \sum_{m=1}^\infty c_m u^m$ be a power series with $c_m \ge 0$ for all $m \ge 1$ and infinite radius of convergence, with at least one positive coefficient, so that $F$ is entire and may be differentiated termwise (in particular $F(u) = u$, $F(u) = u + \alpha u^2$, and $F_{\mathrm{WH}}(u) = u e^{\alpha u}$ for all $\alpha \ge 0$).
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{No four-dimensional bulk equilibrium.} For every integer $m \ge 1$,
+  \begin{equation}
+    \Delta_4(r^{2m}) = 2m(2m+2)\,r^{2m-2} \ge 0, \qquad
+    \Delta_4^2(r^{2m}) = 16 m^2(m-1)(m+1)\,r^{2m-4} \ge 0.
+    \label{eq:radial_bilap}
+  \end{equation}
+  For every $\delta > 0$, pointwise on $\mathbb{R}^4$,
+  \begin{equation}
+    \begin{aligned}
+      \Delta_4\bigl(-\ln(r^2+\delta^2)\bigr) &= -\frac{4}{r^2+\delta^2} - \frac{4\delta^2}{(r^2+\delta^2)^2}, \\
+      \Delta_4^2\bigl(-\ln(r^2+\delta^2)\bigr) &= \frac{96\,\delta^4}{(r^2+\delta^2)^4} > 0,
+    \end{aligned}
+    \label{eq:reg_bilap}
+  \end{equation}
+  with $\int_{\mathbb{R}^4} 96\,\delta^4 (r^2+\delta^2)^{-4}\,\dd^4 x = 16\pi^2$ for every $\delta > 0$; as $\delta \to 0^+$, in the sense of distributions,
+  \begin{equation}
+    \Delta_4(-\ln r^2) = -\frac{4}{r^2}, \qquad
+    \Delta_4^2(-\ln r^2) = +16\pi^2\,\delta^{(4)}(\mathbf{x}).
+    \label{eq:log_bilap}
+  \end{equation}
+  Consequently, for every $\delta \ge 0$, every compactly supported equilibrium probability measure $\rho$ of~\eqref{eq:continuum_energy}---i.e.\ one whose effective potential $\Phi_\delta(\mathbf{x}) := \int [F(\|\mathbf{x}-\mathbf{y}\|^2) - c_F'\ln(\|\mathbf{x}-\mathbf{y}\|^2+\delta^2)]\,\dd\rho(\mathbf{y})$ equals a constant $\mu$ on $\operatorname{supp}(\rho)$ (for $\delta = 0$, quasi-everywhere on $\operatorname{supp}(\rho)$, as in the Euler--Lagrange conditions of logarithmic-type potential theory)---has empty four-dimensional interior. For every $\delta>0$ the support lies in a proper real-analytic subvariety of $\mathbb R^4$ and has \textbf{zero four-dimensional Lebesgue measure}.
+  \item \textbf{$SO(4)$-invariant $S^3_R$ stationarity and virial radius ($\delta \to 0^+$).} The uniform probability measure $\rho_{S^3_R}$ on the round three-sphere $S^3_R \subset \mathbb{R}^4$ of radius $R > 0$ has constant potential $\Phi_0$ on $S^3_R$ by $SO(4)$ invariance (stationarity on its support; the off-support inequality $\Phi_0 \ge \mu$ of a full equilibrium is not asserted) and is stationary under dilations $R \mapsto \lambda R$ if and only if $R$ satisfies the continuum virial equation
+  \begin{equation}
+    \frac{2}{\pi}\int_0^\pi u(\theta)\,F'\!\bigl(u(\theta)\bigr)\sin^2\theta\,\dd\theta = c_F', \qquad u(\theta) := 2R^2(1-\cos\theta).
+    \label{eq:s3_virial}
+  \end{equation}
+  For $F(u) = u + \alpha u^2$,~\eqref{eq:s3_virial} yields the closed form $2R^2 + 10\alpha R^4 = c_F'$. For any finite-$N$ stationary configuration of~\eqref{eq:commuting_energy}, the exact finite-configuration virial identity is $\frac{1}{N^2}\sum_{i\neq j} r_{ij}^2 F'(r_{ij}^2) = \frac{c_F}{N}\sum_{i\neq j} \frac{r_{ij}^2}{r_{ij}^2+\delta^2}$, whose $S^3_R$ angular-average approximation (for $\delta^2 \ll R^2$) is~\eqref{eq:s3_virial} with $c_F' = c_F(N-1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) For a radial function written in terms of $s = r^2$, $\Delta_4 f = f_{rr} + \frac{3}{r}f_r = 4s f'' + 8 f'$ and hence $\Delta_4^2 f = 16 s^2 f'''' + 96 s f''' + 96 f''$ (primes denote $\dd/\dd s$). For $f = s^m$ this gives $\Delta_4^2 f = s^{m-2}m(m-1)[16(m-2)(m-3) + 96(m-2) + 96] = 16m^2(m-1)(m+1)s^{m-2}$, i.e.~\eqref{eq:radial_bilap}. For $f = -\ln(s+\delta^2)$, write $w = s + \delta^2$; then $f' = -w^{-1}$, $f'' = w^{-2}$, $f''' = -2w^{-3}$, $f'''' = 6w^{-4}$, so $\Delta_4 f = 4s w^{-2} - 8w^{-1} = -4w^{-1} - 4\delta^2 w^{-2}$ and
+\[
+  \Delta_4^2 f = \frac{96 s^2 - 192 s w + 96 w^2}{w^4} = \frac{96 (w - s)^2}{w^4} = \frac{96\,\delta^4}{(r^2+\delta^2)^4},
+\]
+which is~\eqref{eq:reg_bilap}. With $\operatorname{Vol}(S^3) = 2\pi^2$ and $\int_0^\infty r^3 (r^2+\delta^2)^{-4}\,\dd r = \frac{1}{2}B(2,2)\,\delta^{-4} = \frac{1}{12}\delta^{-4}$, the total mass is $2\pi^2 \cdot 96 \cdot \frac{1}{12} = 16\pi^2$. Since $96\delta^4(r^2+\delta^2)^{-4} = \delta^{-4}\psi(\mathbf{x}/\delta)$ with $\psi(\mathbf{x}) = 96(1+|\mathbf{x}|^2)^{-4}$, this is an approximate identity, and $-\ln(r^2+\delta^2) \to -\ln r^2$ in $L^1_{\mathrm{loc}}$; letting $\delta \to 0^+$ gives~\eqref{eq:log_bilap} (equivalently, Gauss's theorem on $\mathbb{R}^4 \setminus B_\epsilon(0)$ yields $\Delta_4(r^{-2}) = -4\pi^2\delta^{(4)}$). All of these identities are also checked in Script~3 with $50$-digit mpmath arithmetic.
+
+\emph{Case $\delta>0$.} The potential is real analytic on all of $\mathbb R^4$. Indeed, complexify $|x-y|^2$ as $q(z,y)=\sum_{j=1}^4(z_j-y_j)^2$. For $|\operatorname{Im} z|<\delta$,
+\[
+  \operatorname{Re}(q(z,y)+\delta^2)
+  =|\operatorname{Re}z-y|^2+\delta^2-|\operatorname{Im}z|^2>0 .
+\]
+Thus the principal logarithm and $F(q)$ are holomorphic in this tube. On compact subsets their integrands are uniformly bounded for $y$ in the compact support of $\rho$, so integration preserves holomorphy. Restriction to real $z$ gives $\Phi_\delta$. Differentiating by~\eqref{eq:radial_bilap}--\eqref{eq:reg_bilap} gives
+\[
+  \begin{aligned}
+    \Delta_4^2\Phi_\delta(\mathbf{x}) &= \int \Delta_4^2 F(\|\mathbf{x}-\mathbf{y}\|^2)\,\dd\rho(\mathbf{y}) \\
+    &\quad + c_F'\int \frac{96\,\delta^4}{(\|\mathbf{x}-\mathbf{y}\|^2+\delta^2)^4}\,\dd\rho(\mathbf{y}) > 0
+  \end{aligned}
+\]
+at every point. The first term is nonnegative and the second is strictly positive. Hence $\Phi_\delta-\mu$ is a nontrivial real-analytic function and its zero set is a proper real-analytic subvariety containing $\operatorname{supp}\rho$. To see that this set is null, at each zero take a derivative of minimal nonzero order, which exists by analyticity and connectedness. Removing one differentiation gives a derivative that vanishes there with nonzero gradient. The regular zero loci of these countably many derivatives are locally smooth hypersurfaces, hence Lebesgue null. Their union covers the level set. This also excludes positive-measure supports with empty interior, including fat Cantor sets.
+
+\emph{Case $\delta = 0$.} Here the equilibrium condition holds quasi-everywhere on $\operatorname{supp}\rho$, i.e.\ outside a set of zero capacity for the logarithmic-type kernel. Such sets have Lebesgue measure zero (normalized Lebesgue measure on any compact set of positive measure has finite logarithmic energy), and $\Phi_0 \in L^1_{\mathrm{loc}}$, so $\Phi_0 = \mu$ Lebesgue-almost everywhere on $U := \operatorname{int}(\operatorname{supp}\rho)$, which suffices for a distributional argument. Suppose for contradiction that $U \neq \emptyset$. For any nonnegative test function $\varphi \in C_c^\infty(U)$, pairing $\Phi_0$ with $\Delta_4^2\varphi$ and applying Fubini's theorem together with~\eqref{eq:radial_bilap}--\eqref{eq:log_bilap} gives
+\begin{align}
+  0 &= \int_U \Phi_0(\mathbf{x})\,\Delta_4^2\varphi(\mathbf{x})\,\dd^4 x \nonumber \\
+    &= \int_U \varphi(\mathbf{x}) \!\left(\int_{\mathbb{R}^4} \Delta_4^2 F(\|\mathbf{x}-\mathbf{y}\|^2)\,\dd\rho(\mathbf{y})\right)\!\dd^4 x
+       + 16\pi^2 c_F' \int_U \varphi(\mathbf{x})\,\dd\rho(\mathbf{x}).
+  \label{eq:dist_proof}
+\end{align}
+Since $c_m \ge 0$ implies $\Delta_4^2 F \ge 0$ everywhere, both integrals on the right-hand side of~\eqref{eq:dist_proof} are nonnegative. Hence $\int_U \varphi\,\dd\rho = 0$ for every nonnegative $\varphi \in C_c^\infty(U)$, implying $\rho(U) = 0$ and contradicting $U \subset \operatorname{supp}\rho$. Thus $\operatorname{int}(\operatorname{supp}\rho) = \emptyset$.
+
+(b) On $S^3_R$, the $SO(4)$-invariant angular density of $u(\theta) = 2R^2(1-\cos\theta)$ is $\frac{2}{\pi}\sin^2\theta\,\dd\theta$. Differentiating $\mathcal{E}_0[\rho_{S^3_{\lambda R}}]$ at $\lambda=1$ yields~\eqref{eq:s3_virial}, and $\frac{2}{\pi}\int_0^\pi(1-\cos\theta)\sin^2\theta\,\dd\theta = 1$, $\frac{2}{\pi}\int_0^\pi(1-\cos\theta)^2\sin^2\theta\,\dd\theta = 5/4$ give $2R^2+10\alpha R^4 = c_F'$ for $F(u)=u+\alpha u^2$. Differentiating $E_N[\lambda X]$ at $\lambda=1$ yields the exact finite-$N$ virial identity.
+\end{proof}
+
+\begin{remark}[Stationarity versus minimization, radial and density modes, Coulomb control, regulator regimes, and $N=200$ benchmarks]
+Theorem~\ref{thm:biharmonic_s3} establishes, within the commuting slice, zero four-volume for $\delta>0$, empty interior for $\delta=0$ and $SO(4)$-invariant stationarity of $S^3_R$, \emph{not} global minimization (nor stability) for every nonnegative-coefficient power series $F(u)$. Script~3 evaluates two distinct second variations of $\mathcal{E}_0$ at the virial $S^3_R$ for degree-$l$ harmonics $Y_l$ (Funk--Hecke on $S^3$, with $W(u) = F(u) - c_F'\ln u$ and $c := c_F'$ fixed by~\eqref{eq:s3_virial}). For the five benchmark kernels Script~3 records $Q_l$ ($0\le l\le12$) and $\mu_l$ ($1\le l\le12$) without imposing positivity thresholds. It checks the closed-form controls separately.
+(i) \emph{Radial-displacement modes} $Q_l$: points move to $R(1+\epsilon Y_l)$ at fixed uniform angular density (validated against the closed form $Q_l = 4/(l+1)$, $l \ge 2$, for $F(u)=u$). For the five benchmark kernels below and for the steep monomial $F(u) = u^{24}$ it finds $Q_l > 0$ for all $0 \le l \le 12$; the minimum of $Q_l/c$ over $1 \le l \le 12$ is $0.1538$ (at $l=12$) for $F(u)=u$, $0.757$ and $0.885$ for $u+0.5u^2$ and $u+5u^2$, $1.268$ and $1.453$ for $u e^{0.3u}$ and $u e^{u}$, and $8/3$ (at $l=1$) for $u^{24}$, in agreement with the closed forms $Q_0/c = 2m$ and $Q_1/c = 3m/(m+3)$ for $F(u)=u^m$.
+(ii) \emph{Density modes} $\mu_l$: mass is redistributed as $\rho = \rho_{S^3_R}(1+\epsilon Y_l)$ on $S^3_R$ at fixed radius, and $\mu_l/c = \lambda_l(F)/c + 2/(l(l+1)(l+2))$, where $\lambda_l$ is the Funk--Hecke eigenvalue and $2/(l(l+1)(l+2))$ that of $-\ln u$ on the unit $S^3$. For $F(u) = u^m$ one has exactly
+\[
+  \frac{\lambda_l(F)}{c} = \frac{(-1)^l\bigl[\binom{2m}{m-l} - \binom{2m}{m-l-2}\bigr]}{(l+1)\,m\,\bigl[\binom{2m}{m} - \binom{2m}{m-2}\bigr]}
+\]
+(binomials with negative lower index vanish), so $\mu_1/c = 1/12$ and $\mu_l/c = 2/(l(l+1)(l+2)) > 0$ ($l \ge 2$) for $F(u)=u$, whereas for $F(u) = u^{24}$
+\[
+  \frac{\mu_5}{c} = \frac{1}{105} - \frac{253}{24273} = -\frac{764}{849555} \approx -8.99\times 10^{-4} < 0,
+\]
+asserted in Script~3 in exact rational arithmetic and matched by quadrature. The round $S^3_R$ is therefore a stationary point but \emph{not} a local minimizer of the $u^{24}$ energy, even though all its sampled radial-displacement modes are positive: steep kernels can break $SO(4)$ symmetry on the sphere through mass redistribution while still obeying the empty-interior law. For each of the five benchmark kernels Script~3 finds $\mu_l > 0$ for all $1 \le l \le 12$, with minimum at $l=12$ in every case. To the displayed precision $\mu_{12}/c\approx9.1575\times10^{-4}$, matching the pure log-kernel value $2/(12\cdot 13\cdot 14) = 1/1092$ (the kernel contributions $\lambda_l(F)/c$ vanish for $l \ge 3$ in the polynomial cases and decay rapidly with $l$ in the entire ones, falling below $10^{-12}$ at $l = 12$). Modes with $l > 12$ and mixed radial/density perturbations are not tested, so stability of $S^3_R$ for the benchmark kernels is not established.
+
+For each kernel at $N=200$ we use a single shared four-dimensional Gaussian starting configuration, also used for the Coulomb control. The five spectral-action runs at $c_F=0.05$, $\delta^2=10^{-7}$ yield thin shells ($R_{\min}/R_{\max}\ge0.99987$) and relative errors from $6.10\times10^{-9}$ to $4.87\times10^{-8}$ against the finite-$N$ angular-average estimate. All return success after $851$--$1438$ iterations with $\|\nabla E_N\|_\infty\le7.79\times10^{-7}$. Table~\ref{tab:s3_condensation} reports the largest sampled heat-trace dimension of pairwise squared distances, a correlation diagnostic of the point cloud. The control minimizes $\sum_i|\mathbf{x}_i|^2+10^{-3}\sum_{ij}(r_{ij}^2+10^{-3})^{-1}$ and fills a ball, with $\sigma_R/R_{\max}=0.1618$ compared with $\sqrt{2/75}\approx0.1633$ for a uniform four-ball.
+
+Two regulator regimes must be distinguished. The $N=200$ benchmarks use $\delta^2 = 10^{-7} \ll R^2$, where the virial approximation~\eqref{eq:s3_virial} applies. The $N=6$ Phase~I runs of Section~\ref{sec:fuzzy_phases} use $\delta^2 = 0.20$, which exceeds the measured $R^2 \approx 0.183$ of the representative cospherical run: there only the finite-$\delta$ zero-volume statement of Theorem~\ref{thm:biharmonic_s3}(a) is relevant, not the $\delta \to 0^+$ virial radius. Moreover, any five points of $\mathbb{R}^4$ in general position lie on a unique $3$-sphere, so at $N = 6$ cosphericity is a single scalar condition and is only weak evidence for $S^3_R$ geometry. Finally, pairing the codimension-$1$ sphere $S^3_R$ with a one-parameter modular flow suggests an $\mathbb{R}_t \times S^3_R$ picture only heuristically: no dynamical time evolution is derived here.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{Commuting benchmarks at $N=200$ from a single shared start. The virial estimate uses $(N-1)c_F=9.95$. The rescaling in~\eqref{eq:master_map} uses $Nc_F=10$ and $\delta^2=10^{-7}$. For the quartics, $\alpha_m$ is the rescaled quadratic coefficient in $u+\alpha u^2$. The external Coulomb control has no such parameters.}
+\label{tab:s3_condensation}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+$F(u)$ & $\alpha_m$ & $\delta_m^2$ & $\bar R$ & $R_{\rm virial}$ & Rel.\ error & $R_{\min}/R_{\max}$ & $d_{s,\max}$ \\
+\midrule
+$u$ & $0$ & $1.2\times10^{-7}$ & $2.230471$ & $2.230471$ & $6.10\times10^{-9}$ & $0.9999999$ & $2.9083$ \\
+$u+0.5u^2$ & $5/12$ & $1.2\times10^{-7}$ & $1.106698$ & $1.106698$ & $2.44\times10^{-8}$ & $0.9999520$ & $2.9065$ \\
+$u+5u^2$ & $25/6$ & $1.2\times10^{-7}$ & $0.653102$ & $0.653102$ & $4.87\times10^{-8}$ & $0.9999740$ & $2.8729$ \\
+$u e^{0.3u}$ & $1/4$ & $1.2\times10^{-7}$ & $1.049299$ & $1.049299$ & $1.46\times10^{-8}$ & $0.9999096$ & $2.8998$ \\
+$u e^u$ & $5/6$ & $1.2\times10^{-7}$ & $0.715908$ & $0.715908$ & $1.19\times10^{-8}$ & $0.9998710$ & $2.8928$ \\
+\midrule
+Coulomb & --- & --- & \multicolumn{3}{c}{$\sigma_R/R_{\max}=0.1618$} & $0.0032837$ & $3.2117$ \\
+
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Multi-seed non-commuting minimization at N = 6 and N = 8}
+\label{sec:fuzzy_phases}
+
+In the strictly commuting slice of Theorem~\ref{thm:biharmonic_s3} with distinct joint eigenvalue tuples $\mathbf{x}_1,\dots,\mathbf{x}_N \in \mathbb{R}^4$, $\dim\ker\Delta_{\mathrm{mod}} = N$ and $\dim\ker D_K = 4N$ (more generally, if distinct joint tuples occur with multiplicities $\{m_a\}$ summing to $N$, then $\dim\ker\Delta_{\mathrm{mod}} = \sum_a m_a^2$ and $\dim\ker D_K = 4\sum_a m_a^2$), leaving the eigenvalues metrically disconnected. We now lift the commuting constraint and minimize the pure non-commuting regulated chiral entire action on four unconstrained Hermitian matrices $(h_1,\dots,h_4) \in \Herm(N)^4$:
+\begin{equation}
+  S_{\mathrm{pure}}[h_1,\dots,h_4] := \frac{1}{4N}\Tr\!\left(D_K^2 e^{\alpha D_K^2}\right) - \frac{c_F}{4}\ln\det\!\left(D_K^2 + \delta^2 \one_{4N^2}\right).
+  \label{eq:S_pure}
+\end{equation}
+Because $K_\mu = [h_\mu,\cdot]$ is shift-invariant, we always center each optimized matrix via $h_\mu \mapsto h_\mu - \frac{\Tr h_\mu}{N}\one_N$ before computing geometric diagnostics ($R^2 := \sum_{\mu=1}^4 h_\mu^2$ and $G_{\mu\nu} := \Tr(h_\mu h_\nu)$).
+
+\paragraph{Scaling and master-action parameters.}
+Write $S(\alpha,c_F,\delta^2)=S_{\mathrm{pure}}$ with its parameters displayed. For $s>0$, linearity gives $D_K[sh]=sD_K[h]$. Factoring $s^2$ from the determinant in dimension $4N^2$ yields
+\begin{equation}
+  S(\alpha,c_F,\delta^2)[sh]
+  =s^2 S(\alpha s^2,c_F/s^2,\delta^2/s^2)[h]-N^2 c_F\ln s^2 .
+  \label{eq:scaling}
+\end{equation}
+Thus for fixed $N$ and $\alpha>0$, taking $s^2=1/\alpha$ reduces minimization up to scale to the pair $(\alpha c_F,\alpha\delta^2)$. To use the single $96$-dimensional chiral Pfaffian normalization of Section~4.1, choose $s^2=Nc_F/12$ instead. The parameters on the right are then
+\begin{equation}
+  c_{F,m}=\frac{12}{N},\qquad
+  \alpha_m=\frac{\alpha N c_F}{12},\qquad
+  \delta_m^2=\frac{12\delta^2}{N c_F}.
+  \label{eq:master_map}
+\end{equation}
+Script~3 checks~\eqref{eq:scaling} and its gradient on every matrix run. The same change of variables works for $F(u)=u+\alpha u^2$, including $\alpha=0$, since $F(s^2u)=s^2(u+\alpha s^2u^2)$. The reported energies and radii use the original coordinates.
+
+A subtle point governs zero-mode counting: although commuting configurations with distinct joint tuples have $\dim\ker\Delta_{\mathrm{mod}} = N$ and $\dim\ker D_K = 4N$ (contributing $-c_F N \ln\delta^2$ to~\eqref{eq:S_pure}), irreducibility ($\dim\ker\Delta_{\mathrm{mod}} = 1$) guarantees only $\dim\ker D_K \ge 4$, \emph{not} $\dim\ker D_K = 4$. Indeed, at $N=2$ the irreducible configuration $h = (\sigma_x, \sigma_z, 0, 0)$ has $\dim\ker\Delta_{\mathrm{mod}} = 1$ yet $\dim\ker D_K = 8$: besides the four modes $\xi\otimes\one_2$, one has $D_K(\xi\otimes X_\pm) = 2(\Gamma^1 \pm i\Gamma^2)\xi\otimes(\pm\sigma_y)$ for the conjugate pair $X_\pm := h_1 \pm i h_2$, and each nilpotent operator $\Gamma^1 \pm i\Gamma^2$ (since $(\Gamma^1\pm i\Gamma^2)^2 = 0$) has a two-dimensional kernel, giving $4 + 2 + 2 = 8$ zero modes (verified directly in Script~3). Consequently, a non-commuting irreducible configuration achieves the maximal infrared zero-mode advantage $(N-1)c_F\ln(1/\delta^2)$ over distinct-tuple commuting configurations only when no accidental Clifford zero modes occur---which must be verified by directly measuring $\dim\ker D_K$ and its spectral gap.
+
+\paragraph{Numerical protocol.} The energy and gradient of~\eqref{eq:S_pure} are evaluated in chirality-block form: since each $\Gamma^\mu$ anticommutes with $\gamma_5 = \mathrm{diag}(1,-1,-1,1)$, $D_K = \bigl(\begin{smallmatrix} 0 & B \\ B^\dagger & 0 \end{smallmatrix}\bigr)$ with $B = \sum_\mu b_\mu \otimes K_\mu$ of size $2N^2$, so $\mathrm{Spec}(D_K^2)$ is $\mathrm{Spec}(B^\dagger B)$ with multiplicity two and $\dim\ker D_K = 2\dim\ker B$. Against the full $4N^2$ construction, the maximum relative energy and gradient errors are bounded by $1.99\times10^{-14}$ and $2.24\times10^{-14}$. Central differences at seven coordinates spanning all four matrices give a maximum relative gradient error below $4.77\times10^{-9}$.
+Each point uses the same twenty Gaussian starts (seeds $11$--$30$, scale $0.25$). We retain one earlier start, seed $2026121306$ at $(8,2,0.15,0.02)$, separately. L-BFGS-B uses $500$ iterations per attempt ($2500$ at $N=200$), zero relative function tolerance and a gradient target of $8\times10^{-7}$. We recompute the gradient and restart at the last iterate if $\|\nabla S\|_\infty\ge10^{-6}$, failing after twelve unsuccessful restarts. On restart steps shorter than $10^{-4}$ from the restart point we integrate the directional derivative by Simpson's rule to avoid cancellation in energy differences. Eight of the $161$ matrix runs needed one restart. All returned success, with $\|\nabla S\|_\infty\le8.25\times10^{-7}$. We apply the same stationarity check to twenty commuting competitors per point (seeds $1011$--$1030$) and the $N=200$ benchmarks. The best commuting energy at each point is checked on the diagonal embedding.
+
+We measure nullities of $\Delta_{\mathrm{mod}}$ and $|D_K|$ at $10^{-6}$ and $10^{-4}$, respectively. A generic Hermitian element of the numerical commutant gives candidate blocks by eigenvalue clustering. For each run Script~3 checks their invariance, the block count against the first nullity, the observed fourfold nullity ratio, spectral gaps and the class against the commutator norm. For commuting runs, a relative Casimir spread below $10^{-3}$ defines cosphericity about the centroid. We distinguish sampled basins by block structure, commuting shape and energy to six decimals. These diagnostics need not distinguish every inequivalent stationary point. The gradient bound certifies approximate stationarity only. We have no Hessian or global optimality certificate.
+
+\begin{observation}[Sampled stationary configurations at $N=6,8$]
+\label{obs:fuzzy_phases}
+Table~\ref{tab:fuzzy_phases} gives all observed basins. The phase labels describe the lowest energy observed at each point, including the separately marked start. Table~\ref{tab:fuzzy_multiseed} reports those representatives.
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Phase~I.} At $(6,1,0.25,0.20)$, $17$ starts give the lowest commuting shell, $2$ give other commuting configurations and $1$ gives a $[5,1]$ hybrid. The $17$ shells have relative Casimir spread $\le9.90\times10^{-7}$. The lowest energy agrees with the best commuting competitor within $2.49\times10^{-14}$.
+  \item \textbf{Phase~II.} At $(6,1,0.25,0.05)$ the lowest sampled basin is $[5,1]$ ($9/20$). The other eleven hits comprise three $[6]$, three $[4,1,1]$, two commuting shells, one $[2,1^4]$ and two $[3,1^3]$. At $(8,2,0.15,0.02)$ the twenty starts give one $[6,2]$, eight $[7,1]$, five $[6,1,1]$, four $[8]$ and two $[5,1^3]$. The single $[6,2]$ hit is the best of these twenty. The extra start gives a distinct $[6,1,1]$ state at $18.437618$, about $0.0065$ below $[6,2]$.
+
+  For the two lowest representatives including that start, fixing $c_0$ at the first positive $\Delta_{\rm mod}$ level tests the higher levels against $c_0l(l+1)$ and all multiplicities against $2l+1$. For $[5,1]$ we find $0.0669,0.2007,0.4014,0.6690$ with multiplicities $3,5,7,9$. For the extra $[6,1,1]$ we find $0.0314,0.0941,0.1882,0.3136,0.4704$ with multiplicities $3,5,7,9,11$. The rounded levels fit within relative error $1.28\times10^{-3}$ in both cases. These multiplets are consistent with a fuzzy two-sphere block.
+  \item \textbf{Phase~III and master-action points.} The three original small-regulator points give $19$, $19$ and $20$ irreducible hits out of twenty in table order. The other hits are $[4,2]$ and $[6,2]$. At $(\alpha_m,\delta_m^2)=(1,0.005)$ all twenty $N=6$ runs give $[6]$ at $53.153292$. At $N=8$, nineteen give $[8]$ at $62.812625$ and seed $27$ gives $[5,3]$ at $64.914523$. All five lowest representatives have four active Gram axes and nullities $1/4$. Their scalar commutant gives a finite Connes diameter by the argument of Theorem~\ref{thm:steered_register}(b). The first positive Laplacian levels lack the fourfold degeneracy of the round $S^3$ (for example, $0.0566$ twice, then $0.0959$ and $0.1396$ in III at $N=6$). We call them irreducible shell candidates.
+\end{enumerate}
+\end{observation}
+
+\begin{table}[t]
+\centering
+\caption{Stationary basins by increasing energy within each point (Script~3). Hits count seeds $11$--$30$ per point. The star marks the sole extra start, excluded from those twenty. C and C$'$ denote commuting $[1^6]$ configurations with small and large Casimir spread. The nullities are $\dim\ker\Delta_{\rm mod}/\dim\ker D_K$. M denotes the two larger-$\alpha_m$ benchmarks.}
+\label{tab:fuzzy_phases}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrcrrr@{}}
+\toprule
+Point & $(N,\alpha,c_F,\delta^2)$ & $\alpha_m$ & $\delta_m^2$ & Blocks & Nullities & $S_{\rm pure}$ & Hits \\
+\midrule
+I & $(6,1,0.25,0.20)$ & $1/8$ & $1.6$ & C & $6/24$ & $9.326908$ & 17 \\
+ & & & & C$'$ & $6/24$ & $9.343879$ & 2 \\
+ & & & & $[5,1]$ & $2/8$ & $9.445769$ & 1 \\
+\midrule
+II & $(6,1,0.25,0.05)$ & $1/8$ & $0.4$ & $[5,1]$ & $2/8$ & $13.132871$ & 9 \\
+ & & & & $[6]$ & $1/4$ & $13.256304$ & 3 \\
+ & & & & $[4,1,1]$ & $3/12$ & $13.265343$ & 3 \\
+ & & & & C & $6/24$ & $13.329606$ & 2 \\
+ & & & & $[2,1^4]$ & $5/20$ & $13.361275$ & 1 \\
+ & & & & $[3,1^3]$ & $4/16$ & $13.379291$ & 2 \\
+\midrule
+II & $(8,2,0.15,0.02)$ & $1/5$ & $0.2$ & $[6,1,1]$ & $3/12$ & $18.437618$ & $1^*$ \\
+ & & & & $[6,2]$ & $2/8$ & $18.444117$ & 1 \\
+ & & & & $[7,1]$ & $2/8$ & $18.460435$ & 8 \\
+ & & & & $[6,1,1]$ & $3/12$ & $18.464329$ & 5 \\
+ & & & & $[8]$ & $1/4$ & $18.478023$ & 4 \\
+ & & & & $[5,1^3]$ & $4/16$ & $18.536722$ & 2 \\
+\midrule
+III & $(6,1,0.25,0.005)$ & $1/8$ & $0.04$ & $[6]$ & $1/4$ & $15.363204$ & 19 \\
+ & & & & $[4,2]$ & $2/8$ & $15.618314$ & 1 \\
+IIIa & $(8,1,0.25,0.005)$ & $1/6$ & $0.03$ & $[8]$ & $1/4$ & $23.634795$ & 19 \\
+ & & & & $[6,2]$ & $2/8$ & $23.789555$ & 1 \\
+IIIb & $(8,2,0.15,0.002)$ & $1/5$ & $0.02$ & $[8]$ & $1/4$ & $19.964255$ & 20 \\
+\midrule
+M & $(6,1,2,0.005)$ & $1$ & $0.005$ & $[6]$ & $1/4$ & $53.153292$ & 20 \\
+M & $(8,1,1.5,0.005)$ & $1$ & $0.005$ & $[8]$ & $1/4$ & $62.812625$ & 19 \\
+ & & & & $[5,3]$ & $2/8$ & $64.914523$ & 1 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Lowest sampled representatives from Table~\ref{tab:fuzzy_phases}, including the extra start. The gap is the smallest resolved positive $|D_K|$ eigenvalue. Here $\mathrm{YM}=\sum_{\mu<\nu}\|[h_\mu,h_\nu]\|_F^2$, $\Delta R^2/\bar R^2$ is the relative spectral width of $\sum_\mu h_\mu^2$ after centering, and $\Delta E$ subtracts the representative energy from the best of twenty commuting energies.}
+\label{tab:fuzzy_multiseed}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrcrrrr@{}}
+\toprule
+Point & $N$ & Seed & Blocks & Gap & $\mathrm{YM}$ & $\Delta R^2/\bar R^2$ & $\Delta E$ \\
+\midrule
+I & 6 & 25 & $[1^6]$ & $0.6050$ & $2.31\times10^{-15}$ & $1.48\times10^{-7}$ & $-2.49\times10^{-14}$ \\
+II & 6 & 17 & $[5,1]$ & $0.1829$ & $0.03357$ & $0.09390$ & $0.1967$ \\
+II & 8 & 2026121306 & $[6,1,1]$ & $0.1252$ & $0.01291$ & $0.01012$ & $0.2331$ \\
+III & 6 & 28 & $[6]$ & $0.1430$ & $0.05649$ & $0.03235$ & $2.0533$ \\
+IIIa & 8 & 25 & $[8]$ & $0.0996$ & $0.06680$ & $0.03728$ & $2.7962$ \\
+IIIb & 8 & 20 & $[8]$ & $0.0737$ & $0.01965$ & $0.03969$ & $1.9560$ \\
+M & 6 & 22 & $[6]$ & $0.2108$ & $0.28299$ & $0.05695$ & $21.7264$ \\
+M & 8 & 29 & $[8]$ & $0.1415$ & $0.25071$ & $0.05438$ & $22.3447$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The optimization imposes neither $SU(2)$ commutation relations nor a scalar Casimir. It does impose the four-matrix sector $D_K$. The hit counts describe this initialization and solver, and do not estimate thermodynamic probabilities. Large-$N$ harmonic degeneracies and persistence under Euclidean HMC fluctuations require separate tests.
+
+% ===========================================================================
+\section{Synthesis, Open Frontiers, and Reproducibility}
+\label{sec:conclusions}
+
+Table~\ref{tab:part3_scorecard} summarizes what follows from the algebraic inputs. On the bare GNS bimodule, first-order classification yields a single matrix and infinite distances between states differing on its commutant. The spectral dimension depends on the limiting density. With the register and KO-$6$ matter triple ($D_F\ne0$) supplied, the Euclidean and Lorentzian criteria independently give $k\equiv2\pmod4$. Minimality selects $k=2$. Chamseddine, Connes and van Suijlekom~\cite[Sec.~4]{CCvS2019} proved the entropy cutoff's Laplace representation, dual series and strict positivity. With finite $M_4$, this places the cutoff in the Level~1 class of Paper~XX~\cite{XX}. Theorem~\ref{thm:ccvs_nogo}(c) proves the positive real zero and numerically identifies the ghost pole at $71.9725$ with residue $-3.4661$.
+
+Restricting to the commutator sector $D_K$ is an explicit input of Paper~XXI. Its dynamics here does not select that restriction. On the commuting slice the equilibrium support has zero four-volume for $\delta>0$ and empty interior for $\delta=0$. Lifting commutativity within $D_K$ yields competing stationary configurations. Paper~XXII treats the full eight-matrix dynamics and proves global flat-spectrum collapse, clarifying why the sector restriction matters.
+
+\begin{table}[t]
+\centering
+\caption{Part~III (Paper~XXI) structural scorecard separating proven theorems from algebraic inputs, finite-$N$ evidence, and open problems.}
+\label{tab:part3_scorecard}
+\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{4.9cm} >{\raggedright\arraybackslash}p{4.2cm} @{}}
+\toprule
+Layer & Result & Proven / verified conclusion & Scope boundary / input \\
+\midrule
+Algebra + states ($k=0$) & Thms.~\ref{thm:tomita_connes}--\ref{thm:single_factor_rigidity} & Exact $K_\omega, A_{\sigma|\omega}$ 1st-order; single-matrix collapse, $d_D=+\infty$ (states differing on $\{H\}'$); conditional $d_s^{\mathrm{cont}}$: $1$ ($I_\rho>0$), $2\alpha+2$ (edge) & Finite matrix algebra $M_N$; gapped $\varepsilon'=+1$ diverges; Type~II/III open \\
+Steered $k=2$ register & Thm.~\ref{thm:steered_register} & Normalized $(4,0)$ Barrett subfamily ($d_D\le 4N/\sigma_{\min}$ for trivial commutant) \& uniform-$J$ 8-mat Krein $D_{\mathrm{Lor}}^{(8)}$ & Clifford register is input; steering surjective; sampled Gaussian vs.\ six-generator comparator \\
+Dimension constraints & Thm.~\ref{thm:dim_selection}, Cor.~\ref{cor:k2_minimal} & Each signature-class test selects $k\equiv2\pmod4$ for $D_F\ne0$. The smallest register has $k=2$. & KO-$6$ matter and the use of a Krein form in Lorentzian signature are inputs. \\
+Entropic action test & Thm.~\ref{thm:ccvs_nogo}(c) & Level~1 forces a positive zero. Numerical ghost pole $z_+=71.9725$, residue $-3.4661$. & Laplace density, dual series and positivity due to CCvS~\cite{CCvS2019}. Flat 4D test at $|k|\approx8.5\Lambda$. \\
+Spherical / fuzzy dynamics & Thms.~\ref{thm:flatness_and_trD4}--\ref{thm:biharmonic_s3}, Obs.~\ref{obs:fuzzy_phases} & Commuting support has zero volume ($\delta>0$), empty interior ($\delta=0$); continuum $S^3_R$ stationary ($N=200$ num.\ approx.); stationary candidates at $N=6,8$ & Regulated $D_K$ proxy; radial modes $Q_l>0$ ($l\le 12$), but $u^{24}$ density mode $\mu_5<0$ (steep $F$ can break $SO(4)$ on $S^3$); $SO(4)$ at large $N$ open \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Remaining open frontiers.}
+Five concrete frontiers define the continuation of Part~III:
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Deriving register and internal inputs dynamically.} Both the $k$-qubit Clifford register and the internal KO-dimension~$6$ matter triple are algebraic inputs here, and distinguishing $k=2$ ($d=4$) from the Bott repeat $k=6$ ($d=12$) rests on minimal register size rather than a dynamical free-energy comparison across $k$.
+  \item \emph{Large-$N$ thermodynamics, $SO(4)$ harmonics, and HMC sampling of Phase~III.} Numerical Observation~\ref{obs:fuzzy_phases} probes stationary candidates at $N=6,8$ with regulator $\delta^2$ and twenty seeds per regime plus one disclosed extra start. Determining the scaling $\delta^2(N)$, whether isotropic $SO(4)$ harmonic degeneracies emerge at large $N$, and whether Phase~III survives full Euclidean HMC sampling remains open.
+  \item \emph{Full eight-matrix dynamics and internal backreaction.} Paper~XXII resolves the full $(A_\mu,K_\mu)$ minimization problem and proves global flat-spectrum collapse. A separate question is how dynamical $D_F$ and the full Pfaffian phase affect the uniform-mass magnitude model studied here.
+  \item \emph{Lorentzian non-commutative reconstruction and physical time.} Inner modular automorphisms $\Delta_{\rho}^{it}$ provide an internal thermal parameter, not a Lorentzian spacetime metric or causal order, and no dynamical relation between them and $D_{\mathrm{Lor}}^{(8)}$ is established here. Extending Connes' Riemannian reconstruction theorem~\cite{Connes2013} to Lorentzian Krein triples~\cite{vandenDungen2016} so that light cones and causal diamonds $\mathcal{D}(p,q)$ emerge from $D_{\mathrm{Lor}}^{(8)}$ is open.
+  \item \emph{Infrared contact with Part~I causal-diamond focusing.} Deriving effective Einstein--Hilbert perturbations, the scalar conformal coupling $\xi$, and Part~I's causal-diamond focusing bounds (Papers~I--VIII~\cite{I,VII,VIII}) from fluctuations around an emergent fuzzy-sphere background remains the central infrared benchmark of Part~III.
+\end{enumerate}
+
+\paragraph{Ancillary reproducibility.}
+The three Python scripts use NumPy, SciPy, mpmath and the standard library. All checks raise exceptions on failure and remain active with optimization enabled. From the manuscript directory, append each path below to the same command prefix used for the reference timings in \path{anc/README.md}:
+\begin{center}
+\texttt{PYTHONHASHSEED=0 OMP\_NUM\_THREADS=1 python -O -B -W error}
+\end{center}
+The scripts write LF-terminated JSON. The seven digests in \path{anc/SHA256SUMS.txt} cover the scripts, JSON files and README. Residuals, solver trajectories and hashes can depend on the CPU and numerical libraries.
+\begin{itemize}\raggedright
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \path{anc/verify_modular_dirac_and_single_factor_rigidity.py} verifies Theorems~\ref{thm:tomita_connes}--\ref{thm:steered_register} (direct Tomita--Takesaki matrix $M_S$, single-factor SVD verification, hard-edge, gapped and gapless-edge spectral dimensions, steering surjectivity, single-$|\Psi_{SE}\rangle$ steered $(4,0)$ Barrett $D_{\mathrm{mod}}$, the uniform-$J$-parity $8$-matrix Lorentzian Krein operator $D_{\mathrm{Lor}}^{(8)}$, the inner modular flow of $\rho_5$, and the windowed random vs.\ six-generator $S^2\times S^2$ contrast).
+  \item \path{anc/verify_register_dimension_selection_and_ccvs_pole.py} verifies Theorems~\ref{thm:dim_selection}--\ref{thm:ccvs_nogo} (Euclidean Pfaffians for random $8$- and $96$-dimensional KO-$6$ sign-class internal operators, the $d=8$ role of $D_F\neq 0$, all $15$ signatures at $k=1\dots 3$, exhaustive Lorentzian Krein sweeps including $8$-matrix vector$+$axial operators at $k=2$, $50$-digit Jacobi $\theta_4$ seam agreement, float64 moments, positivity margins, sign-change bracket, analytic $\Pi_2'(z_+^\CCvS)$, propagator residue, and a recorded grid of $\Pi_2$).
+  \item \path{anc/verify_biharmonic_s3_and_chiral_fuzzy_condensation.py} verifies Theorems~\ref{thm:flatness_and_trD4}--\ref{thm:biharmonic_s3} and records Numerical Observation~\ref{obs:fuzzy_phases} (exact $\Tr(D_K^{2,4})$ identities, $50$-digit mpmath radial bi-Laplacian identities including $96\delta^4/(r^2+\delta^2)^4$ and its $16\pi^2$ mass, $N=200$ $S^3_R$ vs.\ confined Coulomb benchmarks, the radial-displacement and density-mode second variations at $S^3_R$ (with the exact $u^{24}$ value $\mu_5/c = 1/105 - 253/24273 < 0$), the fast chirality-block evaluation cross-checked against the full construction, the gradient check including $h_4$, the $N=2$ Dirac nullity counterexample $h=(\sigma_x,\sigma_z,0,0)$, the scale transformation, stationarity and basin checks for twenty seeds in each of eight regimes plus one disclosed extra start, and the commuting competitor energies).
+\end{itemize}
+
+\paragraph{Disclosure.}
+Generative AI disclosure. The author used language models from OpenAI (Generative Pre-trained Transformer), Anthropic (Claude) and Google (Gemini) to assist with mathematical derivations, symbolic and numerical verification scripting, literature cross-checking, manuscript preparation, translation and language editing. The ancillary material provides deterministic high-precision and floating-point numerical evaluations of the reported identities and benchmarks. The author assumes full responsibility for the entire content, accuracy and integrity of the manuscript. Generative AI tools are not listed as authors.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{2pt plus 0.5pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Araki1976} H.~Araki, \emph{Relative entropy of states of von Neumann algebras}, Publ.\ Res.\ Inst.\ Math.\ Sci.\ \textbf{11} (1976) 809--833.
+\bibitem{BalagueCarrilloLaurentRaoul2013} D.~Balagu\'e, J.~A.~Carrillo, T.~Laurent, and G.~Raoul, \emph{Dimensionality of local minimizers of the interaction energy}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{209} (2013) 1055--1088, \href{https://arxiv.org/abs/1210.6795}{arXiv:1210.6795}.
+\bibitem{Barrett2007} J.~W.~Barrett, \emph{A Lorentzian version of the non-commutative geometry of the standard model of particle physics}, J.\ Math.\ Phys.\ \textbf{48} (2007) 012303, \href{https://arxiv.org/abs/hep-th/0608221}{hep-th/0608221}.
+\bibitem{Barrett2015} J.~W.~Barrett, \emph{Matrix geometries and fuzzy spaces as finite spectral triples}, J.\ Math.\ Phys.\ \textbf{56} (2015) 082301, \href{https://arxiv.org/abs/1502.05383}{arXiv:1502.05383}.
+\bibitem{Barrett2024} J.~W.~Barrett, \emph{Fermion integrals for finite spectral triples}, J.\ Phys.\ A:\ Math.\ Theor.\ \textbf{57} (2024) 455201, \href{https://arxiv.org/abs/2403.18428}{arXiv:2403.18428}.
+\bibitem{BarrettGlaser2016} J.~W.~Barrett and L.~Glaser, \emph{Monte Carlo simulations of random non-commutative geometries}, J.\ Phys.\ A:\ Math.\ Theor.\ \textbf{49} (2016) 245001, \href{https://arxiv.org/abs/1510.01377}{arXiv:1510.01377}.
+\bibitem{BarvinskyVilkovisky1990} A.~O.~Barvinsky and G.~A.~Vilkovisky, \emph{Covariant perturbation theory (II). Second order in the curvature. General algorithms}, Nucl.\ Phys.\ B \textbf{333} (1990) 471--511.
+\bibitem{BerensteinCorreaVazquez2006} D.~Berenstein, D.~H.~Correa, and S.~E.~V\'azquez, \emph{All loop BMN state energies from matrices}, JHEP \textbf{02} (2006) 048, \href{https://arxiv.org/abs/hep-th/0509015}{hep-th/0509015}.
+\bibitem{BertozziniContiLewkeeratiyutkul2010} P.~Bertozzini, R.~Conti, and W.~Lewkeeratiyutkul, \emph{Modular theory, non-commutative geometry and quantum gravity}, SIGMA \textbf{6} (2010) 067, \href{https://arxiv.org/abs/1007.4094}{arXiv:1007.4094}.
+\bibitem{Borchers1992} H.-J.~Borchers, \emph{The CPT-theorem in two-dimensional theories of local observables}, Commun.\ Math.\ Phys.\ \textbf{143} (1992) 315--332.
+\bibitem{ChamseddineConnes1997} A.~H.~Chamseddine and A.~Connes, \emph{The spectral action principle}, Commun.\ Math.\ Phys.\ \textbf{186} (1997) 731--750, \href{https://arxiv.org/abs/hep-th/9606001}{hep-th/9606001}.
+\bibitem{CCvS2019} A.~H.~Chamseddine, A.~Connes, and W.~D.~van Suijlekom, \emph{Entropy and the spectral action}, Commun.\ Math.\ Phys.\ \textbf{373} (2020) 457--471 (published online 2019), \href{https://arxiv.org/abs/1809.02944}{arXiv:1809.02944}.
+\bibitem{ChafaiSaffWomersley2023} D.~Chafa\"i, E.~B.~Saff, and R.~S.~Womersley, \emph{Threshold condensation to singular support for a Riesz equilibrium problem}, Anal.\ Math.\ Phys.\ \textbf{13} (2023) 19, \href{https://arxiv.org/abs/2206.04956}{arXiv:2206.04956}.
+\bibitem{Connes1996} A.~Connes, \emph{Gravity coupled with matter and the foundation of non-commutative geometry}, Commun.\ Math.\ Phys.\ \textbf{182} (1996) 155--176, \href{https://arxiv.org/abs/hep-th/9603053}{hep-th/9603053}.
+\bibitem{Connes2006} A.~Connes, \emph{Noncommutative geometry and the standard model with neutrino mixing}, JHEP \textbf{11} (2006) 081, \href{https://arxiv.org/abs/hep-th/0608226}{hep-th/0608226}.
+\bibitem{Connes2013} A.~Connes, \emph{On the spectral characterization of manifolds}, J.\ Noncommut.\ Geom.\ \textbf{7} (2013) 1--82, \href{https://arxiv.org/abs/0810.2088}{arXiv:0810.2088}.
+\bibitem{ConnesRovelli1994} A.~Connes and C.~Rovelli, \emph{Von Neumann algebra automorphisms and time-thermodynamics relation in general covariant quantum theories}, Class.\ Quant.\ Grav.\ \textbf{11} (1994) 2899--2918, \href{https://arxiv.org/abs/gr-qc/9406019}{gr-qc/9406019}.
+\bibitem{vandenDungen2016} K.~van den Dungen, \emph{Krein spectral triples and the fermionic action}, Math.\ Phys.\ Anal.\ Geom.\ \textbf{19} (2016) 4, \href{https://arxiv.org/abs/1505.01939}{arXiv:1505.01939}.
+\bibitem{FilevOConnor2013} V.~G.~Filev and D.~O'Connor, \emph{Multi-matrix models at general coupling}, J.\ Phys.\ A:\ Math.\ Theor.\ \textbf{46} (2013) 475403, \href{https://arxiv.org/abs/1304.7723}{arXiv:1304.7723}.
+\bibitem{FilevOConnor2014} V.~G.~Filev and D.~O'Connor, \emph{On the phase structure of commuting matrix models}, JHEP \textbf{08} (2014) 003, \href{https://arxiv.org/abs/1402.2476}{arXiv:1402.2476}.
+\bibitem{FilevOConnor2015} V.~G.~Filev and D.~O'Connor, \emph{Commuting quantum matrix models}, JHEP \textbf{03} (2015) 024, \href{https://arxiv.org/abs/1408.1388}{arXiv:1408.1388}.
+\bibitem{GlaserStern2021} L.~Glaser and A.~B.~Stern, \emph{Reconstructing manifolds from truncations of spectral triples}, J.\ Geom.\ Phys.\ \textbf{159} (2021) 103921, \href{https://arxiv.org/abs/1912.09227}{arXiv:1912.09227}.
+\bibitem{KhalkhaliPagliaroli2021} M.~Khalkhali and N.~Pagliaroli, \emph{Phase transition in random noncommutative geometries}, J.\ Phys.\ A:\ Math.\ Theor.\ \textbf{54} (2021) 035202, \href{https://arxiv.org/abs/2006.02891}{arXiv:2006.02891}.
+\bibitem{Krajewski1998} T.~Krajewski, \emph{Classification of finite spectral triples}, J.\ Geom.\ Phys.\ \textbf{28} (1998) 1--30, \href{https://arxiv.org/abs/hep-th/9701081}{hep-th/9701081}.
+\bibitem{PaschkeSitarz1998} M.~Paschke and A.~Sitarz, \emph{Discrete spectral triples and their symmetries}, J.\ Math.\ Phys.\ \textbf{39} (1998) 6191--6205, \href{https://arxiv.org/abs/q-alg/9612029}{q-alg/9612029}.
+\bibitem{Wiesbrock1993} H.-W.~Wiesbrock, \emph{Half-sided modular inclusions of von-Neumann-algebras}, Commun.\ Math.\ Phys.\ \textbf{157} (1993) 83--92.
+\bibitem{Witten2021} E.~Witten, \emph{Gravity and the crossed product}, JHEP \textbf{10} (2022) 008, \href{https://arxiv.org/abs/2112.12828}{arXiv:2112.12828}.
+\bibitem{I} \AuthorName, \emph{Exact Cutoff Thresholds and Null-Sheet Variance Obstructions for Positive-Ordered Focusing Clocks}, companion preprint~I (2026).
+\bibitem{VII} \AuthorName, \emph{Matter-Coupled Causal-Diamond Area-Deficit Squares, Non-Abelian Characteristic Ward Identities, and Species-Scale Survival Bounds}, companion preprint~VII (2026).
+\bibitem{VIII} \AuthorName, \emph{Unified Fuzzy-Horizon Spectral Geometry, Exact Nonlinear Einstein-Frame Focusing, and Nonlocal Resummed Spectral-Action Gravity Bounds}, companion preprint~VIII (2026).
+\bibitem{XII} \AuthorName, \emph{Chiral Fermion Pfaffians, Interacting Scalar Backreaction, and Stability Selection in Matter-Coupled Barrett Matrix Geometries}, companion preprint~XII (2026).
+\bibitem{XIII} \AuthorName, \emph{Flat-Spectrum Obstructions, Geometric Higgs Fluctuation-Dissipation, and Osterwalder--Schrader Reconstruction in Matter-Coupled Barrett Matrix Geometries}, companion preprint~XIII (2026).
+\bibitem{XV} \AuthorName, \emph{Ghost-Free Entire Spectral Action, Two-Stage Pati--Salam Stability, and the 4D Matrix-Geometry Phase Diagram}, companion preprint~XV (2026).
+\bibitem{XVII} \AuthorName, \emph{An Entire-Function Spectral Action for Ghost-Free Quantum Gravity and Pati--Salam Unification}, companion Flagship preprint~XVII (2026).
+\bibitem{XX} \AuthorName, \emph{The Spectral Unitarity Trilemma: Single-Trace and Lichnerowicz No-Go Theorems (Levels 1--3) and a Clifford-Graded Tomboulis--Kuz'min Super-Renormalizable Completion}, companion preprint~XX (2026).
+
+\end{thebibliography}
+\end{document}

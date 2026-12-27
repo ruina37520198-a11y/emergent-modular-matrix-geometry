@@ -1,0 +1,1147 @@
+\pdfoutput=1
+\ifdefined\XeTeXversion\pdfoutput=0\relax\fi
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\ifdefined\XeTeXrevision\else\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern}
+\usepackage[margin=0.97in,footskip=42pt]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+
+\numberwithin{equation}{section}
+
+\linespread{0.93}
+\setlength{\parskip}{1.8pt plus 0.8pt minus 0.4pt}
+\setlength{\emergencystretch}{3em}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3.5pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayshortskip}{4.5pt plus 1.5pt minus 1.5pt}%
+}
+\hbadness=10000
+\renewcommand{\topfraction}{0.96}
+\renewcommand{\bottomfraction}{0.88}
+\renewcommand{\textfraction}{0.03}
+\renewcommand{\floatpagefraction}{0.85}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.8ex \@plus -0.8ex \@minus -.2ex}{1.6ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.4ex\@plus -0.8ex \@minus -.2ex}{1.1ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Xig}{\Xi_{\mathrm{geom}}}
+\newcommand{\Xib}{\Xi_{\mathrm{breath}}}
+\newcommand{\Xics}{\Xi_{\mathrm{CS}}}
+
+\newcommand{\AuthorName}{ruina37520198-a11y}
+\newcommand{\AuthorAffiliation}{Independent Researcher, Taiwan}
+
+\hypersetup{
+  pdftitle={Positivity-Conditioned Ranking of Unnormalized Actions, Matrix Crystals, and Continuum Susceptibility},
+  pdfauthor={ruina37520198-a11y}
+}
+
+\title{\large\bfseries Positivity-Conditioned Ranking of Unnormalized Actions,\\[3pt]
+Matrix Crystals, and Continuum Susceptibility\\[8pt]
+\normalsize\mdseries Part~III-A, Proof Module~5 (Paper~XXV) of the Entire-Function Spectral Action Program}
+
+\author{\normalsize \AuthorName\\[3pt]\small\emph{\AuthorAffiliation}\\[2pt]\small\href{https://orcid.org/0009-0005-2916-6121}{ORCID: 0009-0005-2916-6121}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study a chiral spectral action on $M_N(\mathbb{C})$ with a growing entire kernel and a regulated fermion determinant. We compare Clifford registers, test four-matrix crystals and vary the coupling schedule in the continuum limit.
+(i) For positive spinor-normalized action, the unnormalized action ranks $k=2$ below its $k=6$ embedding by spinor multiplicity. At the unit reference scale and baseline couplings, convex bounds extend this ranking to independently minimized sectors for $N=2,\ldots,5$. A negative trial action reverses the ranking at $N=364$.
+(ii) Full Hessians identify 27 quotient minima among 31 crystals. At fixed bare couplings, the preferred sheet count among tested partitions rises from one to five. At $N=112$ the variance estimator excluding zero modes gives $d_s^{\mathrm{var,noz}}=3.36$, while the peak estimator including them gives $2.85$.
+(iii) Species locking chooses a coupling schedule that fixes the limiting master-action parameters after rescaling. For the sharp $S^4_\infty$ Weyl density, keeping the breathing susceptibility in $[0.349,0.72]$ corresponds to choosing $\lambda_F=N\alpha_N c_F$ in approximately $[0.598,52.13]$ as the regulator vanishes. The choice $X_*=1$ gives $0.512166$.
+The registers have distinct Hilbert spaces. We define no thermodynamic ensemble across them and derive no running coupling law.
+\end{abstract}
+
+\vspace{4pt}
+{\small\linespread{0.93}\selectfont\tableofcontents}
+\bigskip
+
+% ===========================================================================
+\section{Introduction and Self-Contained Setup}
+\label{sec:intro}
+
+\subsection{Three Open Structural Questions of Part III}
+\label{sec:open_questions}
+
+A central challenge for spectral and matrix approaches to quantum gravity~\cite{Connes1994,Connes1996,ChamseddineConnes1997,Barrett2015} is to explain why a four-dimensional geometry emerges dynamically from a finite matrix algebra $\Acal_M = M_N(\mathbb{C})$, how its non-perturbative saddle structure evolves as $N\to\infty$~\cite{Connes2013,FilevOConnor2013}, and whether low-energy fluctuation--dissipation observables computed at small $N$ remain non-degenerate in the continuum limit. In Part~III of the \emph{Modular Fuzzy-Null Quantum Gravity} series (Papers~XXI--XXIV~\cite{Ou2026XXI,Ou2026XXII,Ou2026XXIII,Ou2026XXIV}), finite $(2k,0)$ Barrett-type matrix geometries~\cite{Barrett2015} are constructed on a $k$-qubit modular spinor register $\mathbb{C}^{2^k}\otimes M_N(\mathbb{C})$ governed by an entire-function bosonic spectral action~\cite{Ou2026XV,Ou2026XVII} paired with a regulated chiral fermionic Pfaffian determinant. Paper~XXI~\cite{Ou2026XXI} showed that simultaneous Euclidean Majorana--Weyl Pfaffian non-vanishing when coupled to a KO-dimension-$6$ internal space~\cite{Connes2006,ChamseddineConnesMarcolli2007,ChamseddineConnesVanSuijlekom2013} and Lorentzian Krein-triple admissibility~\cite{Barrett2007,vandenDungen2016} select the Bott-periodic congruence class $k\equiv 2\pmod 4$ ($d=2k\equiv 4\pmod 8$). Paper~XXII~\cite{Ou2026XXII} proved flat-spectrum collapse for unconstrained anticommutators and chiral zero-mode exclusion on bipartite fuzzy three-spheres~\cite{GuralnikRamgoolam2001,Ramgoolam2001}, while demonstrating that Madore's two-sphere $S^2_N$~\cite{Madore1992} develops a fourth-axis $l=2$ quadrupole instability for $N\ge 5$ that condenses into a connected four-matrix crystal. Paper~XXIII~\cite{Ou2026XXIII} established coincident-brane chiral repulsion~\cite{Witten1996,Myers1999} and exact Wigner-$6j$ Daleckii--Krein tachyon thresholds~\cite{DaleckiiKrein1965,Bhatia1997} on $S^2_N$, and Paper~XXIV~\cite{Ou2026XXIV} introduced an exact $(3N-1)$-parameter conserved-charge $O(2)$ crystal reduction, certified full-$4N^2$ local minimality for $N\in\{5,6,7,8,9,10,12\}$, and derived a closed-form radial-breathing Higgs fluctuation--dissipation ratio $\Xib[D_K]\in(0,1)$ matching Euclidean Hybrid Monte Carlo within the Part~II benchmark interval $[0.349,0.72]$~\cite{Ou2026XVII,Ou2026XVIII}.
+
+Despite these advances, three foundational structural questions remained unresolved at the close of Paper~XXIV:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(Q\arabic{enumi})}}
+  \setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+  \item \emph{Action ranking within the Bott class $k\equiv 2\pmod 4$.} The first two admissible registers have $k=2,6$ ($d=4,12$). Which transverse perturbations lower the spinor-normalized action? For which reference scales does positivity rank the unnormalized actions on embedded configurations, and when can convex bounds extend the ranking to independently optimized sectors?
+  \item \emph{Full-$4N^2$ transverse stability of multi-sheet crystals, large-$N$ phase cascades, and emergent spectral dimension.} Paper~XXIV certified full-$4N^2$ Frobenius Hessians only up to $N=12$ (where an unconstrained seed already landed on a lower-action two-sheet $\ker D_K=8$ state) and tracked the $(3N-1)$-parameter $O(2)$ family only to $N=28$, finding a $\mathbb{Z}_2$-odd spinodal on the unpinched $\ker D_K=4$ branch at $N=23$ and peak heat-kernel spectral dimension $d_s^{\mathrm{peak}}\approx 2.50$. Are pinched two-, three-, and four-sheet crystals genuine quotient local minima in the full $4N^2$-dimensional ambient space $\Herm(N)^4$, or do azimuthal non-$O(2)$ modes destabilize them? Why do isolated $S^2_m$ sheets buckle for $m\ge 5$ yet survive inside multi-sheet stacks, and what phase cascade and spectral dimension emerge up to $N=112$?
+  \item \emph{Large-$N$ and coupling dependence of the geometric Higgs susceptibility ratio $\Xig$.} In Part~II~\cite{Ou2026XVII,Ou2026XVIII}, integrating out geometric matrix modes shifts the quartic Higgs coupling by $-\frac{g_X^2}{24}\Xig\|\phi\|^4$, motivating the finite-$N$ comparison window $\Xig\in[0.349,0.72]$. Paper~XXIV observed $\Xib[S^2_N]$ growing monotonically from $0.3238$ ($N=3$) to $0.7802$ ($N=1000$) at fixed $(\alpha,c_F,\delta^2)=(1,0.25,0.005)$. Does $\Xib$ degenerate to $1$ as $N\to\infty$ at fixed bare couplings, what double-scaling law locks $\Xib$ to a nontrivial continuum value in $(0,1)$ as $N\to\infty$ and $\delta^2/\Lambda_{\mathrm{UV}}^2\to 0^+$, why does the decaying bosonic kernel $f(x)=x e^{-\alpha x}$ encounter a moment-ratio pole at $d=4$ on unbounded Weyl space, and do four-dimensional multi-sheet $O(2)$ crystals track or diverge from the $S^2_N$ susceptibility law?
+\end{enumerate}
+
+Sections~\ref{sec:dim_selection}--\ref{sec:continuum_xi} address these questions through convex bounds, charge-sector Hessians and continuum moment identities. Three verification suites in \texttt{anc/} implement $326{,}024$ runtime checks ($17{,}890 + 304{,}503 + 3{,}631$). Table~\ref{tab:scorecard} separates the analytic results from finite searches and scaling assumptions.
+
+\subsection{Self-Contained Definitions: Even Clifford Registers, Master Actions, Conserved-Charge Reduction, and Higgs Susceptibility Ratios}
+\label{sec:conventions_setup}
+
+To make this preprint entirely self-contained without reliance on companion preprints, we state all algebraic, variational, and spectral definitions from first principles.
+
+\paragraph{Even Clifford registers $\mathrm{Cl}_{2k}$ and self-modular Kostant--Dirac operators.}
+Fix integers $k\ge 1$ (so the target Euclidean signature dimension is $d=2k$) and $N\ge 2$. Let $\sigma_x,\sigma_y,\sigma_z$ denote the standard $2\times 2$ Pauli matrices and $\one_2$ the $2\times 2$ identity. On the $k$-qubit spinor space $\mathbb{C}^{2^k} = (\mathbb{C}^2)^{\otimes k}$, the Jordan--Wigner generators $\gamma^1,\dots,\gamma^{2k}$ are defined for $r=1,\dots,k$ by
+\begin{equation}
+  \gamma^{2r-1} := \sigma_z^{\otimes(r-1)}\otimes\sigma_x\otimes\one_2^{\otimes(k-r)},\qquad
+  \gamma^{2r}   := \sigma_z^{\otimes(r-1)}\otimes\sigma_y\otimes\one_2^{\otimes(k-r)},
+  \label{eq:jw_gammas}
+\end{equation}
+with chirality operator $\gamma_{2k+1} := \sigma_z^{\otimes k}$ ($\gamma_{2k+1}^2=\one_{2^k}$, $\Tr\gamma_{2k+1}=0$) and Hermitian axial Clifford generators
+\begin{equation}
+  \Gamma^\mu := i\gamma^\mu\gamma_{2k+1}\qquad (\mu=1,\dots,2k),\qquad
+  \{\Gamma^\mu,\Gamma^\nu\} = 2\delta^{\mu\nu}\one_{2^k},\qquad
+  \{\Gamma^\mu,\gamma_{2k+1}\} = 0.
+  \label{eq:axial_gammas}
+\end{equation}
+Let $\Herm(N)$ denote the $N^2$-dimensional real vector space of $N\times N$ Hermitian matrices equipped with the real Frobenius inner product $\langle A,B\rangle_F := \Tr(AB)$. We parametrize $\Herm(N)$ by the canonical orthonormal Frobenius basis $\{T_a\}_{a=1}^{N^2}$ consisting of $N$ diagonal units $E_{ii}$ ($1\le i\le N$) and $N(N-1)$ off-diagonal symmetric/antisymmetric combinations $(E_{ij}+E_{ji})/\sqrt{2}$ and $i(E_{ij}-E_{ji})/\sqrt{2}$ ($1\le i<j\le N$), so that $h=\sum_{a=1}^{N^2} y_a T_a$ satisfies $\|y\|_2^2=\|h\|_F^2$. On the modular Hilbert--Schmidt space $\Hcal_M^{(k)} := \mathbb{C}^{2^k}\otimes M_N(\mathbb{C})$ ($\dim_{\mathbb{C}}\Hcal_M^{(k)} = 2^k N^2$) with inner product $\langle\psi\otimes X,\phi\otimes Y\rangle := (\psi^\dagger\phi)\Tr(X^\dagger Y)$, each $h_\mu\in\Herm(N)$ acts by the Hermitian adjoint commutator $\ad_{h_\mu}(X) := [h_\mu,X]$, represented on vectorized matrices $\mathrm{vec}(X)\in\mathbb{C}^{N^2}$ by $K_\mu := h_\mu\otimes\one_N - \one_N\otimes h_\mu^T$. For a $2k$-tuple $h=(h_1,\dots,h_{2k})\in\Herm(N)^{2k}$, the self-modular Kostant--Dirac operator is
+\begin{equation}
+  D_K^{(k)}[h] := \sum_{\mu=1}^{2k}\Gamma^\mu\otimes\ad_{h_\mu},\qquad
+  \bigl(D_K^{(k)}[h]\bigr)^2 = \one_{2^k}\otimes\Delta_{\mathrm{mod}}[h] + \frac{1}{2}\sum_{\mu,\nu=1}^{2k}\Gamma^\mu\Gamma^\nu\otimes\bigl[\ad_{h_\mu},\ad_{h_\nu}\bigr],
+  \label{eq:dk_def}
+\end{equation}
+where $\Delta_{\mathrm{mod}}[h] := \sum_{\mu=1}^{2k}\ad_{h_\mu}^2 \succeq 0$ is the modular Laplacian and $[\ad_{h_\mu},\ad_{h_\nu}]=\ad_{[h_\mu,h_\nu]}$ by the Jacobi identity. Because $\ad_{\one_N}\equiv 0$, $D_K^{(k)}[h]$ is invariant under center translations $h_\mu\mapsto h_\mu + c_\mu\one_N$ ($c_\mu\in\mathbb{R}$), and $\mathbb{C}^{2^k}\otimes\mathbb{C}\one_N\subseteq\ker D_K^{(k)}[h]$ always contributes at least $2^k$ exact zero modes; we call $h$ \emph{minimal-kernel} (or irreducible) when $\dim\ker\Delta_{\mathrm{mod}}[h]=1$ and $\dim\ker D_K^{(k)}[h]=2^k$ (so $\ker D_K^{(k)}/2^k = 1$, which equals $4$ at $k=2$). Centering $\tilde h_\mu := h_\mu - \frac{\Tr h_\mu}{N}\one_N$, we define the $2k\times 2k$ real symmetric Gram matrix $G_{\mu\nu}(h) := \Tr(\tilde h_\mu\tilde h_\nu)$ (whose numerical rank at threshold $10^{-4}G_{\max}$ diagnoses the emergent embedding dimension) and the matrix radius-squared operator $R^2(h) := \sum_{\mu=1}^{2k}\tilde h_\mu^2$, with mean radius squared $R^2_{\mathrm{mean}} := \frac{1}{N}\Tr R^2(h)$ and relative spread $R^2_{\mathrm{spread}} := (\lambda_{\max}(R^2)-\lambda_{\min}(R^2))/\max(R^2_{\mathrm{mean}},10^{-15})$.
+
+Because $\{D_K^{(k)},\gamma_{2k+1}\}=0$, partitioning $\{1,\dots,2^k\}$ into the $+1$ and $-1$ eigenspaces $\mathcal{I}_+,\mathcal{I}_-$ of $\gamma_{2k+1}$ ($|\mathcal{I}_\pm|=2^{k-1}$) puts every $\Gamma^\mu$ into off-diagonal monomial unitary block form $\Gamma^\mu\cong\bigl(\begin{smallmatrix}0&B_\mu\\B_\mu^\dagger&0\end{smallmatrix}\bigr)$ with $B_\mu\in U(2^{k-1})$ having exactly one nonzero entry (of modulus $1$, in $\{\pm 1,\pm i\}$) per row and column. Consequently, $D_K^{(k)}[h]\cong\bigl(\begin{smallmatrix}0&\mathcal{B}[h]\\\mathcal{B}[h]^\dagger&0\end{smallmatrix}\bigr)$ where $\mathcal{B}[h]:=\sum_{\mu=1}^{2k}B_\mu\otimes\ad_{h_\mu}$ has dimension $2^{k-1}N^2\times 2^{k-1}N^2$, and the spectrum of $(D_K^{(k)}[h])^2$ consists of the $2^{k-1}N^2$ eigenvalues $\{s_r^2\}$ of $\mathcal{B}[h]^\dagger\mathcal{B}[h]$ each with exact chiral multiplicity $2$.
+
+\paragraph{Spinor-normalized versus unnormalized spectral master action.}
+Given parameters $\alpha>0$, $c_F>0$, infrared chiral regulator $\delta^2>0$, and dimensionless ultraviolet Pfaffian measure reference scale $\Lambda_{\mathrm{ref}}^2>0$, we define the \emph{spinor-normalized} action $S_{\mathrm{norm}}^{(k)}$ and the \emph{full unnormalized} total action $S_{\mathrm{tot}}^{(k)}$ on $\Hcal_M^{(k)}=\mathbb{C}^{2^k}\otimes M_N(\mathbb{C})$ by
+\begin{align}
+  S_{\mathrm{norm}}^{(k)}\bigl(D_K^{(k)};\Lambda_{\mathrm{ref}}^2\bigr)
+  &:= \frac{1}{2^k}\left[\frac{1}{N}\Tr\!\left((D_K^{(k)})^2 e^{\alpha (D_K^{(k)})^2}\right) - c_F\ln\det\!\left(\frac{(D_K^{(k)})^2+\delta^2\one_{2^k N^2}}{\Lambda_{\mathrm{ref}}^2}\right)\right] \nonumber\\
+  &= S_{\mathrm{norm,bare}}^{(k)}\bigl[D_K^{(k)}\bigr] + c_F N^2\ln\Lambda_{\mathrm{ref}}^2,
+  \label{eq:snorm_def}\\
+  S_{\mathrm{tot}}^{(k)}\bigl(D_K^{(k)};\Lambda_{\mathrm{ref}}^2\bigr)
+  &:= \frac{1}{N}\Tr\!\left((D_K^{(k)})^2 e^{\alpha (D_K^{(k)})^2}\right)
+      - c_F\ln\det\!\left(\frac{(D_K^{(k)})^2+\delta^2\one_{2^k N^2}}{\Lambda_{\mathrm{ref}}^2}\right) \nonumber\\
+  &= 2^k\,S_{\mathrm{norm}}^{(k)}\bigl(D_K^{(k)};\Lambda_{\mathrm{ref}}^2\bigr),
+  \label{eq:stot_def}
+\end{align}
+A common frozen scale $\Lambda_{\mathrm{ref}}^2=L_0$ shifts the total action by $2^k c_F N^2\ln L_0$. This constant cancels within each sector but affects comparisons across $k$.
+where $S_{\mathrm{norm,bare}}^{(k)}[D_K^{(k)}] := S_{\mathrm{norm}}^{(k)}(D_K^{(k)};1)$ sets $\Lambda_{\mathrm{ref}}^2=1$. At $k=2$ ($2^k=4$) and $\Lambda_{\mathrm{ref}}^2=1$, $S_{\mathrm{norm,bare}}^{(2)}[D_K^{(2)}]$ coincides identically with the four-dimensional pure action
+\begin{equation}
+  S_{\mathrm{pure}}[D_K] := \frac{1}{4N}\Tr\!\left(D_K^2 e^{\alpha D_K^2}\right) - \frac{c_F}{4}\ln\det\!\left(D_K^2+\delta^2\one_{4N^2}\right) = \sum_{p=1}^{4N^2} V_{\delta,N}(\lambda_p^2)
+  \label{eq:spure_k2}
+\end{equation}
+of Papers~XXI--XXIV, with per-eigenvalue potential $V_{\delta,N}(x) := \frac{x e^{\alpha x}}{4N} - \frac{c_F}{4}\ln(x+\delta^2)$ satisfying $V''_{\delta,N}(x) = \frac{\alpha(2+\alpha x)e^{\alpha x}}{4N} + \frac{c_F}{4(x+\delta^2)^2} > 0$ for all $x\ge 0$. Unless varied explicitly, we work at the series baseline $(\alpha,c_F,\delta^2)=(1.0,0.25,0.005)$. In Ancillary Scripts~1 and~2, $\exp(u)$ is guarded above $u_{\max}=200$ by a $C^2$-continuous quadratic Taylor extension with a hard runtime counter verifying zero activations ($u_{\max}^{\mathrm{obs}}\le 9.29$ in Script~1 and $\le 46.5$ in Script~2).
+
+\paragraph{Conserved-charge $O(2)$ four-matrix crystal ansatz and spectral dimensions.}
+In the selected four-dimensional sector $k=2$ ($d=4$), let $H_+ := h_1 + i h_2 = \sum_{j=0}^{N-2} u_j\,|j\rangle\langle j+1|$ ($u_j\in\mathbb{R}$) be a real superdiagonal step-$1$ ladder matrix in the computational basis $\{|0\rangle,\dots,|N-1\rangle\}$ of $\mathbb{C}^N$, and let $h_4 := \mathrm{diag}(z_0,\dots,z_{N-1})$ and $h_3 := \mathrm{diag}(w_0,\dots,w_{N-1})$ be real diagonal matrices. Setting $h_1=\frac{1}{2}(H_+ + H_+^T)$ and $h_2=\frac{1}{2i}(H_+ - H_+^T)$ defines the $(3N-1)$-parameter real $O(2)$-equivariant coordinate space $\theta=(u_0,\dots,u_{N-2},z_0,\dots,z_{N-1},w_0,\dots,w_{N-1})\in\mathbb{R}^{3N-1}$ ($\mathcal{M}_{O(2)}\subset\Herm(N)^4$). Because $D_K[h(\theta)]$ is invariant under the two diagonal center translations $z_j\mapsto z_j+c_4$, $w_j\mapsto w_j+c_3$ and under planar $SO(2)_{34}$ rotations $(z,w)\mapsto(z\cos\psi+w\sin\psi,-z\sin\psi+w\cos\psi)$, the $(3N-1)\times(3N-1)$ Hessian on $\mathbb{R}^{3N-1}$ at any critical point with non-collinear centered $(\tilde z,\tilde w)$ carries at least three continuous-symmetry zero modes ($n_0\ge 3$); throughout, we classify a critical point as a strict (nondegenerate) $O(2)$-subspace quotient local minimum when its $(3N-1)\times(3N-1)$ Hessian saturates $n_0=3$ with inertia $(0,3,3N-4)$. Every $h(\theta)\in\mathcal{M}_{O(2)}$ intertwines spatial $SO(2)_{12}$ rotations in the $(h_1,h_2)$ plane with diagonal $U(1)_{\mathrm{axial}}$ unitary conjugations $\operatorname{Ad}(e^{-i\phi\hat N})$ generated by $\hat N=\mathrm{diag}(0,1,\dots,N-1)$, and is fixed by the improper reflection $(h_1,h_2,h_3,h_4)\mapsto(h_1,-h_2,h_3,h_4)$ paired with matrix transposition; hence Palais' Principle of Symmetric Criticality~\cite{Palais1979} guarantees that every critical point of $S_{\mathrm{pure}}|_{\mathcal{M}_{O(2)}}$ is an exact stationary point in full $\mathbb{R}^{4N^2}$ ($\nabla_{4N^2}S_{\mathrm{pure}}(h(\theta_*))=0$). Whenever $m-1$ links pinch to zero ($u_{j_1}=\dots=u_{j_{m-1}}=0$), $h(\theta)$ splits into a direct sum of $m$ coaxial block-diagonal sheets of sizes $[n_1,\dots,n_m]$ ($\sum_{b=1}^m n_b = N$), giving $\dim\ker D_K \ge 4m$ (with equality if and only if each diagonal sheet $h^{(b)}$ is minimal-kernel and every off-diagonal Dirac block $\sum_{\mu=1}^4\Gamma^\mu\otimes(L_{h_\mu^{(a)}}-R_{h_\mu^{(b)}})$ for $a\neq b$ is injective).
+
+To quantify effective dimensionality on finite matrix geometries~\cite{AmbjornJurkiewiczLoll2005,Connes2013}, let $\{x_p\}_{p=1}^{4N^2}$ be the eigenvalues of $D_K^2$ and $\{x_q^+\}$ its strictly positive eigenvalues ($x_q^+ \ge x_{\min}^+ > 0$). Defining the heat traces $P_{\mathrm{inc}}(\tau) := \sum_{p=1}^{4N^2} e^{-\tau x_p}$ and $P_{\mathrm{noz}}(\tau) := \sum_{x_q^+>0} e^{-\tau x_q^+}$, we record both the standard inclusive peak spectral dimension and the infrared-finite zero-mode-excluded heat-capacity (variance) peak estimator:
+\begin{equation}
+  \begin{aligned}
+    d_s^{\mathrm{inc}}(\tau) &:= -2\frac{\dd\ln P_{\mathrm{inc}}(\tau)}{\dd\ln\tau} = \frac{2\tau\sum_p x_p e^{-\tau x_p}}{\sum_p e^{-\tau x_p}},\\
+    d_s^{\mathrm{var,noz}}(\tau) &:= 2\tau^2\frac{\dd^2\ln P_{\mathrm{noz}}(\tau)}{\dd\tau^2} = 2\tau^2\Var_{w_\tau}(x^+),
+  \end{aligned}
+  \label{eq:ds_defs}
+\end{equation}
+where $w_{\tau,q} \propto e^{-\tau x_q^+}$. On a closed Riemannian $d$-manifold without boundary, Weyl's law $P(\tau)\sim c\,\tau^{-d/2}$ implies that both $-2\,\dd\ln P/\dd\ln\tau \to d$ and $2\tau^2\,\dd^2\ln P/\dd\tau^2 = 2\tau^2(d/(2\tau^2)) \to d$ converge to the same topological dimension $d$, while at finite $N$ the variance estimator $d_s^{\mathrm{var,noz}}(\tau)$ automatically filters out both the $\ker D_K = 4m$ topological zero-mode plateau and the infrared spectral-gap shift $x_{\min}^+$.
+
+\paragraph{First-principles Higgs fluctuation--dissipation ratios $\Xig$, $\Xib$, and $\Xics$.}
+In the product geometry $D_{\mathrm{tot}}^2 = D_K^2\otimes\one_F + \one_M\otimes D_F(\phi)^2$ (when $\{D_K\otimes\one_F,\gamma_5\otimes D_F\}=0$), a spatially uniform Higgs field shift $\varepsilon = \|\phi\|^2$ shifts $D_{\mathrm{tot}}^2\mapsto D_K^2 + \varepsilon\one$ in the bosonic entire trace $\frac{1}{4N}\Tr((D_K^2+\varepsilon)e^{\alpha(D_K^2+\varepsilon)})$~\cite{Ou2026XVIII,Ou2026XXIV}. Expanding in $\varepsilon$ defines the first- and second-order scalar-portal operators (at $k=2$)
+\begin{equation}
+  \Ocal_1[D_K] := \frac{1}{4N}\Tr\!\left((1+\alpha D_K^2)e^{\alpha D_K^2}\right),\qquad
+  \Ocal_2[D_K] := \frac{\alpha}{4N}\Tr\!\left((2+\alpha D_K^2)e^{\alpha D_K^2}\right) > 0.
+  \label{eq:o1_o2_defs}
+\end{equation}
+At a local minimum $h_*$ of $S_{\mathrm{pure}}$ with gauge-projected physical Hessian $H_{\mathrm{phys}}\succ 0$, integrating out geometric fluctuations $h = h_* + \delta h$ at one loop reduces the effective $\varepsilon^2$ quartic coefficient $\frac{1}{2}\Ocal_2[D_K] - \frac{1}{2}(\nabla\Ocal_1)^T H_{\mathrm{phys}}^{-1}(\nabla\Ocal_1) = \frac{1}{2}\Ocal_2[D_K](1-\Xi_{\mathrm{full}})$ by the dimensionless susceptibility ratio $\Xi_{\mathrm{full}} := [(\nabla\Ocal_1)^T H_{\mathrm{phys}}^{-1}(\nabla\Ocal_1)]/\Ocal_2[D_K]$. Restricting $\delta h$ to the uniform radial breathing dilation $h_\mu(s)=e^s h_\mu$ ($D_K(s)^2 = e^{2s}D_K^2$) yields the closed-form \emph{radial-breathing susceptibility ratio} $\Xib[D_K]$ and its \emph{pure-bosonic Cauchy--Schwarz upper envelope} $\Xics[D_K]$~\cite{Ou2026XXIV}:
+\begin{align}
+  \Xib[D_K] &:= \frac{\bigl(\partial_s\Ocal_1[e^s D_K]\big|_{s=0}\bigr)^2}{\Ocal_2[D_K]\,\partial_s^2 S_{\mathrm{pure}}[e^s D_K]\big|_{s=0}} \nonumber\\
+  &= \frac{\Bigl(\sum_{p=1}^{4N^2} y_p(2+y_p)e^{y_p}\Bigr)^2}{\Bigl(\sum_{p=1}^{4N^2}(2+y_p)e^{y_p}\Bigr)\!\left[\sum_{p=1}^{4N^2} y_p^2(2+y_p)e^{y_p} + N\alpha c_F\sum_{p=1}^{4N^2}\frac{y_p^2}{(y_p+\delta_y^2)^2}\right]},
+  \label{eq:xi_breath_def}\\
+  \Xics[D_K] &:= \frac{\Bigl(\sum_{p=1}^{4N^2} y_p(2+y_p)e^{y_p}\Bigr)^2}{\Bigl(\sum_{p=1}^{4N^2}(2+y_p)e^{y_p}\Bigr)\Bigl(\sum_{p=1}^{4N^2} y_p^2(2+y_p)e^{y_p}\Bigr)},
+  \label{eq:xi_cs_def}
+\end{align}
+where $y_p := \alpha\lambda_p^2$ ($p=1,\dots,4N^2$) are the dimensionless eigenvalues of $\alpha D_K^2$, $\delta_y^2 := \alpha\delta^2$ is the dimensionless regulator, and radial stationarity $\partial_s S_{\mathrm{pure}}[e^s D_K]|_{s=0}=0$ reads
+\begin{equation}
+  \frac{1}{N}\sum_{p=1}^{4N^2} y_p(1+y_p)e^{y_p} = \alpha c_F\sum_{p=1}^{4N^2}\frac{y_p}{y_p+\delta_y^2}.
+  \label{eq:radial_stat_general}
+\end{equation}
+Whenever~\eqref{eq:radial_stat_general} holds with $D_K\neq 0$, substituting~\eqref{eq:radial_stat_general} into $\partial_s^2 S_{\mathrm{pure}}|_{s=0}$ produces~\eqref{eq:xi_breath_def}, and because $(2+y_p)e^{y_p}>0$ includes at least the four exact zero modes $y_p=0$ alongside nonzero $y_p>0$, strict Cauchy--Schwarz variance positivity guarantees $0 < \Xib[D_K] < \Xics[D_K] < 1$ identically; moreover, at every genuine local minimum $H_{\mathrm{phys}}\succ 0$, Rayleigh's variational inequality gives $\Xib[D_K]\le\Xi_{\mathrm{full}}[D_K]$ (saturated to $>99.91\%$ across all certified $N\in\{5,6,7,8,9,10,12\}$ four-dimensional crystals and with equality on $S^2_{3,4}$~\cite{Ou2026XXIV}). Note that $0.349$ in the Part~II comparison interval $[0.349,0.72]$ is a deliberately downward-rounded benchmark threshold below Part~II's $\Xi^*=0.3499$~\cite{Ou2026XVII,Ou2026XXIV}.
+
+% ===========================================================================
+\section{Positivity-Conditioned Action Ranking in Even Clifford Algebras}
+\label{sec:dim_selection}
+
+The IIB (IKKT) matrix model admits several tests of dimensionality. Nishimura and Sugino~\cite{NishimuraSugino2002} compared Gaussian-expansion free energies of symmetry-breaking solutions. Imai et al.~\cite{Imai2004} studied loop corrections on fuzzy homogeneous spaces. Kim, Nishimura and Tsuchiya~\cite{Kim2012} observed three expanding spatial directions in Lorentzian simulations. Chamseddine and Connes~\cite{ChamseddineConnes2008} take a four-dimensional continuum as input to their internal KO-dimension-six construction. Here we compare traces on distinct Hilbert spaces $\mathbb{C}^{2^k}\otimes M_N(\mathbb{C})$. We specify neither a common measure nor relative entropic weights for a thermodynamic ensemble over $k$.
+
+As a foundational check across all $k\in\{1,2,3,4,5,6\}$ at $N=3$, Ancillary Script~1 verifies the Clifford relations~\eqref{eq:axial_gammas} to $0.0$, confirms exact agreement between the $2^{k-1}N^2\times 2^{k-1}N^2$ monomial chiral block $\mathcal{B}^\dagger\mathcal{B}$ and the full $2^k N^2\times 2^k N^2$ operator $(D_K^{(k)})^2$ (eigenvalue discrepancy $\le 4.53\times 10^{-14}$, relative action error $\le 3.75\times 10^{-15}$, fourth-order central finite-difference gradient relative error $\le 3.61\times 10^{-11}$), and verifies across all $\binom{6}{2}=15$ embedding pairs $1\le m < k\le 6$ that padding $h^{(2m)}\in\Herm(N)^{2m}$ by $2(k-m)$ zero matrices $h_{\mathrm{emb}}=(h^{(2m)},0,\dots,0)\in\Herm(N)^{2k}$ yields the exact tensor-factor multiplicity law (after permuting the middle qubit/matrix tensor factors)
+\begin{equation}
+  \bigl(D_K^{(k)}[h^{(2m)},0]\bigr)^2 \cong \bigl(D_K^{(m)}[h^{(2m)}]\bigr)^2 \otimes \one_{2^{k-m}},
+  \label{eq:embedding_tensor}
+\end{equation}
+to operator Frobenius error $\le 1.05\times 10^{-14}$, spectrum multiplicity error $\le 3.38\times 10^{-14}$, spinor-normalized action invariance $|S_{\mathrm{norm}}^{(k)}-S_{\mathrm{norm}}^{(m)}|/|S_{\mathrm{norm}}^{(m)}|\le 5.28\times 10^{-15}$, unnormalized scaling $S_{\mathrm{tot}}^{(k)}/S_{\mathrm{tot}}^{(m)} = 2^{k-m}$ within $\le 4.27\times 10^{-14}$, and vanishing transverse gradient $\|\nabla_\perp S_{\mathrm{norm}}^{(k)}\|_\infty\le 3.24\times 10^{-12}$.
+
+\subsection{Transverse-Opening Daleckii-Krein Curvature and Grassmannian Ward Nullity}
+\label{sec:transverse_dk}
+
+Consider any four-matrix configuration $h^{(4)}=(h_1,h_2,h_3,h_4)\in\Herm(N)^4$ embedded into $\mathrm{Cl}_{2k}$ ($k\ge 3$, including $\mathrm{Cl}_{12}$ at $k=6$) via $h_{\mathrm{emb}}=(h_1,h_2,h_3,h_4,0,\dots,0)$, and turn on transverse matrix perturbations $\eta_\nu\in\Herm(N)$ along the $2k-4$ unoccupied Clifford axes $\nu\in\{5,\dots,2k\}$. A naive expectation from $\{D_0,V_\nu\}\stackrel{?}{=}0$ would miss the non-Abelian commutator curvature: while $\{\Gamma^\mu,\Gamma^\nu\}=0$ for $\mu\le 4 < \nu$, the adjoint operators $\ad_{h_\mu}$ and $\ad_{\eta_\nu}$ \emph{do not commute} whenever $[h_\mu,\eta_\nu]\neq 0$. Retaining this cross-term yields an exact $4N^2$-reduced formula for the transverse Hessian in all $\mathrm{Cl}_{2k}$ ($k\ge 3$).
+
+\begin{theorem}[Exact $4N^2$-Reduced Transverse-Opening Daleckii--Krein Formula and Grassmannian Ward Nullity]
+\label{thm:transverse_dk}
+Let $k\ge 3$, let $h^{(4)}=(h_1,h_2,h_3,h_4)\in\Herm(N)^4$, and embed $h_{\mathrm{emb}}=(h^{(4)},0,\dots,0)\in\Herm(N)^{2k}$ with unperturbed operator $D_0 := D_K^{(k)}[h_{\mathrm{emb}}]$ and transverse perturbation $V_\nu(\eta_\nu) := \Gamma^\nu\otimes\ad_{\eta_\nu}$ for $\nu\in\{5,\dots,2k\}$. Let $D_4 := D_K^{(2)}[h^{(4)}] = U\operatorname{diag}(\lambda_1,\dots,\lambda_{4N^2})U^\dagger$ be the spectral decomposition of the $4N^2\times 4N^2$ four-dimensional Dirac operator on $\mathbb{C}^4\otimes M_N(\mathbb{C})$ with eigenvectors $|p\rangle = \sum_{s=1}^4 |s\rangle\otimes |\psi_{p,s}\rangle$ ($x_p := \lambda_p^2$), and let $\{T_a\}_{a=1}^{N^2}$ be an orthonormal Frobenius basis of $\Herm(N)$. Then:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Non-vanishing curvature cross-term and exact Frobenius norm.} For every $\nu\in\{5,\dots,2k\}$ and $\eta_\nu\in\Herm(N)$,
+  \begin{equation}
+    \begin{aligned}
+      \{D_0, V_\nu(\eta_\nu)\} &= \sum_{\mu=1}^4 (\Gamma^\mu\Gamma^\nu)\otimes\ad_{[h_\mu,\eta_\nu]},\\
+      \bigl\|\{D_0,V_\nu(\eta_\nu)\}\bigr\|_F^2 &= 2^k\sum_{\mu=1}^4\bigl\|\ad_{[h_\mu,\eta_\nu]}\bigr\|_F^2 = 2^{k+1}N\sum_{\mu=1}^4\bigl\|[h_\mu,\eta_\nu]\bigr\|_F^2.
+    \end{aligned}
+    \label{eq:curvature_crossterm}
+  \end{equation}
+  \item \textbf{Exact $O(2k-4)$ transverse equivariance and block decoupling.} The unitary spinor reflections $U_\nu := \Gamma^\nu\gamma_{2k+1}$ ($\nu=5,\dots,2k$) satisfy $U_\nu^\dagger D_0 U_\nu = +D_0$, $U_\nu^\dagger V_\nu U_\nu = -V_\nu$, and $U_\nu^\dagger V_{\nu'} U_\nu = +V_{\nu'}$ ($\nu'\neq\nu$), forcing $S_{\mathrm{norm}}^{(k)}(h^{(4)},\eta_5,\dots,\eta_{2k})$ to be invariant under each individual sign flip $\eta_\nu\mapsto -\eta_\nu$ and under the full orthogonal group $O(2k-4)$ acting on $(\eta_5,\dots,\eta_{2k})$. Consequently, at $\eta=0$, all transverse first derivatives vanish, all occupied--transverse Hessian blocks $\partial^2 S_{\mathrm{norm}}^{(k)}/\partial h_\mu\partial\eta_\nu|_{\eta=0}$ ($\mu\le 4<\nu$) and cross-transverse blocks $\partial^2 S_{\mathrm{norm}}^{(k)}/\partial\eta_\nu\partial\eta_{\nu'}|_{\eta=0}$ ($5\le\nu\neq\nu'\le 2k$) vanish identically, and the full transverse Hessian of $S_{\mathrm{norm}}^{(k)}$ decomposes into $2k-4$ identical copies of a single $k$-independent $N^2\times N^2$ real symmetric matrix $H_\perp[h^{(4)}]$ (multiplied by $2^k$ for $S_{\mathrm{tot}}^{(k)}$).
+  \item \textbf{Exact $4N^2$-reduced Daleckii--Krein decomposition $H_\perp = H_{\mathrm{I}} + H_{\mathrm{II}}$.} Define the spinor-contracted adjoint matrix elements $A^a_{pq} := \langle p|(\one_4\otimes\ad_{T_a})|q\rangle = \sum_{s=1}^4\langle\psi_{p,s}|\ad_{T_a}|\psi_{q,s}\rangle$ ($1\le a\le N^2$, $1\le p,q\le 4N^2$), the first derivative $V'_{\delta,N}(x) = \frac{(1+\alpha x)e^{\alpha x}}{4N}-\frac{c_F}{4(x+\delta^2)}$, and the strictly positive divided difference
+  \begin{equation}
+    (V'_{\delta,N})^{[1]}(x_p,x_q) := \begin{cases}
+      \dfrac{V'_{\delta,N}(x_p)-V'_{\delta,N}(x_q)}{x_p-x_q}, & x_p\neq x_q,\\[6pt]
+      V''_{\delta,N}(x_p), & x_p = x_q,
+    \end{cases}
+    \label{eq:vp_div_diff}
+  \end{equation}
+  which satisfies $(V'_{\delta,N})^{[1]}(x_p,x_q) > 0$ for all $x_p,x_q\ge 0$. Then for every $k\ge 3$ and $\nu\in\{5,\dots,2k\}$, the transverse Hessian block $\partial^2 S_{\mathrm{norm}}^{(k)}/\partial\eta_{\nu,a}\partial\eta_{\nu,b}|_{\eta=0}$ equals $H_\perp[h^{(4)}] = H_{\mathrm{I}}[h^{(4)}] + H_{\mathrm{II}}[h^{(4)}]$, where
+  \begin{equation}
+    \begin{aligned}
+      (H_{\mathrm{I}})_{ab} &= \operatorname{Re}\sum_{p,q=1}^{4N^2}\bigl(V'_{\delta,N}(x_p)+V'_{\delta,N}(x_q)\bigr)\overline{A^a_{pq}}\,A^b_{pq},\\
+      (H_{\mathrm{II}})_{ab} &= \operatorname{Re}\sum_{p,q=1}^{4N^2}(\lambda_p-\lambda_q)^2\,(V'_{\delta,N})^{[1]}(x_p,x_q)\,\overline{A^a_{pq}}\,A^b_{pq},
+    \end{aligned}
+    \label{eq:h_perp_split}
+  \end{equation}
+  with $H_{\mathrm{II}}[h^{(4)}]\succeq 0$ positive semidefinite for every $h^{(4)}\in\Herm(N)^4$.
+  \item \textbf{$SO(2k)$ Grassmannian Ward identity and Goldstone nullity lower bound.} For any (not necessarily stationary) $h^{(4)}\in\Herm(N)^4$, $H_\perp[h^{(4)}](\one_N)=0$ and
+  \begin{equation}
+    H_\perp[h^{(4)}](h_\mu) = \nabla_{h_\mu} S_{\mathrm{norm}}^{(2)}(h^{(4)})\qquad (\mu=1,2,3,4).
+    \label{eq:grassmannian_ward}
+  \end{equation}
+  In particular, at every four-dimensional stationary point $\nabla S_{\mathrm{norm}}^{(2)}(h^{(4)})=0$, $\operatorname{span}\{\one_N,\tilde h_1,\tilde h_2,\tilde h_3,\tilde h_4\}\subseteq\ker H_\perp[h^{(4)}]$ and
+  \begin{equation}
+    \dim\ker H_\perp[h^{(4)}] \ge 1 + \operatorname{rank} G^{(4)}(h^{(4)}).
+    \label{eq:ward_nullity_bound}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), expanding $\{D_0,V_\nu\} = \sum_{\mu=1}^4[\Gamma^\mu\Gamma^\nu\otimes\ad_{h_\mu}\ad_{\eta_\nu} + \Gamma^\nu\Gamma^\mu\otimes\ad_{\eta_\nu}\ad_{h_\mu}]$ and substituting $\Gamma^\nu\Gamma^\mu = -\Gamma^\mu\Gamma^\nu$ ($\mu\le 4<\nu$) gives $\sum_{\mu=1}^4(\Gamma^\mu\Gamma^\nu)\otimes[\ad_{h_\mu},\ad_{\eta_\nu}] = \sum_{\mu=1}^4(\Gamma^\mu\Gamma^\nu)\otimes\ad_{[h_\mu,\eta_\nu]}$. Since $\Tr((\Gamma^\mu\Gamma^\nu)^\dagger(\Gamma^{\mu'}\Gamma^\nu)) = \Tr(\Gamma^\nu\Gamma^\mu\Gamma^{\mu'}\Gamma^\nu) = \Tr(\Gamma^\mu\Gamma^{\mu'}) = 2^k\delta^{\mu\mu'}$ and $\|\ad_C\|_F^2 = \Tr((C\otimes\one_N-\one_N\otimes C^T)^2) = 2N\Tr(C^2)-2(\Tr C)^2 = 2N\|C\|_F^2$ for traceless Hermitian $i[h_\mu,\eta_\nu]$ ($\Tr[h_\mu,\eta_\nu]=0$),~\eqref{eq:curvature_crossterm} follows identically.
+
+For~(b), $U_\nu=\Gamma^\nu\gamma_{2k+1}$ is unitary because $U_\nu U_\nu^\dagger = \Gamma^\nu\gamma_{2k+1}^2\Gamma^\nu = \one_{2^k}$. For any $\lambda\neq\nu$, $\Gamma^\lambda U_\nu = \Gamma^\lambda\Gamma^\nu\gamma_{2k+1} = -\Gamma^\nu\Gamma^\lambda\gamma_{2k+1} = +\Gamma^\nu\gamma_{2k+1}\Gamma^\lambda = U_\nu\Gamma^\lambda$, whereas $\Gamma^\nu U_\nu = \Gamma^\nu\Gamma^\nu\gamma_{2k+1} = \gamma_{2k+1} = -\Gamma^\nu\gamma_{2k+1}\Gamma^\nu = -U_\nu\Gamma^\nu$. Hence conjugation by $U_\nu\otimes\one_{N^2}$ flips the sign of $V_\nu$ while fixing $D_0$ and all $V_{\nu'}$ ($\nu'\neq\nu$), establishing parity invariance in each $\eta_\nu$. More generally, for any orthogonal matrix $R\in O(2k-4)$, the linear combinations $\tilde\Gamma^\nu = \sum_{\nu'=5}^{2k} R_{\nu\nu'}\Gamma^{\nu'}$ satisfy the identical Clifford relations~\eqref{eq:axial_gammas} with $\Gamma^{1,\dots,4}$ and $\gamma_{2k+1}$, and therefore are unitarily conjugate to $\Gamma^{5,\dots,2k}$ on $\mathbb{C}^{2^k}$ by the uniqueness of the irreducible representation of $\mathrm{Cl}_{2k}$ preserving $\gamma_{2k+1}$ (up to $\det R=-1$, which is generated by $R\in SO(2k-4)$ together with $U_5$). Thus $S_{\mathrm{norm}}^{(k)}(h^{(4)},R\eta)=S_{\mathrm{norm}}^{(k)}(h^{(4)},\eta)$ for all $R\in O(2k-4)$, which forces $\nabla_\eta S_{\mathrm{norm}}^{(k)}|_{\eta=0}=0$, all mixed occupied--transverse and cross-transverse second derivatives at $\eta=0$ to vanish by individual $\eta_\nu\mapsto -\eta_\nu$ parity, and all $2k-4$ diagonal blocks $\partial^2 S_{\mathrm{norm}}^{(k)}/\partial\eta_\nu^2|_{\eta=0}$ to be equal.
+
+For~(c), by the embedding isomorphism~\eqref{eq:embedding_tensor}, we may choose a unitary basis of $\mathbb{C}^{2^k}\cong\mathbb{C}^4\otimes\mathbb{C}^{2^{k-2}}$ in which $\Gamma^\mu = \Gamma_{(2)}^\mu\otimes\one_{2^{k-2}}$ for $\mu=1,2,3,4$ and $\Gamma^\nu = \gamma_5^{(2)}\otimes\tilde\Gamma^\nu$ for $\nu=5,\dots,2k$, where $\gamma_5^{(2)}=\mathrm{diag}(+1,-1,-1,+1)$ is the four-dimensional chirality operator and $\tilde\Gamma^\nu$ is Hermitian unitary on $\mathbb{C}^{2^{k-2}}$ ($\tilde\Gamma^{\nu\,2}=\one_{2^{k-2}}$). In this basis, $D_0$ has eigenpairs $(\lambda_p, |p\rangle\otimes |r\rangle)$ ($1\le p\le 4N^2$, $1\le r\le 2^{k-2}$). Set $f_k(\lambda) := \frac{4}{2^k}V_{\delta,N}(\lambda^2)$, so $S_{\mathrm{norm}}^{(k)}(D) = \Tr_{\mathbb{C}^{2^k}\otimes M_N} f_k(D)$ and $f'_k(\lambda) = \frac{4}{2^k}\cdot 2\lambda V'_{\delta,N}(\lambda^2)$. By the Daleckii--Krein second-variation formula~\cite{DaleckiiKrein1965,Bhatia1997},
+\begin{equation}
+  \left.\frac{\partial^2 S_{\mathrm{norm}}^{(k)}}{\partial\eta_{\nu,a}\partial\eta_{\nu,b}}\right|_{\eta=0}
+  = \operatorname{Re}\sum_{p,q=1}^{4N^2}\sum_{r,r'=1}^{2^{k-2}} (f'_k)^{[1]}(\lambda_p,\lambda_q)\,
+    \overline{\langle p,r|V_\nu(T_a)|q,r'\rangle}\,\langle p,r|V_\nu(T_b)|q,r'\rangle.
+  \label{eq:dk_raw}
+\end{equation}
+Now $\langle p,r|V_\nu(T_a)|q,r'\rangle = \langle p|(\gamma_5^{(2)}\otimes\ad_{T_a})|q\rangle\,\langle r|\tilde\Gamma^\nu|r'\rangle$, and summing over $r,r'$ gives $\sum_{r,r'}\overline{\langle r|\tilde\Gamma^\nu|r'\rangle}\langle r|\tilde\Gamma^\nu|r'\rangle = \Tr_{\mathbb{C}^{2^{k-2}}}((\tilde\Gamma^\nu)^2) = 2^{k-2}$, which cancels the $\frac{4}{2^k}=2^{-(k-2)}$ normalization factor in $f_k$ \emph{identically for every $k\ge 3$}. Next, because $\{D_4,\gamma_5^{(2)}\otimes\one_{N^2}\}=0$, $(\gamma_5^{(2)}\otimes\one_{N^2})|q\rangle$ is an eigenvector of $D_4$ with eigenvalue $-\lambda_q$, and a full set of $D_4$ eigenvectors may be paired so that $|q'\rangle = (\gamma_5^{(2)}\otimes\one_{N^2})|q\rangle$ carries $\lambda_{q'}=-\lambda_q$ (on $\ker D_4$, $\gamma_5^{(2)}\otimes\one_{N^2}$ is Hermitian unitary and diagonalizes directly into $\pm 1$ eigenspaces with $\lambda_q=0=-\lambda_q$). Re-indexing $q\mapsto q'$ replaces $\langle p|(\gamma_5^{(2)}\otimes\ad_{T_a})|q\rangle$ by $\langle p|(\one_4\otimes\ad_{T_a})|q'\rangle = A^a_{pq'}$ and $(f'_k)^{[1]}(\lambda_p,\lambda_q)$ by $2^{2-k}\cdot (2\lambda V'_{\delta,N}(\lambda^2))^{[1]}(\lambda_p,-\lambda_{q'})$. Using the algebraic identity
+\begin{align}
+  \frac{2\lambda_p V'_{\delta,N}(x_p) + 2\lambda_q V'_{\delta,N}(x_q)}{\lambda_p + \lambda_q}
+  &= \bigl(V'_{\delta,N}(x_p)+V'_{\delta,N}(x_q)\bigr)
+     + \frac{(\lambda_p-\lambda_q)\bigl(V'_{\delta,N}(x_p)-V'_{\delta,N}(x_q)\bigr)}{\lambda_p+\lambda_q} \nonumber\\
+  &= \bigl(V'_{\delta,N}(x_p)+V'_{\delta,N}(x_q)\bigr) + (\lambda_p-\lambda_q)^2\,(V'_{\delta,N})^{[1]}(x_p,x_q)
+  \label{eq:dk_split_identity}
+\end{align}
+(which extends smoothly by continuity to $\lambda_p+\lambda_q=0$, where $x_p=x_q$ and the second term contributes $(2\lambda_p)^2 V''_{\delta,N}(x_p) = 4x_p V''_{\delta,N}(x_p)$ matching $\frac{\dd}{\dd\lambda}[2\lambda V'_{\delta,N}(\lambda^2)]|_{\lambda=\lambda_p} = 2V'_{\delta,N}(x_p)+4x_p V''_{\delta,N}(x_p)$) yields~\eqref{eq:h_perp_split}. Because $V''_{\delta,N}(x)>0$ for all $x\ge 0$, the Mean Value Theorem guarantees $(V'_{\delta,N})^{[1]}(x_p,x_q)>0$ for all $x_p,x_q\ge 0$; hence for any vector $v\in\mathbb{R}^{N^2}$, $v^T H_{\mathrm{II}}v = \sum_{p,q}(\lambda_p-\lambda_q)^2(V'_{\delta,N})^{[1]}(x_p,x_q)|\sum_a v_a A^a_{pq}|^2 \ge 0$. Notice that $A_{pq}(\eta) := \sum_a \eta_a A^a_{pq}$ fails to commute with $\operatorname{diag}(\lambda_1,\dots,\lambda_{4N^2})$ precisely when $[D_4,\one_4\otimes\ad_\eta]\neq 0$, so $H_{\mathrm{II}}$ is the direct Daleckii--Krein manifestation of the curvature cross-term~\eqref{eq:curvature_crossterm}.
+
+For~(d), $A_{pq}(\one_N)=0$ gives $H_\perp(\one_N)=0$. Fix $\mu\in\{1,2,3,4\}$ and $\nu\in\{5,\dots,2k\}$, and consider the $SO(2)_{\mu\nu}\subset SO(2k)$ Grassmannian rotation $h_\mu(\theta) = h_\mu\cos\theta$, $\eta_\nu(\theta) = h_\mu\sin\theta$, keeping the remaining three occupied matrices fixed. By $SO(2k)$ Clifford invariance of $S_{\mathrm{norm}}^{(k)}$, $S_{\mathrm{norm}}^{(k)}(h_\mu(\theta),\eta_\nu(\theta)) \equiv S_{\mathrm{norm}}^{(2)}(h^{(4)})$ is independent of $\theta\in\mathbb{R}$. Differentiating once with respect to $\theta$ gives
+\begin{equation}
+  0 = \frac{\dd}{\dd\theta}S_{\mathrm{norm}}^{(k)}\bigl(h_\mu(\theta),\eta_\nu(\theta)\bigr)
+    = -\sin\theta\,\bigl\langle\nabla_{h_\mu}S_{\mathrm{norm}}^{(k)},h_\mu\bigr\rangle_F + \cos\theta\,\bigl\langle\nabla_{\eta_\nu}S_{\mathrm{norm}}^{(k)},h_\mu\bigr\rangle_F,
+  \label{eq:ward_first_deriv}
+\end{equation}
+and differentiating $\nabla_{\eta_\nu}S_{\mathrm{norm}}^{(k)}(h_\mu\cos\theta,h_\mu\sin\theta)$ at $\theta=0$ (or equivalently applying $SO(2)_{\mu\nu}$ equivariance $\nabla_{\eta_\nu}S_{\mathrm{norm}}^{(k)}(h_\mu\cos\theta,h_\mu\sin\theta) = \sin\theta\,\nabla_{h_\mu}S_{\mathrm{norm}}^{(2)}(h^{(4)})$ and taking $\dd/\dd\theta|_{\theta=0}$, using $\partial^2 S_{\mathrm{norm}}^{(k)}/\partial h_\mu\partial\eta_\nu|_{\eta=0}=0$ from~(b)) gives $H_\perp[h^{(4)}](h_\mu) = \nabla_{h_\mu}S_{\mathrm{norm}}^{(2)}(h^{(4)})$, proving~\eqref{eq:grassmannian_ward}. At a stationary point $\nabla S_{\mathrm{norm}}^{(2)}(h^{(4)})=0$, every centered $\tilde h_\mu = h_\mu - \frac{\Tr h_\mu}{N}\one_N$ is orthogonal to $\one_N$ and lies in $\ker H_\perp[h^{(4)}]$; since $\dim\operatorname{span}\{\tilde h_1,\dots,\tilde h_4\}=\operatorname{rank}G^{(4)}(h^{(4)})$,~\eqref{eq:ward_nullity_bound} follows.
+\end{proof}
+
+Ancillary Script~1 cross-checks every clause of Theorem~\ref{thm:transverse_dk} directly in $\mathrm{Cl}_{12}$ ($k=6$, $64N^2\times 64N^2$):
+\begin{itemize}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Cross-term, $O(8)$ equivariance, and Term~I/II split.} On stationary $S^2_3$ ($\|\{D_0,V_\nu\}\|_F^2 = 554.5827$ on axes $\nu=8,12$, operator Frobenius error $\le 7.40\times 10^{-16}$) and on the $N=5$ four-dimensional crystal ($\|\{D_0,V_\nu\}\|_F^2 = 3727.8723$, relative error $\le 1.83\times 10^{-15}$),~\eqref{eq:curvature_crossterm} holds to machine precision. Random proper ($\det=+1$) and improper ($\det=-1$) $O(8)$ rotations across $\nu=5..12$ leave $S_{\mathrm{norm}}^{(6)}$ invariant within $\le 5.33\times 10^{-15}$ and rotate gradients within $\le 7.11\times 10^{-15}$. Direct $64N^2\times 64N^2$ $\mathrm{Cl}_{12}$ Daleckii--Krein evaluation on $S^2_3$ yields Term~I $=-41.855814$ and Term~II $=+50.445522$, matching the $4N^2$-reduced $H_{\mathrm{I}}$ and $H_{\mathrm{II}}$ of~\eqref{eq:h_perp_split} individually to $\le 1.57\times 10^{-13}$ and $\le 9.24\times 10^{-14}$ (omitting or sign-flipping $H_{\mathrm{II}}$ creates $\Ocal(34.1)$ and $\Ocal(68.2)$ Frobenius errors, both caught as negative controls), while central finite differences on axes $\nu=8$ and $\nu=12$ agree with $H_\perp$ to $\le 2.34\times 10^{-8}$ (with occupied--transverse and cross-transverse blocks $\le 1.62\times 10^{-10}$ across $S^2_3$, $N=4$, and $N=5$). On a generic non-stationary four-matrix test state, the Grassmannian Ward identity~\eqref{eq:grassmannian_ward} holds to relative error $\le 1.86\times 10^{-14}$.
+  \item \emph{Small-$N$ rescue by $H_{\mathrm{II}}>0$ versus transverse tachyons across all tested $N\ge 5$ states in $S_{\mathrm{norm}}^{(k)}$.} Table~\ref{tab:transverse_hessian} tabulates $H_{\mathrm{I}}$, $H_{\mathrm{II}}$, and $H_\perp$ across $S^2_N$ ($N=3..8$) and four-dimensional Phase~III crystals ($N=4..10$) at $\delta^2=0.005$. Crucially, \emph{even at $N=3$ and $N=4$}, $H_{\mathrm{I}}$ possesses large negative eigenvalues ($-12.2174$ on $S^2_3$, $-17.1242$ on $S^2_4$): local transverse stability at $N=3,4$ ($\lambda_{\min}^{\mathrm{phys}}(H_\perp)=+2.769653$ and $+0.028323$) relies strictly on the non-commutativity curvature barrier $H_{\mathrm{II}}\succ 0$ on the physical complement ($\lambda_{\min}^{\mathrm{phys}}(H_{\mathrm{II}})=+14.9870$ and $+11.7534$). The Ward nullity bound~\eqref{eq:ward_nullity_bound} is saturated at every tested configuration: $n_0=4$ on rank-$3$ $S^2_{3..8}$ (and the $N=4$ four-matrix collapse) and $n_0=5$ on rank-$4$ $N=5..10$ crystals. For all tested $N\ge 5$ at $\delta^2=0.005$, however, $H_{\mathrm{I}}$ overwhelms $H_{\mathrm{II}}$ on \emph{both} $S^2_{5..8}$ ($n_-=5,5,12,12$, $\lambda_{\min}=-2.120556\to -6.889143$) and four-dimensional Phase~III crystals $N=5..10$ ($n_-=3,4,7,9,12,12$ per extra axis, $\lambda_{\min}=-3.056451\to -7.048192$, producing $8n_-=24\to 96$ transverse tachyons in $\mathrm{Cl}_{12}$). A supplementary regulator scan $\delta^2\in\{0.02,0.005,0.001\}$ at $N=5,6$ confirms that while larger $\delta^2=0.02$ briefly stabilizes $N=5$ ($0/5/20$, $\lambda_{\min}^+=+0.621537$), $N=6$ is already transversely tachyonic at $\delta^2=0.02$ ($5/5/26$, $\lambda_{\min}=-1.564766$), and both $N=5$ and $N=6$ are transversely tachyonic at $\delta^2\in\{0.005,0.001\}$ ($\lambda_{\min}=-3.070984$ and $-4.561188$ at $\delta^2=0.001$).
+\end{itemize}
+
+\begin{table}[tp]
+\centering
+\caption{Exact $4N^2$-reduced transverse-opening Hessian $H_\perp = H_{\mathrm{I}} + H_{\mathrm{II}}$ (Theorem~\ref{thm:transverse_dk}; Ancillary Script~1) for opening any extra Clifford axis $\nu\in\{5,\dots,2k\}$ ($k\ge 3$) on (a) fuzzy spheres $S^2_N$ ($N=3..8$) and (b) optimized four-matrix configurations ($N=4..10$) at baseline $(\alpha,c_F,\delta^2)=(1,0.25,0.005)$. Inertia $(n_-,n_0,n_+)$ counts eigenvalues of the $N^2\times N^2$ block $H_\perp$; $8n_-$ is the total transverse tachyon multiplicity in $\mathrm{Cl}_{12}$ ($k=6$).}
+\label{tab:transverse_hessian}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{} l c r r r c r r @{}}
+\toprule
+Background family & $N$ & $E_{\mathrm{norm}}$ & $\lambda_{\min}(H_{\mathrm{I}})$ & $\lambda_{\min}^{\mathrm{phys}}(H_{\mathrm{II}})$ & Inertia $(n_-,n_0,n_+)$ & $\lambda_{\min}^{\mathrm{phys}}(H_\perp)$ & $8n_-$ ($\mathrm{Cl}_{12}$) \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{(a) Embedded rank-$3$ fuzzy spheres $S^2_N$ ($\operatorname{rank}G^{(4)}=3$, Ward nullity $n_0=4$ saturated)}} \\
+$S^2_3$ ($r_*=0.263597$) & $3$ & $5.434563$  & $-12.217359$ & $+14.987012$ & $(0,\,4,\,5)$   & $+2.769653$ & $0$ \\
+$S^2_4$ ($r_*=0.215029$) & $4$ & $8.345179$  & $-17.124160$ & $+11.753371$ & $(0,\,4,\,12)$  & $+0.028323$ & $0$ \\
+$S^2_5$ ($r_*=0.182752$) & $5$ & $11.739619$ & $-21.500057$ & $+9.639190$  & $(5,\,4,\,16)$  & $-2.120556$ & $40$ \\
+$S^2_6$ ($r_*=0.159572$) & $6$ & $15.571244$ & $-25.454841$ & $+8.142365$  & $(5,\,4,\,27)$  & $-3.917335$ & $40$ \\
+$S^2_7$ ($r_*=0.142032$) & $7$ & $19.802825$ & $-29.082321$ & $+7.025617$  & $(12,\,4,\,33)$ & $-5.483715$ & $96$ \\
+$S^2_8$ ($r_*=0.128247$) & $8$ & $24.403679$ & $-32.440014$ & $+6.160659$  & $(12,\,4,\,48)$ & $-6.889143$ & $96$ \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{(b) Optimized four-matrix states ($N=4$ rank-$3$ $S^2_4$; $N=5..10$ rank-$4$ crystals, $n_0=5$ saturated)}} \\
+Rank-$3$ $S^2_4$ collapse    & $4$  & $8.345179$  & $-17.124160$ & $+11.753371$ & $(0,\,4,\,12)$  & $+0.028323$ & $0$ \\
+Phase~III crystal ($\lambda_4/\lambda_1=0.338$) & $5$  & $11.684437$ & $-22.391727$ & $+8.544160$  & $(3,\,5,\,17)$  & $-3.056451$ & $24$ \\
+Phase~III crystal ($\lambda_4/\lambda_1=0.543$) & $6$  & $15.363204$ & $-25.903801$ & $+6.955046$  & $(4,\,5,\,27)$  & $-4.501602$ & $32$ \\
+Phase~III crystal ($\lambda_4/\lambda_1=0.672$) & $7$  & $19.354638$ & $-32.605850$ & $+6.862741$  & $(7,\,5,\,37)$  & $-4.874700$ & $56$ \\
+Phase~III crystal ($\lambda_4/\lambda_1=0.769$) & $8$  & $23.634795$ & $-35.795461$ & $+5.878928$  & $(9,\,5,\,50)$  & $-5.696898$ & $72$ \\
+Phase~III crystal ($\lambda_4/\lambda_1=0.841$) & $9$  & $28.181938$ & $-38.414153$ & $+5.090210$  & $(12,\,5,\,64)$ & $-6.406170$ & $96$ \\
+Phase~III crystal ($\lambda_4/\lambda_1=0.896$) & $10$ & $32.976302$ & $-40.602654$ & $+4.453623$  & $(12,\,5,\,83)$ & $-7.048192$ & $96$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Spinor-Normalized Single-Trace No-Go and Seeded Higher-Dimensional Collapse}
+\label{sec:snorm_nogo}
+
+Theorem~\ref{thm:transverse_dk} proves perturbatively that $S_{\mathrm{norm}}^{(k)}$ fails to confine $N\ge 5$ geometries to four dimensions when extra Clifford matrices are available. To determine what $S_{\mathrm{norm}}^{(k)}$ actually minimizes non-perturbatively across dimensions and matrix topologies, Ancillary Script~1 performs a complete $24$-cell multi-seed unconstrained L-BFGS-B sweep over $N\in\{2,3,4,5\}\times k\in\{1,2,3,4,5,6\}$ ($88$ independent random-seed runs in total, certified to $\|\nabla S_{\mathrm{norm}}^{(k)}\|_\infty \le 3.37\times 10^{-7}$), direct tachyon condensation in $\mathrm{Cl}_{12}$ at $N=5$, a $\delta^2\in\{0.02,0.005,0.001\}$ scan at $N=4$, and targeted seeded relaxations of canonical higher-dimensional fuzzy manifolds up to $N=8$ ($\dim_{\mathbb{C}}\Hcal_M^{(6)} = 4096$).
+
+\begin{proposition}[No-Go for Spinor-Normalized Single-Trace Dynamics Alone and Higher-Dimensional Seeded Collapse]
+\label{prop:snorm_nogo}
+Under unconstrained optimization of the spinor-normalized single-trace functional $S_{\mathrm{norm,bare}}^{(k)}$ at baseline $(\alpha,c_F,\delta^2)=(1.0,0.25,0.005)$ (Ancillary Script~1; Table~\ref{tab:cl12_sweep}(a,c)):
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Exact $k=1$ ($d=2$) Jordan-centralizer zero-mode excess.} At $k=1$ ($\mathrm{Cl}_2$, two Hermitian matrices $h_1,h_2$), the chiral block is $\mathcal{B} = -i\,\ad_{h_1-ih_2}$, and for every complex matrix $M = h_1 - i h_2\in M_N(\mathbb{C})$ the Jordan canonical form implies $\dim_{\mathbb{C}}\ker\ad_M \ge N$ (with equality if and only if $M$ is cyclic/nonderogatory~\cite{Bhatia1997}). Hence $\dim\ker D_K^{(1)} = 2\dim_{\mathbb{C}}\ker\ad_M \ge 2N$, giving $\ker D_K^{(1)}/2^1 \ge N > 1$ for every $N\ge 2$ and strictly penalizing $k=1$ above $k=2$ ($E_{\mathrm{norm}}(k=1) = 3.647065, 6.516274, 10.076526, 14.240521$ vs.\ $E_{\mathrm{norm}}(k=2) = 3.068358, 5.434563, 8.345179, 11.684437$ at $N=2,3,4,5$).
+  \item \textbf{Higher-rank dimensional opening of $S_{\mathrm{norm}}^{(k)}$ for $N\ge 4$.} While $N=2$ and $N=3$ spontaneously collapse from all $2k\le 12$ dimensions onto rank-$3$ fuzzy spheres $S^2_2$ ($E_{\mathrm{norm}}=3.068358$) and $S^2_3$ ($5.434563$) across every $k\in\{2,\dots,6\}$, for $N\ge 4$ the infimum of $S_{\mathrm{norm}}^{(k)}$ strictly decreases with $k$:
+  \begin{itemize}
+    \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item At $N=4$, random seeds at $k=2,3$ land on the locally stable rank-$3$ $S^2_4$ attractor ($E_{\mathrm{norm}}=8.345179$, $\lambda_{\min}^{\mathrm{phys}}(H_\perp)=+0.028323$), whereas random seeds at $k=4,5,6$ (and seeded relaxation already at $k=3$, where six matrices suffice to embed $S^2_2\times S^2_2$) reach the strictly deeper rank-$6$ product geometry $S^2_2\times S^2_2$ at $E_{\mathrm{norm}}=8.221491$ ($\Delta E_{\mathrm{norm}} = -0.123687$). This $E_{\mathrm{norm}}(k=6) < E_{\mathrm{norm}}(k=2)$ ordering persists across $\delta^2\in\{0.02,0.005,0.001\}$ ($7.644263 < 7.722387$ at $\delta^2=0.02$, where $k=2$ is rank~$4$; $8.687643 < 8.827395$ at $\delta^2=0.001$).
+    \item At $N=5$, best-of-seed $E_{\mathrm{norm}}$ drops from rank-$4$ ($11.684437$ at $k=2$) to a rank-$5$ crystal ($11.595798$ at $k=3,4$; also reached by perturbing the embedded $N=5$ four-dimensional crystal along its $\mathrm{Cl}_{12}$ transverse tachyon, releasing $\Delta E_{\mathrm{norm}}=-0.088639$) and further to a rank-$8$ crystal ($11.496311$ at $k=5,6$).
+  \end{itemize}
+  \item \textbf{Chiral zero-mode obstruction on even fuzzy spheres $S^4,S^6$ versus minimal-kernel $(S^2)^m$ products.} Among seeded higher-dimensional manifolds: (i) at $N=3$, $8$-matrix fuzzy $\mathbb{CP}^2$~\cite{AlexanianBalachandranImmirziYdri2002} ($\ker D_K/2^6=1$) is a locally stable metastable stationary point at $E_{\mathrm{norm}}=5.505518 > 5.434563 = E_{\mathrm{norm}}(S^2_3)$; (ii) at $N=4$, Castelino--Lee--Taylor $5$-matrix fuzzy $S^4$~\cite{CastelinoLeeTaylor1998,Ramgoolam2001} ($\mathrm{Spin}(5)$ vector representation) carries an exact chiral zero-mode excess $\ker D_K/2^6 = 6$ ($\dim\ker D_K = 384$ in $\mathrm{Cl}_{12}$), elevating its radially stationary action to $E_{\mathrm{norm}}=12.127307$ and causing a $10^{-3}$ perturbation to collapse spontaneously to minimal-kernel $6$-matrix $S^2_2\times S^2_2$ ($\ker D_K/2^6=1$, $E_{\mathrm{norm}}=8.221491$); (iii) at $N=5$, the $10$-matrix $SO(5)$ adjoint geometry ($\ker D_K/2^6=1$) is metastable at $E_{\mathrm{norm}}=11.643939 > 11.496311$; (iv) at $N=6$, $6$-matrix $S^2_3\times S^2_2$ ($\ker D_K/2^k=1$) relaxes its two factor radii from $15.063935$ to $E_{\mathrm{norm}}=14.916955$ ($< 15.363204$ in $E_{\mathrm{norm}}$, while costing $E_{\mathrm{tot}}(k=3)=119.3356$ and $E_{\mathrm{tot}}(k=6)=954.6852$ against the $k=2$ crystal's $E_{\mathrm{tot}}=61.4528$); and (v) at $N=8$, $7$-matrix $\mathrm{Spin}(7)$ fuzzy $S^6$~\cite{Ramgoolam2001} suffers a massive chiral zero-mode excess $\ker D_K/2^k = 15$ ($\dim\ker D_K = 960$ in $\mathrm{Cl}_{12}$, $E_{\mathrm{norm}}=39.024080$) and collapses under $48$ bounded L-BFGS steps in $\mathrm{Cl}_8$ by $\Delta E_{\mathrm{norm}}=-16.311050$ to a minimal-kernel rank-$8$ state ($22.713030$, $\ker D_K/2^4=1$), whereas minimal-kernel $9$-matrix $(S^2_2)^3$ ($\ker D_K/2^k=1$) is radially stationary at $E_{\mathrm{norm}}=22.791070$ ($E_{\mathrm{tot}}(k=5)=729.3143$, $E_{\mathrm{tot}}(k=6)=1458.6285$ vs.\ the $k=2$ $N=8$ crystal's $E_{\mathrm{tot}}=94.5392$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), in $\mathrm{Cl}_2$ ($k=1$), $\gamma^1=\sigma_x$, $\gamma^2=\sigma_y$, $\gamma_3=\sigma_z$ give $\Gamma^1 = i\sigma_x\sigma_z = +\sigma_y$ and $\Gamma^2 = i\sigma_y\sigma_z = -\sigma_x$, so $D_K^{(1)}[h_1,h_2] = \bigl(\begin{smallmatrix}0& -i\ad_{h_1-ih_2}\\ i\ad_{h_1+ih_2}&0\end{smallmatrix}\bigr)$. For any $M\in M_N(\mathbb{C})$ whose Jordan blocks associated with each distinct eigenvalue $\lambda\in\operatorname{spec}(M)$ have sizes $s_{\lambda,1}\ge s_{\lambda,2}\ge\dots\ge s_{\lambda,\ell_\lambda}$ ($\sum_{\lambda}\sum_{r=1}^{\ell_\lambda} s_{\lambda,r} = N$), the centralizer dimension in $M_N(\mathbb{C})$ is $\dim_{\mathbb{C}}\ker\ad_M = \sum_{\lambda}\sum_{r=1}^{\ell_\lambda} (2r-1)s_{\lambda,r} \ge \sum_{\lambda}\sum_{r=1}^{\ell_\lambda} s_{\lambda,r} = N$ (with equality if and only if $\ell_\lambda=1$ for every $\lambda$, i.e., $M$ is cyclic/nonderogatory~\cite{Bhatia1997}); since $\ker\ad_{M^\dagger}=(\ker\ad_M)^\dagger$ has the same complex dimension, $\dim\ker D_K^{(1)} = 2\dim_{\mathbb{C}}\ker\ad_M \ge 2N$. Clauses~(2) and~(3) are certified directly by deterministic multi-seed and seeded optimization in Ancillary Script~1.
+\end{proof}
+
+Proposition~\ref{prop:snorm_nogo} establishes a sharp no-go: \emph{spinor-normalized single-trace dynamics $S_{\mathrm{norm}}^{(k)}$ alone cannot select $d=4$ ($k=2$)}, because dividing by $2^k$ artificially erases the physical free-energy cost of doubling the spinor register at each step $k\mapsto k+1$, allowing $(S^2)^m$-type products and higher-rank crystals ($S^2_2\times S^2_2$, $S^2_3\times S^2_2$, $(S^2_2)^3$) to lower $E_{\mathrm{norm}}$ slightly without paying for their $2^k$-fold spinor and zero-mode multiplicity.
+
+\subsection{Embedded Actions, Convex Bounds and Reference Scales}
+\label{sec:two_pillar}
+
+Adding eight zero matrices embeds a four-matrix configuration in the twelve-matrix sector. The spinor trace repeats each eigenvalue $2^{6-2}=16$ times. This multiplicity cancels in the normalized action and persists in the unnormalized one.
+
+\begin{theorem}[Conditional action ranking and ultraviolet positivity]
+\label{thm:two_pillar}
+Consider the unnormalized master action $S_{\mathrm{tot}}^{(k)}(D_K^{(k)}[H];\Lambda_{\mathrm{ref}}^2) = 2^k S_{\mathrm{norm}}^{(k)}(D_K^{(k)}[H];\Lambda_{\mathrm{ref}}^2)$ of~\eqref{eq:snorm_def}--\eqref{eq:stot_def} on $H=(h_1,\dots,h_{2k})\in\Herm(N)^{2k}$ with $2k(N^2-1)$ traceless bosonic degrees of freedom.
+For any common frozen reference scale keeping $S_{\mathrm{norm}}>0$ across the compared configurations, $k=2$ has lower total action than its $k=6$ embedding. Indeed, writing $I_k=\inf_H S_{\mathrm{tot}}^{(k)}$ at that scale, we have
+\[
+ S_{\mathrm{tot}}^{(6)}(H,0)=16 S_{\mathrm{tot}}^{(2)}(H),\qquad I_6\le 16 I_2 .
+\]
+Thus $I_2<0$ implies $I_6<I_2$. For independently minimized positive sectors a sufficient condition for $I_2<I_6$ is $16L_1(N;L_0)>S_{\mathrm{norm}}^{(2)}(S^2_N;L_0)$, with $L_1$ defined below. Positivity alone does not bound the improvement from extra axes.
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Optimization-free global convex spectral lower-bound certificate ($N\in\{2,3,4,5\}$).} Define $\phi_0(x;N,\Lambda_{\mathrm{ref}}^2) := \frac{x e^{\alpha x}}{N} - c_F\ln\!\bigl(\frac{x+\delta^2}{\Lambda_{\mathrm{ref}}^2}\bigr)$ for $x\ge 0$. Because $\phi_0''(x;N,\Lambda_{\mathrm{ref}}^2) = \frac{\alpha(2+\alpha x)e^{\alpha x}}{N} + \frac{c_F}{(x+\delta^2)^2} > 0$ on $[0,\infty)$ and $\lim_{x\to\infty}\phi_0(x)=+\infty$, $\phi_0(\cdot;N,\Lambda_{\mathrm{ref}}^2)$ attains a unique global minimum on $[0,\infty)$ at $x_{\min}(N)>0$ (independent of $\Lambda_{\mathrm{ref}}^2$, solving $(1+\alpha x_{\min})e^{\alpha x_{\min}}(x_{\min}+\delta^2)=N c_F$ when $\phi_0'(0)<0$, i.e., $N c_F > \delta^2$), with $\phi_0(0;N,\Lambda_{\mathrm{ref}}^2) > \phi_0(x_{\min}(N);N,\Lambda_{\mathrm{ref}}^2)$. Since $\dim\ker D_K^{(k)}[H]\ge 2^k$ universally for all $k\ge 1$ and $\dim\ker D_K^{(1)}[H]\ge 2N$ at $k=1$ (Proposition~\ref{prop:snorm_nogo}(1)), every configuration $H\in\Herm(N)^{2k}$ obeys the universal spectral lower bounds
+  \begin{align}
+    \inf_H S_{\mathrm{norm}}^{(k)}\bigl(D_K^{(k)}[H];\Lambda_{\mathrm{ref}}^2\bigr)
+      &\ge L_1(N;\Lambda_{\mathrm{ref}}^2) := \phi_0(0) + (N^2-1)\phi_0\bigl(x_{\min}(N)\bigr),
+      \label{eq:l1_bound}\\
+    \inf_H S_{\mathrm{norm}}^{(1)}\bigl(D_K^{(1)}[H];\Lambda_{\mathrm{ref}}^2\bigr)
+      &\ge L_N(N;\Lambda_{\mathrm{ref}}^2) := N\phi_0(0) + N(N-1)\phi_0\bigl(x_{\min}(N)\bigr),
+      \label{eq:ln_bound}
+  \end{align}
+  valid for all $k\ge 1$ in~\eqref{eq:l1_bound} and at $k=1$ in~\eqref{eq:ln_bound}. At baseline $(\alpha,c_F,\delta^2,\Lambda_{\mathrm{ref}}^2)=(1,0.25,0.005,1)$ across all $N\in\{2,3,4,5\}$, $L_1(N;1)>0$ and the explicit closed-form $S^2_N$ upper bound $E_{\mathrm{norm}}(S^2_N)$ satisfies simultaneously
+  \begin{equation}
+    E_{\mathrm{norm}}(S^2_N) < L_N(N;1)\quad\text{and}\quad E_{\mathrm{norm}}(S^2_N) < \frac{4}{3}L_1(N;1) = \min_{k\ge 3}\frac{2^{k-1}}{k}\,L_1(N;1)
+    \label{eq:global_k2_cert}
+  \end{equation}
+  (with strict margins $>0.578$ against $k=1$, $>0.693$ in equivalent normalized units against $k\ge 3$ per DOF, and $>10.298$ in total action against $2^k L_1(N;1)\ge 8L_1(N;1)$ for all $k\ge 3$; Table~\ref{tab:cl12_sweep}(b)). At this baseline only, the bounds certify that $k=2$ uniquely minimizes the sector infimum per degree of freedom over $k\ge 1$ and the total sector infimum over $k\ge 2$. For the first Bott repeat, $I_6/I_2\ge 16L_1(N;1)/E_{\mathrm{norm}}(S^2_N)$.
+  \item \textbf{Exact ultraviolet-reference positivity domain and frozen-versus-adaptive dichotomy.} For any configuration with $D_K^{(k)}\neq 0$, let $\mu_{\mathrm{geom}}((D_K^{(k)})^2+\delta^2) := [\det((D_K^{(k)})^2+\delta^2)]^{1/(2^k N^2)}$ denote the spectral geometric mean. Then
+  \begin{equation}
+    S_{\mathrm{norm}}^{(k)}\bigl(D_K^{(k)};\Lambda_{\mathrm{ref}}^2\bigr) > 0
+    \iff \Lambda_{\mathrm{ref}}^2 > \Lambda_{\mathrm{crit}}^2\bigl(D_K^{(k)}\bigr) := \exp\!\left(-\frac{S_{\mathrm{norm,bare}}^{(k)}[D_K^{(k)}]}{c_F N^2}\right),
+    \label{eq:positivity_iff}
+  \end{equation}
+  where $\Lambda_{\mathrm{crit}}^2(D_K^{(k)}) = \mu_{\mathrm{geom}}((D_K^{(k)})^2+\delta^2)\exp\bigl(-\frac{1}{2^k c_F N^3}\Tr((D_K^{(k)})^2 e^{\alpha(D_K^{(k)})^2})\bigr) < \mu_{\mathrm{geom}}((D_K^{(k)})^2+\delta^2) < \lambda_{\max}^2(D_K^{(k)})+\delta^2$. Two distinct prescriptions for $\Lambda_{\mathrm{ref}}^2$ must be strictly separated:
+  \begin{enumerate}
+    \renewcommand{\labelenumii}{\textup{(\roman{enumii})}}
+    \item \emph{Frozen constant $\Lambda_{\mathrm{ref}}^2 = L_0 > 0$ during variation:} adds the field-independent constant $+c_F N^2\ln L_0$ to $S_{\mathrm{norm}}^{(k)}$, leaving all matrix gradients, stationary configurations $D_*^{(k)}$, and transverse Hessians $H_\perp$ identically invariant, while choosing any common frozen scale $L_0 \ge \max_k[\lambda_{\max}^2(D_*^{(k)})+\delta^2]$ guarantees $S_{\mathrm{norm}}^{(k)}(D_*^{(k)};L_0)>0$ across every compared sector. This is a sufficient normalization prescription for nonzero backgrounds. The action does not fix it.
+    \item \emph{Post-variational configuration-dependent envelope $L_{\mathrm{UV}}(D_K) := \lambda_{\max}^2(D_K)+\delta^2$:} certifies pointwise positivity $-\ln((\lambda_p^2+\delta^2)/L_{\mathrm{UV}}(D_K))\ge 0$ and $S_{\mathrm{norm}}^{(k)}(D_K;L_{\mathrm{UV}}(D_K)) > 0$ at every $D_K\neq 0$ for all $N\ge 2$ and all $\delta^2>0$ (unlike the action referenced to unshifted $\Lambda_{\mathrm{ref}}^2=\lambda_{\max}^2(D_K)$, which becomes negative on stationary $S^2_N$ when $\delta^2/\lambda_{\max}^2\ge 1$), but $L_{\mathrm{UV}}(D_K)$ \emph{must not be differentiated dynamically}, because $+c_F N^2\,\dd\ln L_{\mathrm{UV}}(D_K)$ adds the spurious radial slope $+2c_F N^2\lambda_{\max}^2/(\lambda_{\max}^2+\delta^2)$ and distorts transverse Hessians.
+  \end{enumerate}
+  \item \textbf{Double-scaling unit species-lock positivity limit.} Along stationary $S^2_N$ under the unit species-scale lock $\lambda_F := N\alpha_N c_F = e-1$ (so $X_*(N) := \alpha_N\lambda_{\max}^2(S^2_N)\to 1$) and vanishing dimensionless regulator $\tilde\delta_N^2 := \delta_N^2/\lambda_{\max}^2(S^2_N)\to 0^+$, if and only if $|\ln\tilde\delta_N^2| = o(N^2)$ (satisfied by every power-law schedule $\tilde\delta_N^2 = N^{-\beta}$, $\beta>0$), both the shifted ($L_{\mathrm{UV}}=\lambda_{\max}^2+\delta_N^2$) and unshifted ($\lambda_{\max}^2$) UV-referenced actions converge to the strictly positive continuum limit
+  \begin{equation}
+    \lim_{N\to\infty}\frac{S_{\mathrm{norm}}^{(2)}\bigl(S^2_N;L_{\mathrm{UV}}(S^2_N)\bigr)}{c_F N^2} = \frac{e}{e-1} \approx 1.58197671 > 1,
+    \label{eq:e_over_em1_limit}
+  \end{equation}
+  preserving $S_{\mathrm{tot}}^{(k)}/(c_F N^2)\to 2^k e/(e-1)$ ($16\times$ for $k=6$ over $k=2$) along the common embedded $S^2_N$ trajectory $(h^{(4)},0)\in\Herm(N)^{2k}$. Conversely, an exponentially tiny regulator $\tilde\delta_N^2 = e^{-c_{\mathrm{exp}}N^2}$ ($c_{\mathrm{exp}}>0$) violating $|\ln\tilde\delta_N^2|=o(N^2)$ injects an extra $+c_{\mathrm{exp}}$ zero-mode contribution from the four center modes $\lambda_p=0$, shifting the limit to $\frac{e}{e-1}+c_{\mathrm{exp}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The embedding identity follows from spinor multiplicity. Taking the infimum over the embedded subset gives the upper bound on $I_6$. The scalar minimum bounds both infima from below. Conversely, $I_6\ge64 L_1(N;L_0)$ while $I_2\le4 S_{\mathrm{norm}}^{(2)}(S^2_N;L_0)$, giving the sufficient test.
+
+For~(a), if $x_1,\dots,x_{2^k N^2}\ge 0$ denote the eigenvalues of $(D_K^{(k)}[H])^2$, then the normalized action equals $2^{-k}\sum_{p=1}^{2^k N^2}\phi_0(x_p;N,\Lambda_{\mathrm{ref}}^2)$. Since at least $q_k$ eigenvalues vanish ($q_k=2^k$ for all $k\ge 1$, and $q_1=2N$ at $k=1$) while each of the remaining $2^k N^2 - q_k$ nonnegative eigenvalues satisfies $\phi_0(x_p)\ge\phi_0(x_{\min}(N))$, dividing by $2^k$ immediately yields~\eqref{eq:l1_bound}--\eqref{eq:ln_bound}. Notice that for $k\ge 3$, the per-DOF factor $\frac{2^k}{2k(N^2-1)}$ relative to $k=2$'s $\frac{4}{4(N^2-1)}=\frac{1}{N^2-1}$ has ratio $\frac{2^{k-1}}{k}$, which is strictly increasing for $k\ge 3$ ($\frac{4}{3}, 2, \frac{16}{5}, \frac{16}{3},\dots$) and attains its minimum $\frac{4}{3}$ at $k=3$, while the total-action prefactor $2^k\ge 8$ attains its minimum $8$ at $k=3$. Because $L_1(N;1)>0$ at $N\in\{2,3,4,5\}$, verifying the finite arithmetic inequalities~\eqref{eq:global_k2_cert} on the four integers $N\in\{2,3,4,5\}$ proves that $\inf_H S_{\mathrm{tot}}^{(2)}/[4(N^2-1)]$ is at most $E_{\mathrm{norm}}(S^2_N)/(N^2-1)$ and lies strictly below both $L_N(N;1)/(N^2-1)$ ($k=1$) and $\frac{2^{k-1}}{k}L_1(N;1)/(N^2-1)$ ($\forall\,k\ge 3$), while $\inf_H S_{\mathrm{tot}}^{(2)}\le 4 E_{\mathrm{norm}}(S^2_N) < 8 L_1(N;1)$, which bounds $\inf_H S_{\mathrm{tot}}^{(k)}$ from below for every $k\ge 3$.
+
+For~(b),~\eqref{eq:positivity_iff} is immediate from $S_{\mathrm{norm}}^{(k)}(D_K;\Lambda_{\mathrm{ref}}^2) = S_{\mathrm{norm,bare}}^{(k)}[D_K] + c_F N^2\ln\Lambda_{\mathrm{ref}}^2$. Since $D_K\neq 0$ implies $\Tr((D_K)^2 e^{\alpha(D_K)^2})>0$ and $(D_K)^2$ has at least $2^k$ zero eigenvalues alongside $\lambda_{\max}^2(D_K)>0$ (so not all eigenvalues of $(D_K)^2+\delta^2$ equal $\lambda_{\max}^2+\delta^2$), both $\Lambda_{\mathrm{crit}}^2 < \mu_{\mathrm{geom}}((D_K)^2+\delta^2)$ and $\mu_{\mathrm{geom}}((D_K)^2+\delta^2) < \lambda_{\max}^2(D_K)+\delta^2$ hold strictly. Under a frozen constant $\Lambda_{\mathrm{ref}}^2 = L_0$, $\nabla_H(c_F N^2\ln L_0)\equiv 0$, proving~(i). Under $L_{\mathrm{UV}}(D_K)=\lambda_{\max}^2(D_K)+\delta^2$, every eigenvalue satisfies $0 < \lambda_p^2+\delta^2 \le L_{\mathrm{UV}}(D_K)$, so every logarithm $-\ln((\lambda_p^2+\delta^2)/L_{\mathrm{UV}}(D_K))\ge 0$ while the bosonic trace is strictly positive for $D_K\neq 0$; however, under radial scaling $D_K(s)=e^s D_K$, $\lambda_{\max}^2(e^s D_K)=e^{2s}\lambda_{\max}^2(D_K)$ gives $\frac{\dd}{\dd s}[c_F N^2\ln(\lambda_{\max}^2 e^{2s}+\delta^2)]|_{s=0} = \frac{2c_F N^2\lambda_{\max}^2}{\lambda_{\max}^2+\delta^2} > 0$, destroying radial stationarity, proving~(ii).
+
+For~(c), on $S^2_N$ the grouped eigenvalues of $D_K^2/\lambda_{\max}^2$ are $u_n = n^2/N^2$ ($0\le n\le N$) with multiplicities $m_0=4$, $m_n=8n$ ($1\le n\le N-1$), $m_N=4(N-1)$ summing to $4N^2$ (Section~\ref{sec:em_s2}). Dividing $S_{\mathrm{norm}}^{(2)}(S^2_N;L_{\mathrm{UV}})$ by $c_F N^2$ separates the $m_0=4$ zero modes from $n\ge 1$:
+\begin{align}
+  \frac{S_{\mathrm{norm}}^{(2)}(S^2_N;\lambda_{\max}^2+\delta_N^2)}{c_F N^2}
+  &= \frac{1}{\lambda_F}\sum_{n=1}^N \frac{m_n}{4N^2}\,X_* u_n e^{X_* u_n}
+    - \frac{1}{N^2}\ln\!\left(\frac{\tilde\delta_N^2}{1+\tilde\delta_N^2}\right) \nonumber\\
+  &\quad - \sum_{n=1}^N \frac{m_n}{4N^2}\ln\!\left(\frac{u_n+\tilde\delta_N^2}{1+\tilde\delta_N^2}\right),
+  \label{eq:species_positivity_sum}
+\end{align}
+where $\lambda_F = N\alpha_N c_F = e-1$. As $N\to\infty$ with $\tilde\delta_N^2\to 0^+$, radial stationarity gives $X_*(N)\to 1$ because $\int_0^1 y(1+y)e^y\,\dd y = [(y^2-y+1)e^y]_0^1 = e-1 = \lambda_F\int_0^1\dd u$. The Riemann sums for $n\ge 1$ converge to $\frac{1}{e-1}\int_0^1 u e^u\,\dd u - \int_0^1\ln u\,\dd u = \frac{1}{e-1}\bigl[(u-1)e^u\bigr]_0^1 - \bigl[u\ln u - u\bigr]_0^1 = \frac{1}{e-1} + 1 = \frac{e}{e-1}$ (with the $n=1$ logarithmic contribution satisfying $0\le -\frac{2}{N^2}\ln\frac{N^{-2}+\tilde\delta_N^2}{1+\tilde\delta_N^2}\le \frac{4\ln N}{N^2}\to 0$). Meanwhile, the $m_0=4$ zero-mode term $-\frac{1}{N^2}\ln(\tilde\delta_N^2/(1+\tilde\delta_N^2)) = \frac{|\ln\tilde\delta_N^2|}{N^2} + o(1)$ vanishes if and only if $|\ln\tilde\delta_N^2|=o(N^2)$, and equals $+c_{\mathrm{exp}}+o(1)$ when $\tilde\delta_N^2 = e^{-c_{\mathrm{exp}}N^2}$.
+\end{proof}
+
+Tables~\ref{tab:cl12_sweep} and~\ref{tab:uv_positivity} summarize the complete numerical verification of Proposition~\ref{prop:snorm_nogo} and Theorem~\ref{thm:two_pillar}:
+\begin{itemize}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Action ratios and convex certificates.} At $L_0=1$ across $N\in\{2,3,4,5\}$, the optimization-free convex lower bounds $L_1(N),L_N(N)$ of Table~\ref{tab:cl12_sweep}(b) prove global $k=2$ optimality across \emph{all} $H\in\Herm(N)^{2k}$ and certify $\inf_H S_{\mathrm{tot}}^{(6)}/\inf_H S_{\mathrm{tot}}^{(2)} \ge 16 L_1(N;1)/E_{\mathrm{norm}}(S^2_N)$ of at least $14.7124\times$, $13.8804\times$, $13.2729\times$, $12.7850\times$ ($4.9041\times$, $4.6268\times$, $4.4243\times$, $4.2616\times$ per DOF), while best-of-seed $S_{\mathrm{tot}}^{(6)}/S_{\mathrm{tot}}^{(2)}$ equals $16.0000\times$, $16.0000\times$, $15.7629\times$, $15.7424\times$ (and per-DOF ratios equal $5.3333\times$, $5.3333\times$, $5.2543\times$, $5.2475\times$; direct $64N^2$ vs.\ $4N^2$ trace evaluation at $N=3$ gives $347.812045/21.738253 = 16.000000000000$). Even at $(N=4,k=3)$ where seeded $S^2_2\times S^2_2$ ($E_{\mathrm{tot}}=65.771931$, $E_{\mathrm{tot}}/\mathrm{DOF}=0.730799$) lies slightly below the random-seed $S^2_4$ basin, $k=2$ ($E_{\mathrm{tot}}=33.380715$, $E_{\mathrm{tot}}/\mathrm{DOF}=0.556345$) still wins by $1.9704\times$ in total action and $1.3136\times$ per DOF. Under the common frozen positive UV scale $L_{0,\mathrm{common}}(N) := \max_{1\le k\le 6}[\lambda_{\max}^2(D_*^{(k)})+\delta^2]$ ($0.485742$, $0.630351$, $0.915175$, $1.068280$ for $N=2,3,4,5$), every best-of-seed stationary sector is strictly positive with $S_{\mathrm{tot}}^{(6)}(L_0)/S_{\mathrm{tot}}^{(2)}(L_0)$ equal to $16.0000\times$, $16.0000\times$, $15.7523\times$, $15.7512\times$.
+  \item \emph{Bare sign turnovers, adaptive distortion, and species-lock positivity.} At fixed bare unit $\Lambda_{\mathrm{ref}}^2=1$ ($\delta^2=0.005$), $S_{\mathrm{norm,bare}}$ is positive on all $N\le 10$ benchmarks of Section~\ref{sec:dim_selection}, but turns negative at large $N$ once $\Lambda_{\mathrm{crit}}^2(D_K)$ crosses $1$ (Table~\ref{tab:uv_positivity}(a)): on 6D $(S^2_m)^3$ between $m=4$ ($N=64$, $+246.82$) and $m=5$ ($N=125$, $-71.60$); on 4D $S^2_m\times S^2_m$ between $m=11$ ($N=121$, $+181.42$) and $m=12$ ($N=144$, $-44.83$); and on 2D $S^2_N$ between $N=363$ ($+7.78$, $\Lambda_{\mathrm{crit}}^2=0.999764$) and $N=364$ ($-15.78$, $\Lambda_{\mathrm{crit}}^2=1.000476$, after $S_{F,\mathrm{bare}}$ flips at $N=120\to 121$). Thus at $N=364$ the negative trial value forces $I_2<0$ and hence $I_6<I_2$. Even at $N=3$ the same reversal occurs below $L_0=\exp(-5.434563/2.25)\simeq0.0893$. Table~\ref{tab:uv_positivity}(b) confirms why $L_{\mathrm{UV}}(D_K)=\lambda_{\max}^2+\delta^2$ must only be evaluated post-variationally (or frozen as $L_0$): differentiating $L_{\mathrm{UV}}(D_K)$ dynamically breaks radial stationarity by $\dd S/\dd s = +7.946294$ on $S^2_4$ and $+12.425591$ on $S^2_5$ (matching $2c_F N^2\lambda_{\max}^2/L_0$ to $10^{-9}$) and shifts transverse $Y_{2,0}$ curvature from $+0.028323$ to $+10.374891$ on $S^2_4$ and from $-2.120556$ to $+8.031188$ on $S^2_5$. Moreover, at large regulator ratio $t=\delta^2/\lambda_{\max}^2 = 1.000014$ ($N=200$, $\lambda_F=e-1$, $X_*=0.534313$), unshifted $\Lambda_{\mathrm{ref}}^2=\lambda_{\max}^2$ fails positivity ($S_{\mathrm{norm}}/(c_F N^2) = -0.162565 < 0$, crossing zero near $t_{\mathrm{zero}}\approx 0.8143$), whereas shifted $L_{\mathrm{UV}}=\lambda_{\max}^2+\delta^2$ gives $+0.530589 > 0$. Finally, Table~\ref{tab:uv_positivity}(c) verifies convergence to $e/(e-1)=1.581977$ up to $N=5000$ under $\alpha_N\delta_N^2=N^{-2}$ (shifted error $4.68\times 10^{-7}$, unshifted $5.08\times 10^{-7}$, while bare $S_{\mathrm{norm,bare}}/(c_F N^2)=-5.007597<0$) alongside the $\alpha_N\delta_N^2=e^{-N^2}$ negative control ($2.581977 = \frac{e}{e-1}+1$).
+\end{itemize}
+
+\begin{table}[tp]
+\centering
+\caption{Unconstrained $24$-cell $\mathrm{Cl}_{2k}$ sweep ($N=2..5$, $k=1..6$; omitted $k\in\{3,4,5\}$ at $N=2,3$ share $E_{\mathrm{norm}}(S^2_N)$ with $E_{\mathrm{tot}}=2^k E_{\mathrm{norm}}$, and $k=5$ at $N=4$ shares $E_{\mathrm{norm}}=8.221491$ with $E_{\mathrm{tot}}=263.087726$), optimization-free global convex lower-bound certificates, and higher-dimensional seeded relaxations at $(\alpha,c_F,\delta^2,\Lambda_{\mathrm{ref}}^2)=(1,0.25,0.005,1)$ (Proposition~\ref{prop:snorm_nogo} and Theorem~\ref{thm:two_pillar}(a); Ancillary Script~1).}
+\label{tab:cl12_sweep}
+\scriptsize\linespread{0.93}\selectfont
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular}{@{} c l c r r r r c c @{}}
+\toprule
+$N$ & $k$ ($d=2k$) & $2^k$/DOF & $E_{\mathrm{norm}}$ & $E_{\mathrm{tot}}$ & $E_{\mathrm{tot}}/\mathrm{DOF}$ & $\lambda_{\max}$ & Rk & $\ker/2^k$ \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{(a) Representative rows from the $24$-cell unconstrained multi-seed sweep}} \\
+$2$ & $1$ ($2$)  & $2/6$    & $3.647065$  & $7.294130$   & $1.215688$ & $0.535462$ & $2$ & $2$ \\
+$2$ & $2$ ($4$)  & $4/12$   & $3.068358$  & $\mathbf{12.273431}$  & $\mathbf{1.022786}$ & $0.693356$ & $3$ & $1$ \\
+$2$ & $6$ ($12$) & $64/36$  & $3.068358$  & $196.374896$ & $5.454858$ & $0.693356$ & $3$ & $1$ \\
+$3$ & $1$ ($2$)  & $2/16$   & $6.516274$  & $13.032548$  & $0.814534$ & $0.609835$ & $2$ & $3$ \\
+$3$ & $2$ ($4$)  & $4/32$   & $5.434563$  & $\mathbf{21.738253}$  & $\mathbf{0.679320}$ & $0.790791$ & $3$ & $1$ \\
+$3$ & $6$ ($12$) & $64/96$  & $5.434563$  & $347.812045$ & $3.623042$ & $0.790791$ & $3$ & $1$ \\
+$4$ & $1$ ($2$)  & $2/30$   & $10.076526$ & $20.153053$  & $0.671768$ & $0.786364$ & $2$ & $4$ \\
+$4$ & $2$ ($4$)  & $4/60$   & $8.345179$  & $\mathbf{33.380715}$  & $\mathbf{0.556345}$ & $0.860116$ & $3$ & $1$ \\
+$4$ & $3$ ($6$)  & $8/90$   & $8.345179$  & $66.761430$  & $0.741794$ & $0.860116$ & $3$ & $1$ \\
+$4$ & $4$ ($8$)  & $16/120$ & $8.221491$  & $131.543863$ & $1.096199$ & $0.954031$ & $6$ & $1$ \\
+$4$ & $6$ ($12$) & $64/180$ & $8.221491$  & $526.175452$ & $2.923197$ & $0.954031$ & $6$ & $1$ \\
+$5$ & $1$ ($2$)  & $2/48$   & $14.240521$ & $28.481042$  & $0.593355$ & $0.807422$ & $2$ & $5$ \\
+$5$ & $2$ ($4$)  & $4/96$   & $\mathbf{11.684437}$ & $\mathbf{46.737748}$  & $\mathbf{0.486852}$ & $0.916782$ & $4$ & $1$ \\
+$5$ & $3$ ($6$)  & $8/144$  & $11.595798$ & $92.766383$  & $0.644211$ & $0.951123$ & $5$ & $1$ \\
+$5$ & $4$ ($8$)  & $16/192$ & $11.595798$ & $185.532765$ & $0.966316$ & $0.951123$ & $5$ & $1$ \\
+$5$ & $5$ ($10$) & $32/240$ & $11.496311$ & $367.881960$ & $1.532842$ & $1.031155$ & $8$ & $1$ \\
+$5$ & $6$ ($12$) & $64/288$ & $11.496311$ & $735.763921$ & $2.554736$ & $1.031155$ & $8$ & $1$ \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{(b) Convex bounds: cols.\ 4--9 give $E_{\mathrm{norm}}(S^2_N)$, $L_N$, $\tfrac{4}{3}L_1$, $8L_1$, cert.\ $16L_1/E_{S^2}$, seed $E_{\mathrm{tot}}^{(6)}/E_{\mathrm{tot}}^{(2)}$}} \\
+$2$ & \multicolumn{2}{l}{$x_{\min}=0.286719$} & $3.068358$ & $3.647065$ & $3.761918$ & $22.5715$ & ${\ge}14.71\times$ & $16.00\times$ \\
+$3$ & \multicolumn{2}{l}{$x_{\min}=0.371899$} & $5.434563$ & $6.516274$ & $6.286170$ & $37.7170$ & ${\ge}13.88\times$ & $16.00\times$ \\
+$4$ & \multicolumn{2}{l}{$x_{\min}=0.441279$} & $8.345179$ & $9.776912$ & $9.230431$ & $55.3826$ & ${\ge}13.27\times$ & $15.76\times$ \\
+$5$ & \multicolumn{2}{l}{$x_{\min}=0.500240$} & $11.739619$ & $13.336322$ & $12.507587$ & $75.0455$ & ${\ge}12.78\times$ & $15.74\times$ \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{(c) Seeded higher-dimensional manifolds: radial stationarity vs.\ perturbed L-BFGS relaxation}} \\
+$3$ & $6$ ($\mathbf{CP}^2$, $8$-mat) & $64/96$  & $5.505518$ & $352.353$ & $3.6703$ & \multicolumn{2}{c}{Metastable (rk $8$)} & $1$ \\
+$4$ & $6$ ($S^4$, $\mathrm{Spin}(5)$)& $64/180$ & $12.127\to 8.221$ & $776.1\to 526.2$ & $4.312\to 2.923$ & \multicolumn{2}{c}{$\to S^2_2\times S^2_2$ (rk $5{\to}6$)} & $6{\to}1$ \\
+$5$ & $6$ ($SO(5)$ $10$-mat)         & $64/288$ & $11.643939$ & $745.212$ & $2.5875$ & \multicolumn{2}{c}{Metastable (rk $10$)} & $1$ \\
+$6$ & $3$ ($S^2_3\times S^2_2$)      & $8/210$  & $15.064\to 14.917$ & $120.5\to 119.3$ & $0.574\to 0.568$ & \multicolumn{2}{c}{Radii relax ($k{=}2$: $61.45$)} & $1$ \\
+$8$ & $4$ ($S^6$, $\mathrm{Spin}(7)$)& $16/504$ & $39.024\to 22.713$ & $624.4\to 363.4$ & $1.239\to 0.721$ & \multicolumn{2}{c}{$48$-it descent ($\mathrm{Cl}_{12}$ $\ker{=}960$)} & $15{\to}1$ \\
+$8$ & $6$ ($(S^2_2)^3$, $9$-mat)     & $64/756$ & $22.791070$ & $1458.629$ & $1.9294$ & \multicolumn{2}{c}{Stationary ($k{=}2$: $94.54$)} & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tp]
+\centering
+\caption{Bare ($\Lambda_{\mathrm{ref}}^2=1$) sign turnovers versus UV-referenced positivity $L_{\mathrm{UV}}(D_K)=\lambda_{\max}^2(D_K)+\delta^2$, frozen-versus-differentiated $L_{\mathrm{UV}}$ dynamics, and double-scaling unit species-lock convergence $\lambda_F=e-1$ (Theorem~\ref{thm:two_pillar}(b,c); Ancillary Script~1).}
+\label{tab:uv_positivity}
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{} l c r r r r r @{}}
+\toprule
+Regime & $N$ & $\Lambda_{\mathrm{crit}}^2$ & $L_{\mathrm{UV}}$ & $S_{\mathrm{bare}}$ & $S(L_{\mathrm{UV}})$ & $S(L_{\mathrm{UV}})/(c_F N^2)$ \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{(a) Bare ($\delta^2=0.005$, $\Lambda_{\mathrm{ref}}^2=1$) sign turnovers across 2D, 4D, and 6D spheres}} \\
+2D $S^2_N$ ($S_{F,\mathrm{bare}}$ flip)  & $120/121$ & $0.727/0.729$ & $2.687/2.692$ & $1145.4/1154.9$ & $4703.2/4780.1$ & $1.3064/1.3059$ \\
+2D $S^2_N$ ($S_{\mathrm{bare}}$ flip)    & $363/364$ & $0.9998/1.0005$ & $3.488/3.490$ & $+7.78/{-}15.78$ & $41163/41386$   & $1.2495/1.2494$ \\
+4D $S^2_m\times S^2_m$ ($m{=}11{\to}12$) & $121/144$ & $0.952/1.009$ & $2.993/3.130$ & $+181.4/{-}44.8$ & $4193.6/5871.0$ & $1.1457/1.1325$ \\
+6D $(S^2_m)^3$ ($m{=}4{\to}5$)           & $64/125$  & $0.786/1.018$ & $2.675/3.201$ & $+246.8/{-}71.6$ & $1254.2/4472.7$ & $1.2248/1.1450$ \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{(b) Frozen $\Lambda_{\mathrm{ref}}^2 = L_0$ vs.\ differentiated adaptive $L_{\mathrm{UV}}(D_K)$ distortion ($\delta^2=0.005$)}} \\
+$S^2_4$ ($L_0=0.744800$) & $4$ & \multicolumn{2}{c}{Frozen: $\partial_s S{=}0$, $Y_{20}\,{+}0.028323$} & \multicolumn{3}{c}{Adaptive: $\partial_s S{=}{+}7.946294$, $Y_{20}\,{+}10.374891$} \\
+$S^2_5$ ($L_0=0.839956$) & $5$ & \multicolumn{2}{c}{Frozen: $\partial_s S{=}0$, $Y_{20}\,{-}2.120556$} & \multicolumn{3}{c}{Adaptive: $\partial_s S{=}{+}12.425591$, $Y_{20}\,{+}8.031188$} \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{(c) $\lambda_F=e-1$, $\alpha_N\delta_N^2=N^{-2}$ ($\tilde\delta_N^2=N^{-2}/X_*$), $L_{\mathrm{UV}}=\lambda_{\max}^2+\delta_N^2$}} \\
+$S^2_{10}$ ($N^{-2}$, $X_*{=}0.9742$)   & $10$   & $0.306521$   & $1.431975$   & $+29.5618$          & $+38.5381$          & $1.541525$ \\
+$S^2_{200}$ ($N^{-2}$, $X_*{=}0.9999$)  & $200$  & $5.982306$   & $29.095727$  & $-17888.06$         & $+15817.85$         & $1.581785$ \\
+$S^2_{1000}$ ($N^{-2}$, $X_*{=}1.0000$) & $1000$ & $29.909115$  & $145.493339$ & $-849540.82$        & $+395491.76$        & $1.581967$ \\
+$S^2_{5000}$ ($N^{-2}$, $X_*{=}1.0000$) & $5000$ & $149.545014$ & $727.470673$ & $-3.130\mathrm{e}7$ & $+9.887\mathrm{e}6$ & $1.581976$ \\
+Control ($\alpha_N\delta_N^2=e^{-N^2}$)   & $5000$ & ---          & ---          & ---                 & ---                 & $2.581977$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{Full Four-Matrix Stability, Tapered Multi-Sheet Domes, and Large-N Phase Structure}
+\label{sec:large_n_crystals}
+
+For (Q2) we fix $k=2$. The baseline $(\alpha,c_F,\delta^2)=(1,0.25,0.005)$ moves $\lambda_F=\alpha N c_F=N/4$ from $1.75$ at $N=7$ to $28$ at $N=112$. Tables~\ref{tab:full_4n2_31} and~\ref{tab:large_n_cascades} therefore sample changing effective couplings. Section~\ref{sec:continuum_xi} separately studies a fixed-$\lambda_F$ limit with a vanishing regulator. Throughout this section, $k=2$ ($2^k=4$) and $S_{\mathrm{pure}}[D_K] = S_{\mathrm{norm,bare}}^{(2)}[D_K]$ denotes the four-dimensional pure action~\eqref{eq:spure_k2} (recall from Theorem~\ref{thm:two_pillar}(b)(i) that any frozen positive UV reference $\Lambda_{\mathrm{ref}}^2=L_0$ shifts $S_{\mathrm{pure}}$ by $+c_F N^2\ln L_0$ without altering gradients, stationary points, Hessians, or inter-branch energy differences $\Delta S_{\mathrm{pure}}$).
+
+\subsection{Axial Charge-Sector Hessian Decomposition and Commutant Sphere-Stack Orbit Ranks}
+\label{sec:charge_sector}
+
+A naive dense evaluation of the $4N^2\times 4N^2$ Frobenius Hessian $H_{4N^2} = \nabla^2_{4N^2} S_{\mathrm{pure}}(h_*)$ requires $O(N^4)$ memory ($5184\times 5184$ at $N=36$) and mixes all azimuthal modes simultaneously. On the $(3N-1)$-parameter $O(2)$-equivariant manifold $\mathcal{M}_{O(2)}$, however, $U(1)_{\mathrm{axial}}$ conservation block-diagonalizes both $D_K[h(\theta)]$ and $H_{4N^2}[h(\theta)]$ exactly.
+
+\begin{theorem}[$U(1)_{\mathrm{axial}}$ Charge-Sector $4N^2$ Hessian Decomposition and Commutant Sphere-Stack Orbit Rank]
+\label{thm:charge_sector}
+Let $h(\theta)\in\mathcal{M}_{O(2)}\subset\Herm(N)^4$ be any $(3N-1)$-parameter $O(2)$ configuration ($H_+ = h_1+ih_2 = \sum_{j=0}^{N-2}u_j|j\rangle\langle j+1|$, $h_4=\mathrm{diag}(z)$, $h_3=\mathrm{diag}(w)$), and let $\hat N := \mathrm{diag}(0,1,\dots,N-1)$. Then:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Half-integer conserved-charge block decomposition of $D_K$ and $U(1)_{\mathrm{axial}}$ Fourier decomposition of $H_{4N^2}$.} On $\Hcal_M^{(2)}=\mathbb{C}^4\otimes M_N(\mathbb{C})$, the Hermitian axial charge operator $\hat C := \one_4\otimes\ad_{\hat N} + \frac{i}{2}(\Gamma^1\Gamma^2)\otimes\one_{N^2}$ satisfies $[D_K[h(\theta)],\hat C]=0$ and decomposes $\Hcal_M^{(2)} = \bigoplus_{C}\Hcal_C$ into $2N$ half-integer sectors $C = m + \frac{1}{2}\in\{-N+\frac{1}{2},\dots,-\frac{1}{2},+\frac{1}{2},\dots,N-\frac{1}{2}\}$ (no $C=0$ sector exists, and signed charge conjugation maps $\mathrm{spec}(D_K|_{\Hcal_{-C}}) = \mathrm{spec}(D_K|_{\Hcal_{+C}})$). Under the intertwined $U(1)_{\mathrm{axial}}$ action $\mathcal{R}_\phi(H_+,h_3,h_4) := (e^{-i\phi}e^{-i\phi\hat N}H_+ e^{i\phi\hat N},\,e^{-i\phi\hat N}h_3 e^{i\phi\hat N},\,e^{-i\phi\hat N}h_4 e^{i\phi\hat N})$, the real perturbation space $\Herm(N)^4\cong\mathbb{R}^{4N^2}$ decomposes into $N+1$ mutually orthogonal $H_{4N^2}$-invariant azimuthal charge sectors
+  \begin{equation}
+    \mathbb{R}^{4N^2} = V_0 \oplus \bigoplus_{q=1}^N V_q,\qquad
+    \dim_{\mathbb{R}} V_0 = 4N - 2,\qquad
+    \dim_{\mathbb{R}} V_q = 2 M_q\quad (1\le q\le N),
+    \label{eq:charge_sector_decomp}
+  \end{equation}
+  where $M_q = 4(N-q)$ for $1\le q\le N-1$ and $M_N = 1$, satisfying $(4N-2)+\sum_{q=1}^N 2 M_q = (4N-2) + 4N(N-1) + 2 = 4N^2$. For each $q\ge 1$, $H_{4N^2}|_{V_q}$ is represented by an $M_q\times M_q$ complex Hermitian raising matrix $H_{c,q}$ coupling only $\hat C$-blocks $C_{\mathrm{in}}\to C_{\mathrm{out}} = C_{\mathrm{in}} + q$, and every eigenvalue of $H_{c,q}$ occurs in $H_{4N^2}$ with exact real doublet multiplicity $2$ ($\cos q\phi,\sin q\phi$). Assembling and diagonalizing $\{H_{q=0}, H_{c,1},\dots,H_{c,N}\}$ uses $O(N^3)$ peak working memory, $\Theta(N^6)$ dense matrix-multiplication assembly arithmetic, and $O(N^4)$ total sector eigensolve operations.
+  \item \textbf{Exact continuous-symmetry orbit ranks for irreducible crystals versus unbuckled and buckled multi-sheet stacks.} Under the ambient continuous symmetry group $\mathcal{G} = \mathbb{R}^4_{\mathrm{trans}}\times (PSU(N)\times SO(4))$ ($\dim\mathcal{G} = 4 + (N^2-1) + 6 = N^2 + 9$) acting on $\Herm(N)^4$:
+  \begin{enumerate}
+    \renewcommand{\labelenumii}{\textup{(\roman{enumii})}}
+    \item At any irreducible four-axis $O(2)$ configuration ($\dim\ker\Delta_{\mathrm{mod}}=1$, $\dim\ker D_K=4$) whose stabilizer in $PSU(N)\times SO(4)$ is the $1$-dimensional intertwined $U(1)_{\mathrm{axial}}$ subgroup, the continuous symmetry orbit $\Ocal(h_*)$ has exact dimension
+    \begin{equation}
+      \dim\Ocal_{\mathrm{irred}}(h_*) = N^2 + 8.
+      \label{eq:orbit_irred}
+    \end{equation}
+    \item At any coaxial $m$-sheet unbuckled round-$S^2$ stack $h_* = \bigoplus_{b=1}^m h^{(b)}$ ($m\ge 2$, sheet sizes $n_b\ge 2$ with $\sum_{b=1}^m n_b = N$, $\dim\ker\Delta_{\mathrm{mod}}=m$, $\dim\ker D_K=4m$) in which each block $b$ carries an $SO(3)$-symmetric spin-$(n_b-1)/2$ fuzzy two-sphere along axes $1,2,3$ and a scalar sheet position $z^{(b)}\one_{n_b}$ along axis $4$ (with at least two distinct $z^{(b)}$), the stabilizer in $PSU(N)\times SO(4)$ has dimension $(m-1) + 3 = m + 2$ (generated by $m-1$ relative block-diagonal $U(1)^{m-1}$ phases and the $3$-dimensional diagonal $SO(3)_{123}$ spatial rotation intertwined with $\prod_{b=1}^m SU(n_b)$), yielding exact orbit dimension
+    \begin{equation}
+      \dim\Ocal_{\mathrm{round},m}(h_*) = N^2 + 7 - m,
+      \label{eq:orbit_round_stack}
+    \end{equation}
+    giving $N^2+5$, $N^2+4$, and $N^2+3$ for $m=2,3,4$, respectively.
+    \item If an $m$-sheet coaxial $O(2)$ stack ($m\ge 2$, non-collinear centered $(\tilde h_3,\tilde h_4)$) undergoes intra-sheet $SO(3)\to O(2)$ buckling so that only the $1$-dimensional axial $SO(2)_{12}$ subgroup intertwines with $\prod_{b=1}^m SU(n_b)$ alongside the $m-1$ relative block phases, the stabilizer dimension drops to $(m-1)+1 = m$ and the orbit dimension increases by $+2$ to
+    \begin{equation}
+      \dim\Ocal_{\mathrm{buckled},m}(h_*) = N^2 + 9 - m\qquad \bigl(N^2+7\text{ for }m=2\bigr).
+      \label{eq:orbit_buckled_stack}
+    \end{equation}
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), in the Jordan--Wigner representation~\eqref{eq:jw_gammas} at $k=2$, $\gamma_5=\sigma_z\otimes\sigma_z$ gives $\Gamma^1\Gamma^2 = (i\gamma^1\gamma_5)(i\gamma^2\gamma_5) = \gamma^1\gamma^2 = i(\sigma_z\otimes\one_2)$, so $\frac{i}{2}\Gamma^1\Gamma^2 = -\frac{1}{2}(\sigma_z\otimes\one_2)$ commutes with $\Gamma^3,\Gamma^4$ (which carry $\sigma_z$ on the first qubit). Setting $\Gamma_\pm := \frac{1}{2}(\Gamma^1\mp i\Gamma^2)$, we have $h_1\Gamma^1 + h_2\Gamma^2 = H_+\Gamma_+ + H_+^\dagger\Gamma_-$, where $H_+ = \sum_j u_j|j\rangle\langle j+1|$ satisfies $[\ad_{\hat N},\ad_{H_+}] = -\ad_{H_+}$ while $[\frac{i}{2}\Gamma^1\Gamma^2,\Gamma_+] = +\Gamma_+$; hence $[\hat C, \Gamma_+\otimes\ad_{H_+}] = 0$, $[\hat C,\Gamma_-\otimes\ad_{H_+^\dagger}]=0$, and $[\hat C,\Gamma^{3,4}\otimes\ad_{h_{3,4}}]=0$ because $h_{3,4}$ are diagonal. Since $\ad_{\hat N}(|i\rangle\langle k|)=(i-k)|i\rangle\langle k|$ has integer eigenvalues in $\{-(N-1),\dots,N-1\}$ and $-\frac{1}{2}(\sigma_z\otimes\one_2)$ has eigenvalues $\pm\frac{1}{2}$, the eigenvalues of $\hat C$ are the $2N$ half-integers $C\in\{-N+\frac{1}{2},\dots,N-\frac{1}{2}\}$. Under $\mathcal{R}_\phi$, $S_{\mathrm{pure}}(\mathcal{R}_\phi(h))=S_{\mathrm{pure}}(h)$ implies $\mathcal{R}_\phi^T H_{4N^2}[h(\theta)]\mathcal{R}_\phi = H_{4N^2}[h(\theta)]$, so the real Fourier modes of $\mathcal{R}_\phi$ with azimuthal frequency $q\in\{0,1,\dots,N\}$ are mutually orthogonal invariant subspaces of $H_{4N^2}$. Counting matrix entries $(r,c)$ by $\Delta n = r - c$: for $q=0$, diagonal $\delta h_{3,jj},\delta h_{4,jj}$ ($\Delta n=0$, $2N$ real modes) and step-$1$ $\delta H_{+,j,j+1}$ ($\Delta n=-1$, $2(N-1)$ real modes) give $\dim_{\mathbb{R}}V_0 = 4N-2$; for $1\le q\le N$, complex raising perturbations carry $\mathcal{R}_\phi$-phase $e^{-iq\phi}$, comprising $\delta h_{3,c+q,c}$ ($N-q$), $\delta h_{4,c+q,c}$ ($N-q$), $\delta H_{+,c+q-1,c}$ ($N-q+1$), and $\delta H_{-,c+q+1,c}$ ($\max(0,N-q-1)$), whose counts sum to $M_q = 4(N-q)$ for $1\le q\le N-1$ and $M_N = 1$ at $q=N$. Because $\mathcal{R}_{\pi/(2q)}$ rotates $\operatorname{Re}(e^{-iq\phi}Z^{(q)})$ into $\operatorname{Im}(e^{-iq\phi}Z^{(q)})$ while commuting with $H_{4N^2}$, the real $2M_q\times 2M_q$ block on $V_q$ is orthogonally conjugate to $\operatorname{Re}H_{c,q}\otimes\one_2 + \operatorname{Im}H_{c,q}\otimes(i\sigma_y)$, duplicating every eigenvalue of the $M_q\times M_q$ Hermitian matrix $H_{c,q}$ twice. Each $\hat C$-block has dimension $2d_C\le 4N$ and $M_q\le 4(N-1)$, so storing $\{(\lambda,V)_C\}_{C=1}^{2N}$ and two reusable $4N\times(4N)^2$ sector buffers requires $O(N^3)$ memory, $\sum_{q,C_{\mathrm{in}}} O(M_q d_C^4) = \Theta(N^6)$ GEMM arithmetic, and $\sum_q O(M_q^3) = O(N^4)$ eigensolve work.
+
+For~(b), the tangent map of $\mathcal{G}=\mathbb{R}^4_{\mathrm{trans}}\times(PSU(N)\times SO(4))$ at centered $\tilde h_*$ spans the $4$-dimensional center space $\Herm_{\mathrm{tr}}(N)^4 = (\mathbb{R}\one_N)^4$ orthogonally to the traceless subspace $(\Herm_0(N))^4$, because $[iQ,\tilde h_\mu]$ and $\sum_\nu\omega_{\mu\nu}\tilde h_\nu$ are traceless for all $Q\in\Herm_0(N)$ and $\omega\in\mathfrak{so}(4)$. Hence $\dim\Ocal(h_*) = 4 + (N^2 - 1 + 6 - \dim\mathfrak{stab}_{PSU(N)\times SO(4)}(\tilde h_*)) = N^2 + 9 - \dim\mathfrak{stab}(\tilde h_*)$. Any pair $(Q,\omega)\in i\mathfrak{su}(N)\times\mathfrak{so}(4)$ in the stabilizer satisfies $i[Q,\tilde h_\mu] + \sum_{\nu=1}^4\omega_{\mu\nu}\tilde h_\nu = 0$ ($\mu=1..4$). Taking traces against $\tilde h_\lambda$ implies $[\omega,G(\tilde h_*)]=0$ because $\Tr(i[Q,\tilde h_\mu]\tilde h_\lambda) + \Tr(\tilde h_\mu i[Q,\tilde h_\lambda])=0$ makes $\omega G$ antisymmetric while $G$ is symmetric. In case~(i), $G(\tilde h_*)=\mathrm{diag}(g_1,g_1,g_3,g_4)$ with distinct $(g_1,g_3,g_4)$ (or non-spherical $O(2)$ profile) restricts $\omega$ to $\mathfrak{so}(2)_{12}$, which lifts uniquely to $Q=\omega_{12}\hat N$ modulo $\mathbb{R}\one_N$, giving $\dim\mathfrak{stab}=1$ and~\eqref{eq:orbit_irred}. In case~(ii), $\tilde h_4 = \bigoplus_{b=1}^m \tilde z^{(b)}\one_{n_b}\neq 0$ and $\tilde h_a = \bigoplus_{b=1}^m r_b J_a^{(n_b)}$ ($a=1,2,3$) have $G = \mathrm{diag}(g,g,g,g_4)$ with $[J_a^{(n_b)},\tilde z^{(b)}\one_{n_b}]=0$; rotations mixing axis~$4$ with $a\in\{1,2,3\}$ map scalar blocks $\tilde z^{(b)}\one_{n_b}$ to traceless $J_a^{(n_b)}$ and cannot be cancelled by $i[Q,\tilde h_4]$ (whose diagonal blocks have zero diagonal in the $\tilde h_4$-eigenbasis whenever $\tilde z^{(b)}=\tilde z^{(b')}$, and cannot produce $\bigoplus_b c\,r_b J_a^{(n_b)}$ since $\Tr_b(J_a^{(n_b)}[Q_{bb},\tilde z^{(b)}\one_{n_b}])=0$), forcing $\omega_{a4}=0$. Meanwhile, every $\omega\in\mathfrak{so}(3)_{123}$ is cancelled by $Q = \bigoplus_{b=1}^m (\omega_{12}J_3^{(n_b)} + \omega_{23}J_1^{(n_b)} + \omega_{31}J_2^{(n_b)})$, and the kernel of $\ad_{\tilde h_*}$ ($\omega=0$) consists of block-scalar matrices $\bigoplus_{b=1}^m \alpha_b\one_{n_b}$ modulo $\mathbb{R}\one_N$ ($\dim = m-1$ because each $S^2_{n_b}$ with $n_b\ge 2$ is irreducible). Thus $\dim\mathfrak{stab} = (m-1)+3 = m+2$, giving~\eqref{eq:orbit_round_stack}. In case~(iii), intra-sheet buckling splits $G_{11}=G_{22}$ from $G_{33},G_{44}$ (with non-collinear $\tilde h_3,\tilde h_4$), restricting $\omega$ back to $\mathfrak{so}(2)_{12}$ while preserving the $m-1$ block-scalar commutant phases, so $\dim\mathfrak{stab}=(m-1)+1=m$, giving~\eqref{eq:orbit_buckled_stack}.
+\end{proof}
+
+Ancillary Script~2 cross-checks Theorem~\ref{thm:charge_sector}(a) at four independent levels: $2N^2$ chiral block versus full $4N^2$ operator at $N=5$ (action diff $\le 2.85\times 10^{-14}$, gradient diff $\le 2.42\times 10^{-13}$); dense $100\times 100$ Loewner--Daleckii--Krein Hessian (using $3$-node Gauss--Legendre quadrature for $|\Delta\lambda|\le 10^{-3}$) versus $4$-point central finite differences at generic non-stationary $N=5$ ($\le 2.12\times 10^{-9}$); $(3N-1)\times(3N-1)$ chiral $O(2)$ Loewner Hessian versus $4$-point finite differences at $N=9$ ($\le 7.60\times 10^{-11}$, and $\le 3.80\times 10^{-12}$ vs.\ $2d\times 2d$ Loewner); and the $U(1)_{\mathrm{axial}}$ charge-sector $4N^2$ Hessian against dense $4N^2$ Loewner across all $196$ eigenvalues at generic non-stationary $N=7$ ($\le 1.43\times 10^{-13}$, extracted real $q=2$ eigenvector vs.\ $4$-point FD $\le 2.61\times 10^{-11}$) and across all $576$ eigenvalues on Paper~XXIV's $N=12$ Seed~$23$ crystal ($\le 1.57\times 10^{-13}$, $6$-column FD check $\le 9.53\times 10^{-11}$).
+
+\subsection{Thirty-One Full Four-Matrix Quotient Certifications, Inter-Brane Stabilization, and Quadrupole Buckling}
+\label{sec:full_4n2}
+
+Applying Theorem~\ref{thm:charge_sector} across $N\in[12,36]$ (up to ambient dimension $4N^2 = 5184$), Ancillary Script~2 evaluates the exact $4N^2\times 4N^2$ Frobenius Hessian spectrum on $31$ Palais-stationary crystals ($\|\nabla_{4N^2}S_{\mathrm{pure}}\|_\infty \le 4.36\times 10^{-13}$ across all $31$ states). Simultaneously, commutant block-diagonalization via $\ker\Delta_{\mathrm{mod}}$ extracts each sheet's center-of-mass separation $\Delta z_{\mathrm{COM}}$ along the inter-brane normal axis (canonically aligned with axis~$4$ up to $\ge 1-10^{-15}$, with transverse $3$-plane center-of-mass leak $\le 4.91\times 10^{-15}$), per-sheet radius spread $R^2_{\mathrm{spread}}$, per-sheet Gram ratio $\lambda_4^{(b)}/\lambda_1^{(b)}$ ($\le 5.75\times 10^{-16}$ on unbuckled round-$S^2$ stacks), and the $SO(4)\times SU(N)$-invariant relative $SU(2)$ chirality sign $\chi_A\chi_B = \operatorname{sgn}(\Tr_A(i[h_1,h_2]h_3)\Tr_B(i[h_1,h_2]h_3))\in\{+1,-1\}$ distinguishing parallel Brane--Brane stacks ($\chi_A\chi_B=+1$) from opposite Brane--Antibrane stacks ($\chi_A\chi_B=-1$).
+
+\begin{proposition}[Thirty-One Full-$4N^2$ Quotient Certifications up to $N=36$, Two-Sided Inter-Brane Stabilization, and $q=2$ Quadrupole Buckling]
+\label{prop:full_4n2}
+At baseline $(\alpha,c_F,\delta^2)=(1.0,0.25,0.005)$, exact $U(1)_{\mathrm{axial}}$ charge-sector $4N^2$ Frobenius Hessian diagonalization across the $31$ stationary crystals in Table~\ref{tab:full_4n2_31} ($12\le N\le 36$, $576\le 4N^2\le 5184$) establishes:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Twenty-seven strict full-$4N^2$ quotient local minima and four azimuthal $q\in\{1,2\}$ transverse saddles.} Exactly $27$ of the $31$ crystals satisfy $n_-(H_{4N^2})=0$, exact orbit-nullity saturation $n_0(H_{4N^2}) = \dim\Ocal(h_*)$ (at null threshold $|\lambda|\le 10^{-5}$, matching Theorem~\ref{thm:charge_sector}(b) in every case), and strictly positive transverse gap $\lambda_{\min}^+(H_{4N^2}) \ge 0.07570$ ($0.0757039$ attained on $9{+}9$ parallel at $N=18$), certifying strict local minimality modulo $\mathcal{G}$ in full $\mathbb{R}^{4N^2}$. The remaining $4$ states are transverse saddles that are locally minimal inside $\mathcal{M}_{O(2)}$ ($O(2)$ inertia $(0,3,3N-4)$) but unstable in azimuthal sectors $q\in\{1,2\}$:
+  \begin{itemize}
+    \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item The irreducible $\mathbb{Z}_2$-even $\ker D_K=4$ crystal is a full-$4N^2$ quotient local minimum at $N=12,14,16$ ($n_0=N^2+8$, $\lambda_{\min}^+ = 1.076982, 1.266942, 0.597586$), but acquires a $q=2$ quadrupole doublet tachyon at $N=18$ ($4N^2$ inertia $(2,332,962)$, $\lambda_{q=2}=-0.172737$, matching $4$-point directional FD in $\mathbb{R}^{1296}$ to $7.51\times 10^{-12}$, finite step $\Delta S(\varepsilon=0.05)=-1.85\times 10^{-4}<0$) and both $q=2$ ($-0.830117$) and $q=1$ ($-0.511811$) doublet tachyons at $N=20$ ($(4,408,1188)$)---five sizes \emph{before} its $O(2)$-subspace $\mathbb{Z}_2$-odd spinodal at $N=23$.
+    \item Equal-split coaxial two-sheet stacks in both the parallel Brane--Brane ($\chi_A\chi_B=+1$, $SO(2)$-invariant reflection parameter $r_J\in[0.9647,0.9930]$) and opposite Brane--Antibrane ($\chi_A\chi_B=-1$, $r_J\le 1.53\times 10^{-15}$) sectors are unbuckled round-$S^2_{N/2}$ pairs ($R^2_{\mathrm{spread}}\le 1.67\times 10^{-14}$, $n_0=N^2+5$, $|\Delta z_{\mathrm{COM}}|\in[0.562,0.603]$) and strict full-$4N^2$ quotient local minima across $N=12,14,16,18$, with parallel stacks strictly lower in action than opposite stacks ($\Delta S_{\mathrm{opp}-\mathrm{par}}\in[+0.0675,+0.0705]$) despite individual isolated $S^2_{6..9}$ sheets having negative $L=2$ curvature ($-3.917\to -8.177$). At $N=12$, the unequal $5{+}7$ parallel round-$S^2$ stack ($S_{\mathrm{pure}}=43.216293$, $4N^2=(0,149,427)$, $\lambda_{\min}^+=2.588131$) matches Paper~XXIV's unconstrained Seed~$23$ crystal ($[7,5]$, $\Delta z_{\mathrm{COM}}=0.567764$, $\chi_A\chi_B=+1$) to $|\Delta S|\le 1.43\times 10^{-14}$, $\mathrm{spec}(D_K^2)\le 8.89\times 10^{-15}$, and $\mathrm{eig}(H_{4N^2})\le 2.21\times 10^{-13}$.
+    \item Between $N=18$ ($9{+}9$) and $N=20$ ($10{+}10$), one-sided inter-brane repulsion can no longer prevent intra-sheet $SO(3)\to O(2)$ cup buckling of $S^2_{10}$ ($R^2_{\mathrm{spread}}$ jumps from $\le 2.81\times 10^{-15}$ to $0.1557$ on parallel and $0.1055$ on opposite $10{+}10$, orbit rank jumps $N^2+5\to N^2+7=407$, and opposite $r_J$ rises to $0.2028$), simultaneously triggering a full-$4N^2$ $q=2$ quadrupole doublet saddle on both parallel ($-0.063115$, $4$-point FD diff $2.72\times 10^{-12}$) and opposite ($-0.012120$) $10{+}10$ stacks. By contrast, unequal buckled two-sheet splits $[9,10]$ ($N=19$), $[9,11]$ ($N=20$), $[10,11]$ ($N=21$), and $[10,12]$ ($N=22$) remain strict full-$4N^2$ quotient local minima ($n_-=0$, $n_0=N^2+7$, $\lambda_{\min}^+\in[0.237344,0.648221]$).
+  \end{itemize}
+  \item \textbf{Two-sided inter-brane stabilization of round-$S^2$ domes through $N=36$ ($5184\times 5184$) and exact $1\to 2\to 3$ integer thresholds.} Sandwiching a large central sphere $S^2_{n_{\mathrm{mid}}}$ between two outer flanking spheres ($[n_1,n_{\mathrm{mid}},n_3]$) provides \emph{two-sided} inter-brane chiral repulsion that keeps the central sphere unbuckled and round ($R^2_{\mathrm{spread}}\le 1.41\times 10^{-14}$, $n_0=N^2+7-m$) all the way up to $S^2_{17}$ at $N=36$ ($[9,17,10]$, $4N^2=(0,1300,3884)$, $\lambda_{\min}^+=+0.906221$), certifying all eight tested $3$-sheet domes ($[4,11,4]$ at $N=19$ through $[9,17,10]$ at $N=36$) and all three tested $4$-sheet domes ($[3,9,9,3]$ at $N=24$, $[3,11,11,3]$ at $N=28$, $[3,13,13,3]$ at $N=32$) as strict full-$4N^2$ quotient local minima. At $\delta^2=0.005$, the exact integer transition from $1$ to $2$ sheets occurs at $N_{\mathrm{coex}}^{(1\to 2)}=12$ ($N=11$: $\ker=4$ at $38.000039$ beats $5{+}6$ at $38.001721$ by $-0.001682$, whereas $N=12$: $6{+}6$ at $43.194677$ beats $\ker=4$ at $43.236975$ by $-0.042299$), and the transition from $2$ sheets to tested $3$-sheet domes occurs at $N_{\mathrm{coex}}^{(2\to 3,\mathrm{dome})}=22$ ($N=21$: $[10,11]$ at $97.594536$ beats $[5,11,5]$ at $97.648399$ by $-0.053863$, whereas $N=22$: $[5,12,5]$ at $104.237077$ beats both full-$4N^2$-certified $[10,12]$ at $104.253925$ by $-0.016848$ and $O(2)$ $[11,11]$ at $104.263420$ by $-0.026344$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+All $31$ Palais gradient norms $\|\nabla_{4N^2}S_{\mathrm{pure}}\|_\infty\le 4.36\times 10^{-13}$, charge-sector $4N^2$ Hessian spectra, explicit $\mathcal{G}$-orbit tangent ranks, commutant block decompositions, and $4$-point directional finite-difference saddle checks are executed and verified in Ancillary Script~2.
+\end{proof}
+
+\begin{table}[tp]
+\centering
+\caption{Complete census of all $31$ full-$4N^2$ Frobenius Hessian certifications from $N=12$ ($\dim=576$) to $N=36$ ($\dim=5184$) at $(\alpha,c_F,\delta^2)=(1,0.25,0.005)$ (Theorem~\ref{thm:charge_sector} and Proposition~\ref{prop:full_4n2}; Ancillary Script~2). Every state satisfies $\|\nabla_{4N^2}S_{\mathrm{pure}}\|_\infty\le 4.36\times 10^{-13}$ and $n_0=\dim\Ocal(h_*)$. For $n_-=0$ states, $\lambda_{\mathrm{crit}}$ reports $\lambda_{\min}^+>0$; for the $4$ saddles ($n_->0$), $\lambda_{\mathrm{crit}}$ reports $\lambda_{\min}<0$ with its azimuthal sector $q$.}
+\label{tab:full_4n2_31}
+\scriptsize\linespread{0.92}\selectfont
+\setlength{\tabcolsep}{1.4pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular}{@{} l c r r c r r c c r @{}}
+\toprule
+Crystal \& split & $N$ ($4N^2$) & $S_{\mathrm{pure}}$ & $\Delta S_{\ker=4}$ & $(n_-,n_0,n_+)$ & $\lambda_{\mathrm{crit}}$ ($q$) & $R^2_{\mathrm{sp}}$ & $d_s^{\mathrm{inc}}$ & $d_s^{\mathrm{var}}$ & $\Xib$ \\
+\midrule
+Irred.\ $[12]$ ($\ker{=}4$) & $12$ ($576$)  & $43.236975$  & $0.000000$  & $(0,152,424)$   & $+1.076982$ & $4.85\mathrm{e}{-3}$ & $2.1697$ & $2.5674$ & $0.507986$ \\
+Par.\ round $[6,6]$         & $12$ ($576$)  & $43.194677$  & $-0.042299$ & $(0,149,427)$   & $+2.745575$ & $3.34\mathrm{e}{-15}$ & $2.2570$ & $2.8331$ & $0.503966$ \\
+Opp.\ round $[6,6]$         & $12$ ($576$)  & $43.263930$  & $+0.026955$ & $(0,149,427)$   & $+3.000562$ & $7.03\mathrm{e}{-16}$ & $2.2147$ & $2.7112$ & $0.506501$ \\
+Uneq.\ $[5,7]$ (S23)        & $12$ ($576$)  & $43.216293$  & $-0.020682$ & $(0,149,427)$   & $+2.588131$ & $2.59\mathrm{e}{-15}$ & $2.2410$ & $2.8032$ & $0.504685$ \\
+Irred.\ $[14]$ ($\ker{=}4$) & $14$ ($784$)  & $54.292755$  & $0.000000$  & $(0,204,580)$   & $+1.266942$ & $1.45\mathrm{e}{-3}$ & $2.2378$ & $2.6236$ & $0.522575$ \\
+Par.\ round $[7,7]$         & $14$ ($784$)  & $54.185994$  & $-0.106761$ & $(0,201,583)$   & $+1.732009$ & $4.40\mathrm{e}{-16}$ & $2.3125$ & $2.8396$ & $0.519593$ \\
+Opp.\ round $[7,7]$         & $14$ ($784$)  & $54.256490$  & $-0.036265$ & $(0,201,583)$   & $+2.053110$ & $8.90\mathrm{e}{-15}$ & $2.2760$ & $2.7255$ & $0.521670$ \\
+Irred.\ $[16]$ ($\ker{=}4$) & $16$ ($1024$) & $66.039689$  & $0.000000$  & $(0,264,760)$   & $+0.597586$ & $2.38\mathrm{e}{-3}$ & $2.2889$ & $2.6661$ & $0.534721$ \\
+Par.\ round $[8,8]$         & $16$ ($1024$) & $65.886420$  & $-0.153269$ & $(0,261,763)$   & $+0.852337$ & $4.18\mathrm{e}{-16}$ & $2.3512$ & $2.8433$ & $0.532480$ \\
+Opp.\ round $[8,8]$         & $16$ ($1024$) & $65.956120$  & $-0.083570$ & $(0,261,763)$   & $+1.205779$ & $1.65\mathrm{e}{-14}$ & $2.3199$ & $2.7422$ & $0.534208$ \\
+Irred.\ saddle $[18]$       & $18$ ($1296$) & $78.388783$  & $0.000000$  & $(2,332,962)$   & $-0.172737_{q=2}$ & $4.05\mathrm{e}{-3}$ & $2.3282$ & $2.6993$ & $0.545116$ \\
+Par.\ round $[9,9]$         & $18$ ($1296$) & $78.204857$  & $-0.183926$ & $(0,329,967)$   & $+0.075704$ & $2.80\mathrm{e}{-15}$ & $2.3792$ & $2.8456$ & $0.543394$ \\
+Opp.\ round $[9,9]$         & $18$ ($1296$) & $78.272433$  & $-0.116350$ & $(0,329,967)$   & $+0.440837$ & $6.86\mathrm{e}{-16}$ & $2.3523$ & $2.7580$ & $0.544854$ \\
+Buckled $[9,10]$            & $19$ ($1444$) & $84.569364$  & $-0.195079$ & $(0,368,1076)$  & $+0.284812$ & $1.26\mathrm{e}{-1}$ & $2.4041$ & $2.8769$ & $0.548550$ \\
+3-dome $[4,11,4]$           & $19$ ($1444$) & $84.768009$  & $+0.003566$ & $(0,365,1079)$  & $+2.300963$ & $3.36\mathrm{e}{-15}$ & $2.4700$ & $3.1274$ & $0.547828$ \\
+Irred.\ saddle $[20]$       & $20$ ($1600$) & $91.262098$  & $0.000000$  & $(4,408,1188)$  & $-0.830117_{1,2}$ & $5.02\mathrm{e}{-3}$ & $2.3593$ & $2.7255$ & $0.554193$ \\
+Par.\ saddle $[10,10]$      & $20$ ($1600$) & $91.032132$  & $-0.229966$ & $(2,407,1191)$  & $-0.063115_{q=2}$ & $1.56\mathrm{e}{-1}$ & $2.4235$ & $2.8954$ & $0.553184$ \\
+Opp.\ saddle $[10,10]$      & $20$ ($1600$) & $91.121918$  & $-0.140180$ & $(2,407,1191)$  & $-0.012120_{q=2}$ & $1.05\mathrm{e}{-1}$ & $2.3849$ & $2.7857$ & $0.554171$ \\
+Buckled $[9,11]$            & $20$ ($1600$) & $91.043536$  & $-0.218562$ & $(0,407,1193)$  & $+0.648221$ & $1.75\mathrm{e}{-1}$ & $2.4293$ & $2.9098$ & $0.553332$ \\
+3-dome $[4,11,5]$           & $20$ ($1600$) & $91.146046$  & $-0.116052$ & $(0,404,1196)$  & $+2.233288$ & $1.40\mathrm{e}{-14}$ & $2.5019$ & $3.1590$ & $0.552411$ \\
+Buckled $[10,11]$           & $21$ ($1764$) & $97.594536$  & $-0.278653$ & $(0,448,1316)$  & $+0.237345$ & $1.87\mathrm{e}{-1}$ & $2.4470$ & $2.9251$ & $0.557630$ \\
+3-dome $[5,11,5]$           & $21$ ($1764$) & $97.648399$  & $-0.224790$ & $(0,445,1319)$  & $+2.128355$ & $1.35\mathrm{e}{-15}$ & $2.5294$ & $3.1829$ & $0.556650$ \\
+3-dome $[5,12,5]$           & $22$ ($1936$) & $104.237077$ & $-0.352352$ & $(0,488,1448)$  & $+2.278215$ & $3.97\mathrm{e}{-15}$ & $2.5352$ & $3.1672$ & $0.560858$ \\
+Buckled $[10,12]$           & $22$ ($1936$) & $104.253925$ & $-0.335504$ & $(0,491,1445)$  & $+0.524940$ & $2.12\mathrm{e}{-1}$ & $2.4674$ & $2.9489$ & $0.561772$ \\
+3-dome $[6,12,6]$           & $24$ ($2304$) & $117.698305$ & $-0.606522$ & $(0,580,1724)$  & $+2.116118$ & $3.43\mathrm{e}{-16}$ & $2.5742$ & $3.1867$ & $0.568245$ \\
+4-dome $[3,9,9,3]$          & $24$ ($2304$) & $118.732002$ & $+0.427175$ & $(0,579,1725)$  & $+1.695304$ & $3.08\mathrm{e}{-15}$ & $2.5622$ & $3.3117$ & $0.567286$ \\
+3-dome $[7,14,7]$           & $28$ ($3136$) & $145.485574$ & $-1.152747$ & $(0,788,2348)$  & $+2.081617$ & $8.83\mathrm{e}{-16}$ & $2.6110$ & $3.1832$ & $0.581189$ \\
+4-dome $[3,11,11,3]$        & $28$ ($3136$) & $146.184833$ & $-0.453488$ & $(0,787,2349)$  & $+1.898923$ & $7.25\mathrm{e}{-16}$ & $2.6152$ & $3.3018$ & $0.580671$ \\
+3-dome $[8,16,8]$           & $32$ ($4096$) & $174.181979$ & $-1.586283$ & $(0,1028,3068)$ & $+1.404442$ & $1.19\mathrm{e}{-15}$ & $2.6363$ & $3.1803$ & $0.591945$ \\
+4-dome $[3,13,13,3]$        & $32$ ($4096$) & $174.677976$ & $-1.090286$ & $(0,1027,3069)$ & $+2.195802$ & $7.52\mathrm{e}{-16}$ & $2.6444$ & $3.2730$ & $0.591665$ \\
+3-dome $[9,17,10]$          & $36$ ($5184$) & $203.445236$ & $-1.917091$ & $(0,1300,3884)$ & $+0.906221$ & $2.44\mathrm{e}{-15}$ & $2.6586$ & $3.1768$ & $0.601044$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Large-N Phase Diagram, Tapered Parabolic Dome Cascade, Spectral Dimension, and Regulator Scaling}
+\label{sec:large_n_cascade}
+
+Why does the tapered dome $[6,12,6]$ at $N=24$ beat equal-split $[8,8,8]$ ($117.698305$ vs.\ $118.625498$, $\Delta S = -0.927193$) and equal-split $[12,12]$ ($117.846086$, $\Delta S = -0.147781$)? Geometrically, slicing a three-sphere $S^3_R\subset\mathbb{R}^4$ (or a four-dimensional ball foliated by coaxial two-spheres along $x_4\in[-R,R]$) at discrete heights $x_{4,b}$ yields cross-sectional two-spheres of squared radius $r_\perp^2(x_4) = R^2 - x_4^2$. Because a fuzzy two-sphere $S^2_{n_b}$ of matrix dimension $n_b$ carries area proportional to $n_b$, matching cross-sectional areas requires a \emph{parabolic dome profile} $n_b \propto R^2 - x_{4,b}^2$---small polar caps flanking larger equatorial sheets---rather than a cylindrical equal-split stack $[N/m,\dots,N/m]$. Exploiting the $O(N^3)$ banded/block $O(2)$ chiral Loewner engine (including exact zero-link subchain splitting across pinched sheets, verified to $< 10^{-10}$ against unsplit Hessians), Ancillary Script~2 maps both the equal-split family and the tapered parabolic dome family from $N=7$ to $N=112$ ($4N^2 = 50{,}176$). Every configuration with $N>36$ (or outside Table~\ref{tab:full_4n2_31}) is strictly scoped to stationarity and $(3N-1)$-dimensional $O(2)$-subspace Hessian classification over the tested partition families.
+
+\begin{proposition}[Large-$N$ $O(2)$ Phase Diagram through $N=112$, Five-Stage Tapered 4D-Ball Dome Cascade, Spectral Dimension, and $\delta^2$ Scaling]
+\label{prop:large_n_cascade}
+Within the $(3N-1)$-parameter conserved-charge $O(2)$ subspace $\mathcal{M}_{O(2)}$ ($\|\nabla_{O(2)}S_{\mathrm{pure}}\|_\infty \le 1.66\times 10^{-11}$ across all stationary branches; Ancillary Script~2; Table~\ref{tab:large_n_cascades}):
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Unpinched $\mathbb{Z}_2$-even $\ker D_K=4$ branch ($N=7..46$) and $N=32..34$ coexisting stationary branches.} At $\delta^2=0.005$, the unpinched $\mathbb{Z}_2$-even $\ker D_K=4$ branch has $O(2)$ inertia $(0,3,3N-4)$ for $7\le N\le 22$, crosses its first $\mathbb{Z}_2$-odd $O(2)$ spinodal at $N=23$ ($\lambda_{\min}^{O(2)}=-0.081429$, $n_-=1$ for $23\le N\le 32$), and exhibits coexisting stationary branches (S-fold-type continuation hysteresis) across $N=32..34$: at $N=32$, an $n_-=1$ lower branch ($S_{\mathrm{pure}}=175.768262$, $\lambda_{\min}^{Q_{\mathrm{even}}}=+0.770537$) coexists with an $n_-=2$ upper branch ($175.769911$, $\lambda_{\min}^{Q_{\mathrm{even}}}=-1.920132$); at $N=33$, stepping across a continuation-dependent non-stationary local trust-region merit trap ($\|Q_{\mathrm{even}}^T\nabla\|_2=0.047159$ at $S=183.133087$) locates the genuine unpinched $\ker D_K=4$ stationary saddle ($183.149464$, $\min_j|u_j|=0.253454$, $O(2)$ inertia $(2,3,93)$, $\lambda_{\min}^{Q_{\mathrm{even}}}=-2.449520$) alongside the $\mathbb{Z}_2$-even continuation-relaxed $3$-sheet $[12,9,12]$ $O(2)$ quotient minimum ($182.631535$, $(0,3,95)$) and the lower equal-split $[11,11,11]$ $O(2)$ quotient minimum ($182.488318$, $(0,3,95)$). The $\mathbb{Z}_2$-even spinodal keeps $n_-=2$ for $33\le N\le 40$ ($\lambda_{\min}^{Q_{\mathrm{even}}}=-0.488286$ at $N=34$) before a third $O(2)$ negative mode enters at $42\le N\le 46$ ($n_-=3$; at $(N=32,\delta^2=0.02)$, the ridge-stepped genuine $\ker D_K=4$ saddle already has inertia $(3,3,89)$ at $S_{\mathrm{pure}}=167.074266$).
+  \item \textbf{Equal-split multi-sheet cascade ($m\in\{1,2,3,4\}$, $N=7..112$).} Inter-brane $O(2)$ spinodal suppression keeps equal-split parallel $m=2$ ($[N/2,N/2]$) an $O(2)$ quotient local minimum $(0,3,3N-4)$ all the way through $N=88$ ($\lambda_{\min}^+=0.10716$, nearly $4\times$ the single-sheet spinodal $N=23$; opposite $m=2$ is likewise $(0,3,3N-4)$ across tested $N=24,40,64,80$) before $m=2$ becomes an $O(2)$ saddle at $N=96$ ($\lambda_{\min}=-0.253071$, $(1,3,283)$) and $N=104$ ($-0.321333$, $(1,3,307)$). Equal-split $m=3$ remains $(0,3,3N-4)$ through $N=112$ and overtakes equal-split $m=2$ in an $O(2)$-minimum-to-$O(2)$-minimum transition between $N=76$ ($m=2$: $478.230983 < m=3$: $478.316444$) and $N=78$ ($m=3$: $489.287926 < m=2$: $489.393003$), while equal-split $m=4$ ($(0,3,3N-4)$) crosses below the $m=2$ saddle at $N=104$ ($596.737215 < 597.133512 < 597.532113$).
+  \item \textbf{Five-stage tapered parabolic 4D-ball dome cascade ($m\in\{1..6\}$, $N=7..112$).} Over the tested $O(2)$ dome partition families, the lowest-action sheet count $m^*(N)$ advances through five stages:
+  \begin{equation}
+    m^* = 1\;(7..11) \;\to\; 2\;(12..21) \;\to\; 3\;(22..40) \;\to\; 4\;(48..88) \;\to\; 5\;(96..112),
+    \label{eq:five_stage_cascade}
+  \end{equation}
+  every winning configuration satisfying $O(2)$ quotient local minimality $(0,3,3N-4)$ (with full-$4N^2$ quotient local minimality certified in Table~\ref{tab:full_4n2_31} across tested sizes $12\le N\le 36$ except at $N=20$, where $[10,10]$ is a $q=2$ $4N^2$ saddle and $[9,11]$ at $+0.011404$ higher action is the lowest tested full-$4N^2$ quotient minimum; single-sheet $m^*=1$ at $7\le N\le 10$ was separately certified in full $\mathbb{R}^{4N^2}$ in Paper~XXIV~\cite{Ou2026XXIV}, while $N=11$ is certified here in $\mathcal{M}_{O(2)}$). At $N=24$, $[6,12,6]$ strictly beats its neighbor $3$-sheet partitions $[5,14,5]$, $[7,10,7]$, and $[8,8,8]$ by $+0.111460$, $+0.284116$, and $+0.927193$. On the $m^*=4$ dome branch, spontaneous axial $\mathbb{Z}_2$ link-reflection breaking ($\|u-u^{\mathrm{rev}}\|_2/\|u\|_2 = 0.1034$ at $N=88$ $[14,30,30,14]$ and $0.1440$ at $N=96$ $[16,32,32,16]$) preserves $(0,3,3N-4)$ stability before $m^*=5$ ($[10,24,28,24,10]$ at $N=96$ to $[12,28,32,28,12]$ at $N=112$) takes over, beating equal-split $m=3$ $[38,37,37]$ at $N=112$ by $\Delta S_{\mathrm{pure}} = -3.235278$ ($610.641418$ vs.\ $613.876696$).
+  \item \textbf{Large-$N$ scaling, variance estimator $d_s^{\mathrm{var,noz}}=3.36$ at $N=112$, branch-insensitive $\Xib$, and $\delta^2$ scan.} Along $m=2$ ($N=20..80$), log-log power-law slopes yield $\|\tilde h\|_F^2\propto N^{1.3283}$, $R^2_{\mathrm{mean}}\propto N^{0.3283}$, and spectral gap $\lambda_{\min,+}^2(D_K^2)\propto N^{-2.7404}$, with $R^2_{\mathrm{mean}}(N)\simeq X_{\max}(N)/(4\alpha)$ matching to $0.1032\%$ at $N=80$ ($0.629489$ vs.\ $0.630138$). From $N=7$ ($d_s^{\mathrm{peak,inc}}=1.8540$, $d_s^{\mathrm{var,noz}}=2.2742$), the spectral dimension climbs on equal-split $m=3$ at $N=112$ to $(2.8007, 3.1554)$, on the winning $5$-sheet dome $[12,28,32,28,12]$ to $(2.8518, 3.3605)$, and on the $6$-sheet dome $[8,21,27,27,21,8]$ ($S_{\mathrm{pure}}=612.061079$, $(0,3,332)$) to $(2.8578, 3.4008)$ (linear $1/\sqrt{N}$ and $1/\ln N$ extrapolations of $m=2$ over $N=20..80$ yield intercepts $d_{s,\infty}^{\mathrm{inc}} = 3.0786, 3.4548$ and $d_{s,\infty}^{\mathrm{var,noz}} = 3.3237, 3.5601$). Across all tested equal-split and dome branches at fixed $N$, $\Xib(N)$ is remarkably partition-insensitive: at $N=80$, $|\Xib(\mathrm{eq}\,m{=}2)-\Xib(\mathrm{eq}\,m{=}3)| = 1.333\times 10^{-4}$ and the total spread across all five branches ($m=2..5$) is $4.447\times 10^{-4}$ ($2.855\times 10^{-4}$ at $N=112$). Finally, varying $\delta^2\in\{0.02,0.01,0.005,0.002,0.001\}$ leaves the single-sheet $O(2)$ spinodal nearly invariant at $N_{\mathrm{spinodal}} = [23,23,23,23,24]$ while shifting the $1\to 2$ coexistence threshold monotonically upward as chiral zero-mode repulsion strengthens: $N_{\mathrm{coex}}^{(1\to 2)} = [9,10,12,14,18]$ over all integers ($[10,10,12,14,18]$ over even equal-split $N$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+All stationary points, Loewner $(3N-1)\times(3N-1)$ Hessian inertias, strictly interior heat-trace spectral-dimension peaks, power-law regressions, and $\delta^2$ continuation tables are certified in Ancillary Script~2.
+\end{proof}
+\paragraph{Fixed-coupling comparison.}
+Ancillary Script~3 repeats the $O(2)$ search with $\alpha=1$, $c_F=3/N$ and $\delta^2=0.005$, fixing $\lambda_F=3$ while retaining the finite regulator. Starting from $3,4,5$ parallel stacks at $N=12,22,48$, respectively, we count sheets after relaxation. The lowest actions among these seeds are $43.194677$ on $[6,6]$, $76.178375$ on $[5,12,5]$ and $162.625984$ on $[6,18,18,6]$. The single sheet at $12$ and the equal pair at $22$ give $43.236975$ and $76.222350$. Thus the sampled preferences agree with the baseline at these sizes. Three points do not locate transition thresholds or certify ambient stability.
+
+\begin{table}[tp]
+\centering
+\caption{Large-$N$ $(3N-1)$-parameter $O(2)$ phase diagram through $N=112$: (a) unpinched $\mathbb{Z}_2$-even $\ker D_K=4$ continuation and $N=32..34$ coexisting stationary branches (S-fold-type hysteresis), (b) equal-split cascade versus five-stage tapered parabolic 4D-ball dome cascade ($\delta^2=0.005$), and (c) $\delta^2$ spinodal versus coexistence scan (Proposition~\ref{prop:large_n_cascade}; Ancillary Script~2). Rows not listed in Table~\ref{tab:full_4n2_31} carry $(3N-1)$-subspace $O(2)$ scope.}
+\label{tab:large_n_cascades}
+\scriptsize\linespread{0.92}\selectfont
+\setlength{\tabcolsep}{1.35pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular}{@{} r l r l r r c c r @{}}
+\toprule
+$N$ & Branch / partition & $S_{\mathrm{pure}}$ & Competitor ($S$) & $\Delta S$ & $O(2)$ / $\lambda_{\mathrm{crit}}$ & $d_s^{\mathrm{inc}}$ & $d_s^{\mathrm{var}}$ & $\Xib$ \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{(a) Unpinched $\mathbb{Z}_2$-even $\ker D_K=4$ branch ($N=7..46$, $\delta^2=0.005$) and $N=32..34$ branch coexistence}} \\
+$7$  & Unpinched $\ker{=}4$ $[7]$     & $19.354638$  & ---                        & ---         & $(0,3,17)$, $+3.254$ & $1.8540$ & $2.2742$ & $0.450008$ \\
+$22$ & Unpinched $\ker{=}4$ $[22]$    & $104.589429$ & $[5,12,5]$ ($104.2371$)    & $+0.352352$ & $(0,3,62)$, $+0.163$ & $2.3846$ & $2.7462$ & $0.562244$ \\
+$23$ & $\mathbb{Z}_2$-odd spinodal $[23]$ & $111.402680$ & ---                    & ---         & $(1,3,64)$, $-0.081$ & $2.3958$ & $2.7548$ & $0.565953$ \\
+$32$ & Coex.\ lower/upper $[32]$      & $175.768262$ & Upper ($175.769911$)       & $-0.001649$ & $(1,3,91)$/$(2,3,90)$ & $2.4914$ & $2.8147$ & $0.592760$ \\
+$33$ & $\ker{=}4$ saddle $[33]$       & $183.149464$ & $[12,9,12]$ ($182.6315$)   & $+0.517929$ & $(2,3,93)$, $-3.517$ & $2.5011$ & $2.8261$ & $0.595216$ \\
+$34$ & $\mathbb{Z}_2$-even saddle $[34]$ & $190.523334$ & ---                     & ---         & $(2,3,96)$, $-0.940$ & $2.5098$ & $2.8281$ & $0.597437$ \\
+$46$ & 3-mode $O(2)$ saddle $[46]$    & $279.945922$ & ---                        & ---         & $(3,3,131)$, $-18.64$ & $2.5995$ & $2.9566$ & $0.619750$ \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{(b) Five-stage tapered 4D-ball dome cascade ($m^*=1\to 5$) vs.\ equal-split cascade ($^\dagger\mathbb{Z}_2$-broken)}} \\
+$12$ & $m^*{=}2$ $[6,6]$ (4N$^2$ min)   & $43.194677$  & $[12]$ ($43.236975$)       & $-0.042299$ & $(0,3,32)$, $+2.746$ & $2.2570$ & $2.8331$ & $0.503966$ \\
+$21$ & $m^*{=}2$ $[10,11]$ (4N$^2$ min) & $97.594536$  & $[5,11,5]$ ($97.6484$)     & $-0.053863$ & $(0,3,59)$, $+1.537$ & $2.4470$ & $2.9251$ & $0.557630$ \\
+$22$ & $m^*{=}3$ $[5,12,5]$ (4N$^2$ min)& $104.237077$ & $[10,12]$ ($104.2539$)     & $-0.016848$ & $(0,3,62)$, $+2.278$ & $2.5352$ & $3.1672$ & $0.560858$ \\
+$24$ & $m^*{=}3$ $[6,12,6]$ (4N$^2$ min)& $117.698305$ & $[12,12]$ ($117.8461$)     & $-0.147781$ & $(0,3,68)$, $+2.116$ & $2.5742$ & $3.1867$ & $0.568245$ \\
+$36$ & $m^*{=}3$ $[9,17,10]$ (4N$^2$)& $203.445236$ & $[3,15,15,3]$ ($203.875$)  & $-0.429965$ & $(0,3,104)$, $+0.906$ & $2.6586$ & $3.1768$ & $0.601044$ \\
+$40$ & $m^*{=}3$ $[10,19,11]$           & $233.007051$ & $[20,20]$ ($233.7195$)     & $-0.712419$ & $(0,3,116)$, $+0.379$ & $2.6722$ & $3.1763$ & $0.609012$ \\
+$48$ & $m^*{=}4$ $[6,18,18,6]$          & $291.857121$ & $[24,24]$ ($292.7276$)     & $-0.870499$ & $(0,3,140)$, $+1.624$ & $2.7418$ & $3.3235$ & $0.622054$ \\
+$64$ & $m^*{=}4$ $[10,22,22,10]$        & $402.971040$ & $[32,32]$ ($404.5369$)     & $-1.565819$ & $(0,3,188)$, $+0.937$ & $2.7842$ & $3.3131$ & $0.641823$ \\
+$76$ & Eq.\ $m{=}2$ $[38,38]$           & $478.230983$ & $[26,25,25]$ ($478.316$)   & $-0.085461$ & $(0,3,224)$, $+0.694$ & $2.7433$ & $3.1081$ & $0.653324$ \\
+$78$ & Eq.\ $m{=}3$ $[26,26,26]$        & $489.287926$ & $[39,39]$ ($489.3930$)     & $-0.105077$ & $(0,3,230)$, $+0.486$ & $2.7563$ & $3.1189$ & $0.654817$ \\
+$80$ & $m^*{=}4$ $[13,27,27,13]$        & $498.050402$ & $[27,27,26]$ ($500.029$)   & $-1.979002$ & $(0,3,236)$, $+0.008$ & $2.8024$ & $3.3042$ & $0.656277$ \\
+$88$ & $m^*{=}4$ $[14,30,30,14]^\dagger$& $537.164180$ & $[30,29,29]$ ($539.413$)   & $-2.248736$ & $(0,3,260)$, $+0.630$ & $2.8144$ & $3.3218$ & $0.662229$ \\
+$96$ & $m^*{=}5$ $[10,24,28,24,10]$     & $569.264878$ & $[32,32,32]$ ($571.699$)   & $-2.434399$ & $(0,3,284)$, $+1.085$ & $2.8409$ & $3.3695$ & $0.667400$ \\
+$104$& $m^*{=}5$ $[11,26,30,26,11]$     & $593.949321$ & $[35,35,34]$ ($596.737$)   & $-2.787894$ & $(0,3,308)$, $+0.812$ & $2.8469$ & $3.3647$ & $0.672198$ \\
+$112$& $m^*{=}5$ $[12,28,32,28,12]$     & $610.641418$ & $[38,37,37]$ ($613.877$)   & $-3.235278$ & $(0,3,332)$, $+0.547$ & $\mathbf{2.8518}$ & $\mathbf{3.3605}$ & $0.676558$ \\
+$112$& 6-dome $[8,21,27,27,21,8]$       & $612.061079$ & $[38,37,37]$ ($613.877$)   & $-1.815617$ & $(0,3,332)$, $+1.088$ & $\mathbf{2.8578}$ & $\mathbf{3.4008}$ & $0.676451$ \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{(c) Regulator scan $\delta^2\in\{0.02..0.001\}$: spinodal invariance vs.\ $1{\to}2$ coexistence shift}} \\
+\multicolumn{9}{@{}l}{$\delta^2=(0.02,0.01,0.005,0.002,0.001)$:\; $N_{\mathrm{spin}}^{(m=1)}=(23,23,23,23,24)$;\; $N_{\mathrm{coex}}^{(1\to 2)}=(9,10,12,14,18)$ (even: $10,10,12,14,18$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{Euler-Maclaurin Large-N Asymptotics, Species-Scale Lock, and Decaying-Kernel No-Go}
+\label{sec:continuum_xi}
+
+We now address Question~(Q3): what happens to the closed-form Higgs fluctuation--dissipation ratio $\Xib[D_K]\in(0,1)$ of~\eqref{eq:xi_breath_def} as $N\to\infty$ and in the continuum limit, why fixed bare couplings drive $\Xib\to 1$, how double-scaling species-scale locking~\cite{Dvali2010} anchors $\Xib$ to nontrivial universal values in $(0,1)$, why the decaying bosonic kernel $f(x)=x e^{-\alpha x}$ hits a pole at $d=4$ on unbounded Weyl space (cured to $2/3$ by Paper~XIX's shifted kernel~\cite{Ou2026XIX}), and why four-dimensional multi-sheet $O(2)$ crystals remain locked within $<0.3\%$ of the $S^2_N$ susceptibility trajectory.
+
+\subsection{Exact Grouped Fuzzy-Sphere Euler-Maclaurin Asymptotics and Fixed-Regulator Convergence}
+\label{sec:em_s2}
+
+On Madore's fuzzy two-sphere $S^2_N$~\cite{Madore1992} embedded in $k=2$ via $h_a = r J_a$ ($a=1,2,3$) in the irreducible $N$-dimensional spin-$j$ representation of $SU(2)$ ($j=(N-1)/2$) and $h_4=0$, decomposing $M_N(\mathbb{C}) = \bigoplus_{L=0}^{N-1} V_L$ ($\dim V_L = 2L+1$) under $\ad_J$ and coupling to the two chiral $\mathbb{C}^2$ spin-$1/2$ sectors splits $D_K^2/r^2$ into Kostant spin-orbit eigenvalues $L^2$ of multiplicity $4(L+1)$ ($0\le L\le N-1$) and $(L+1)^2$ of multiplicity $4L$ ($1\le L\le N-1$)~\cite{Ou2026XXII,Ou2026XXIII}. Grouping terms with identical squared eigenvalue $u_n = n^2$ ($0\le n\le N$) yields an exact $O(1)$-cost Euler--Maclaurin representation to arbitrary order.
+
+\begin{theorem}[Exact Grouped $S^2_N$ Euler--Maclaurin Asymptotics and Fixed-Bare-Regulator Convergence $\Xib\to 1$]
+\label{thm:em_s2}
+Let $N\ge 2$, $\alpha>0$, $c_F>0$, and $\delta^2>0$, and set $\delta_y^2 := \alpha\delta^2$ and $X := \alpha N^2 r^2$ on $S^2_N$. Then:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Grouped $S^2_N$ spectrum and all-orders Euler--Maclaurin formula.} The $4N^2$ eigenvalues of $D_K^2/r^2$ on $S^2_N$ are $u_n = n^2$ ($n=0,1,\dots,N$) with exact multiplicities
+  \begin{equation}
+    m_0 = 4,\qquad m_n = 8n\quad (1\le n\le N-1),\qquad m_N = 4(N-1),\qquad
+    \sum_{n=0}^N m_n = 4N^2.
+    \label{eq:s2_grouped_mult}
+  \end{equation}
+  For fixed $X>0$ and every $C^{2K+2}$ function $h:[0,X]\to\mathbb{R}$ ($K\ge 1$), setting $f(t) := t\,h(X t^2)$ on $[0,1]$ yields
+  \begin{align}
+    \sum_{n=0}^N m_n\,h\!\left(\frac{X n^2}{N^2}\right)
+    &= \frac{4N^2}{X}\int_0^X h(y)\,\dd y + 4\bigl[h(0)-h(X)\bigr] \nonumber\\
+    &\quad + 8\sum_{r=1}^K \frac{B_{2r}}{(2r)!}\,\frac{f^{(2r-1)}(1)-f^{(2r-1)}(0)}{N^{2r-2}}
+      + R_{K,N}[h],
+    \label{eq:s2_em_general}
+  \end{align}
+  where $\{B_{2r}\}$ are the Bernoulli numbers ($B_2=1/6$, $B_4=-1/30$, $B_6=1/42$, $B_8=-1/30$) and the exact integral remainder satisfies $|R_{K,N}[h]|\le \frac{16|B_{2K+2}|}{(2K+2)!\,N^{2K}}\int_0^1|f^{(2K+2)}(t)|\,\dd t = \Ocal_X(N^{-2K})$. At $K=1$ ($\Ocal_X(N^{-2})$ truncation), the combined $\Ocal(N^0)$ discrete endpoint shift simplifies identically to $\frac{10}{3}[h(0)-h(X)] + \frac{4}{3}X h'(X)$. The continuum Weyl integrals ($K=0$) entering stationarity, $\Xib$, $\Xics$, and bulk moments admit the exact closed forms
+  \begin{equation}
+    \begin{aligned}
+      I_0(X) &:= \int_0^X (2+y)e^y\,\dd y = (X+1)e^X - 1,\\
+      I_1(X) &:= \int_0^X y(2+y)e^y\,\dd y = X^2 e^X,\\
+      I_2(X) &:= \int_0^X y^2(2+y)e^y\,\dd y = (X^3-X^2+2X-2)e^X + 2,\\
+      J_{\mathrm{stat}}(X) &:= \int_0^X y(1+y)e^y\,\dd y = (X^2-X+1)e^X - 1,\\
+      K_1(X) &:= \int_0^X \frac{y\,\dd y}{y+\delta_y^2} = X - \delta_y^2\ln\!\left(1+\frac{X}{\delta_y^2}\right),\\
+      K_2(X) &:= \int_0^X \frac{y^2\,\dd y}{(y+\delta_y^2)^2} = X - 2\delta_y^2\ln\!\left(1+\frac{X}{\delta_y^2}\right) + \frac{\delta_y^2 X}{X+\delta_y^2}.
+    \end{aligned}
+    \label{eq:s2_closed_integrals}
+  \end{equation}
+  \item \textbf{Fixed-bare-regulator Lambert-$W$ asymptotics and $\Xib[S^2_N]\to 1$ convergence.} At any fixed $(\alpha>0,c_F>0,\delta^2>0)$ as $N\to\infty$, the unique stationary UV exponent $X_{\max}(N) = \alpha N^2 r_*(N)^2$ expands in terms of the principal Lambert-$W$ branch $W_0 := W_0(\alpha c_F N)$~\cite{Corless1996} as
+  \begin{equation}
+    \begin{aligned}
+      X_{\max}(N) &= W_0 + \frac{1 - \delta_y^2\ln(W_0/\delta_y^2)}{W_0 + 1} + \Ocal\!\left(\frac{(\ln W_0)^2}{W_0^2}\right),\\
+      r_*(N) &= \frac{\sqrt{X_{\max}(N)/\alpha}}{N} \sim \frac{\sqrt{\ln(\alpha c_F N)}}{\sqrt{\alpha}\,N},
+    \end{aligned}
+    \label{eq:lambertw_xmax}
+  \end{equation}
+  and the susceptibility ratios converge logarithmically to $1$ according to the exact asymptotic series (with $L_\delta := \ln(X_{\max}/\delta_y^2)$)
+  \begin{align}
+    \Xics[S^2_N] &= 1 - \frac{1}{X_{\max}^2} + \frac{3}{X_{\max}^4} + \Ocal(X_{\max}^{-6}) \longrightarrow 1,
+    \label{eq:xics_asym}\\
+    \Xib[S^2_N] &= 1 - \frac{1}{X_{\max}} + \frac{\delta_y^2(L_\delta - 1)}{X_{\max}^2} \nonumber\\
+      &\quad + \frac{1 - 2\delta_y^2(L_\delta - 1) + \delta_y^4(L_\delta^2 - L_\delta + 2)}{X_{\max}^3}
+      + \Ocal\!\left(\frac{L_\delta^3}{X_{\max}^4}\right) \longrightarrow 1.
+    \label{eq:xib_asym}
+  \end{align}
+  At baseline $(\alpha,c_F,\delta^2)=(1,0.25,0.005)$, $\Xib[S^2_N]$ is strictly increasing across $2\le N\le 500$ and lies inside the Part~II benchmark interval $[0.349,0.72]$ on the exact $237$-integer set $4\le N\le 240$ ($\Xib(3)=0.323761 < 0.349 < \Xib(4)=0.370387$, $\Xib(240)=0.719948 \le 0.72 < \Xib(241)=0.720156$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), for $1\le n\le N-1$ both $L=n$ (multiplicity $4(n+1)$) and $L=n-1$ (multiplicity $4(n-1)$) contribute to $u_n=n^2$, giving $m_n = 4(n+1)+4(n-1)=8n$; at $n=0$ only $L=0$ contributes $m_0=4$, and at $n=N$ only $L=N-1$ contributes $m_N=4(N-1)$, summing to $4 + 8\frac{(N-1)N}{2} + 4(N-1) = 4N^2$. Writing $\sum_{n=0}^N m_n h(X n^2/N^2) = 4[h(0)-h(X)] + 8N^2\bigl[\frac{1}{2N}f(0) + \frac{1}{N}\sum_{n=1}^{N-1}f(n/N) + \frac{1}{2N}f(1)\bigr]$ (using $f(0)=0$ and $8N^2\cdot\frac{1}{2N}f(1)=4N h(X)$) and applying the standard Euler--Maclaurin summation formula with mesh $1/N$ to $f(t)=t\,h(X t^2)\in C^{2K+2}([0,1])$ (whose shifted periodic Bernoulli kernel satisfies $\max_{\mathbb{R}}|\widetilde{B}_{2K+2}-B_{2K+2}|\le 2|B_{2K+2}|$) yields $8N^2\int_0^1 f(t)\,\dd t = \frac{4N^2}{X}\int_0^X h(y)\,\dd y$ and~\eqref{eq:s2_em_general}. At $K=1$ ($B_2/2! = 1/12$), $f'(t)=h(X t^2)+2X t^2 h'(X t^2)$ gives $f'(1)-f'(0)=h(X)+2X h'(X)-h(0)$, so $4[h(0)-h(X)]+\frac{2}{3}[h(X)+2X h'(X)-h(0)] = \frac{10}{3}[h(0)-h(X)]+\frac{4}{3}X h'(X)$. The six elementary integrals~\eqref{eq:s2_closed_integrals} follow directly by integration by parts.
+
+For~(b), we first bound $X=X_{\max}(N)$ directly from discrete radial stationarity $\Sigma_B(X):=\sum_{n=1}^N m_n y_n(1+y_n)e^{y_n} = N\alpha c_F\sum_{n=1}^N m_n\frac{y_n}{y_n+\delta_y^2}=:N\alpha c_F\Sigma_F(X)$ ($y_n=X n^2/N^2$) prior to invoking~\eqref{eq:s2_em_general}. Since $\sum_{n=\lceil N/2\rceil}^N m_n\ge 2N^2$ with $y_n\ge X/4$ while $\Sigma_B(X)\le 4N^2 X(1+X)e^X$, we have $(1+X)(X+4\delta_y^2)e^X\ge \frac{1}{2}\alpha c_F N$, forcing $X_{\max}(N)\to\infty$; conversely $\Sigma_F(X)<4N^2$ and keeping $n=N$ ($m_N=4(N-1)\ge 2N$) give $X(1+X)e^X < 2\alpha c_F N^2$, so $X_{\max}(N)\le 2\ln N+\Ocal(1)$. Hence for all large $N$, $\max(2,4\delta_y^2)\le X\le N/8$: on the one hand, $\Sigma_F(X)\ge N^2$ while $y_{N-j}=X(1-j/N)^2\le X-Xj/N$ and $m_n\le 8N$ give $\Sigma_B(X)\le 8N X(1+X)e^X\sum_{j=0}^{N-1}e^{-Xj/N} < \frac{16N X^2 e^X}{1-e^{-X/N}}\le 32N^2 X e^X$ (using $1-e^{-u}\ge u/2$ on $(0,1]$), so $X e^X > \frac{1}{32}\alpha c_F N$; on the other hand, the slab $\mathcal{J}_N := [\lceil N(1-\frac{1}{2X})\rceil,N-1]$ contains $|\mathcal{J}_N|\ge\lfloor\frac{N}{2X}\rfloor-1\ge\frac{N}{4X}$ integers with $m_n=8n\ge 4N$ and $y_n\ge X(1-\frac{1}{2X})^2 > X-1\ge \frac{X}{2}$, yielding $4\alpha c_F N^3 > \Sigma_B(X)\ge \frac{N}{4X}\cdot 4N\cdot\frac{X}{2}(1+\frac{X}{2})e^{X-1} = \frac{N^2}{2e}(1+\frac{X}{2})e^X$ and thus $X e^X = \Theta(\alpha c_F N)$ ($X_{\max}(N)=\Theta(\ln N)$) non-circularly. Now apply~\eqref{eq:s2_em_general} at $K=1$ ($2K+2=4$) along $X=X_{\max}(N)\to\infty$: for each bosonic integrand $h_B(y)=P_d(y)e^y$ ($\deg P_d = d\in\{1,2,3\}$), $\|f_B^{(4)}\|_{L^\infty([0,1])}=\Ocal(X^{4+d}e^X)$ so $\frac{X}{4N^2}\sum_{n=0}^N m_n h_B(y_n) = \int_0^X h_B(y)\,\dd y\,[1+\Ocal(X^2 N^{-2})]$; for each fermionic integrand $h_{F,m}(y)=y^m/(y+\delta_y^2)^m$ ($m=1,2$, fixed $\delta_y^2>0$), setting $s:=\sqrt{X/\delta_y^2}$ writes $f_{F,m}(t)=s^{-1}g_m(st)$ where $g_m(u)=u^{2m+1}/(u^2+1)^m = u + r_m(u)$ satisfies $g_m^{(4)}(u)=r_m^{(4)}(u)=\Ocal((1+u)^{-5})\in L^1([0,\infty))$, giving $\int_0^1|f_{F,m}^{(4)}(t)|\,\dd t = s^2\int_0^s|g_m^{(4)}(u)|\,\dd u = \Ocal(X/\delta_y^2)$ and $\frac{X}{4N^2}\sum_{n=0}^N m_n h_{F,m}(y_n) = K_m(X)[1+\Ocal(N^{-2})]$. Because $X^2 N^{-2} = \Ocal((\ln N)^2/N^2)$ is exponentially smaller than every $(\ln X)^m/X^k$ term, discrete stationarity reduces to $J_{\mathrm{stat}}(X) = N\alpha c_F K_1(X)[1+\Ocal((\ln N)^2/N^2)]$. Dividing by $X K_1(X) = X^2[1 - \frac{\delta_y^2}{X}\ln(1+\frac{X}{\delta_y^2})]$ yields
+\begin{equation}
+  X e^X\,\frac{1 - X^{-1} + X^{-2} - X^{-2}e^{-X}}{1 - (\delta_y^2/X)\ln(1+X/\delta_y^2)} = \alpha c_F N\bigl[1 + \Ocal\bigl((\ln N)^2 N^{-2}\bigr)\bigr],
+  \label{eq:xmax_implicit}
+\end{equation}
+so $X e^X = \alpha c_F N\bigl[1 + \frac{1 - \delta_y^2\ln(X/\delta_y^2)}{X} + \Ocal(L_\delta^2 X^{-2})\bigr]$. Perturbing $X = W_0 + \Delta$ around $W_0 e^{W_0} = \alpha c_F N$ via $(W_0+\Delta)e^{W_0+\Delta} = W_0 e^{W_0}[1 + \frac{W_0+1}{W_0}\Delta + \Ocal(\Delta^2)]$ yields $\Delta = \frac{1 - \delta_y^2\ln(W_0/\delta_y^2)}{W_0+1} + \Ocal((\ln W_0)^2/W_0^2)$, proving~\eqref{eq:lambertw_xmax}. Next, discarding exponentially suppressed $e^{-X}$ terms (since $X\sim\ln N\to\infty$), $\Xics = I_1(X)^2/[I_0(X)I_2(X)] = X^4/[(X+1)(X^3-X^2+2X-2)] = (1 + X^{-2} - 2X^{-4})^{-1} = 1 - X^{-2} + 3X^{-4} + \Ocal(X^{-6})$, proving~\eqref{eq:xics_asym}. For $\Xib$, stationarity eliminates $N\alpha c_F$ from the fermionic curvature term via $N\alpha c_F K_2(X) = J_{\mathrm{stat}}(X)\frac{K_2(X)}{K_1(X)}$. Setting $\ell := \ln(1+X/\delta_y^2) = L_\delta + \delta_y^2/X + \Ocal(X^{-2})$, we expand
+\begin{equation}
+  \frac{K_2(X)}{K_1(X)} = \frac{1 - \frac{2\delta_y^2\ell}{X} + \frac{\delta_y^2}{X+\delta_y^2}}{1 - \frac{\delta_y^2\ell}{X}}
+  = 1 - \frac{\delta_y^2(L_\delta - 1)}{X} - \frac{\delta_y^4(L_\delta^2 - L_\delta + 2)}{X^2} + \Ocal(L_\delta^3 X^{-3}).
+  \label{eq:k2_over_k1}
+\end{equation}
+Multiplying $e^{-X}J_{\mathrm{stat}}(X) = X^2 - X + 1 + \Ocal(e^{-X})$ by~\eqref{eq:k2_over_k1} and adding $e^{-X}I_2(X) = X^3 - X^2 + 2X - 2 + \Ocal(e^{-X})$ gives the scaled denominator
+\begin{align}
+  e^{-X}\bigl(I_2 + J_{\mathrm{stat}}K_2/K_1\bigr)
+  &= X^3 + \bigl[1 - \delta_y^2(L_\delta - 1)\bigr]X \nonumber\\
+  &\quad - \bigl[1 - \delta_y^2(L_\delta - 1) + \delta_y^4(L_\delta^2 - L_\delta + 2)\bigr] + \Ocal(L_\delta^3 X^{-1}).
+  \label{eq:xib_denom_exp}
+\end{align}
+Multiplying~\eqref{eq:xib_denom_exp} by $e^{-X}I_0(X) = X + 1 + \Ocal(e^{-X})$ yields $X^4\bigl\{1 + X^{-1} + [1-\delta_y^2(L_\delta-1)]X^{-2} - \delta_y^4(L_\delta^2-L_\delta+2)X^{-3} + \Ocal(L_\delta^3 X^{-4})\bigr\}$; taking the reciprocal $(1+\epsilon)^{-1} = 1 - \epsilon + \epsilon^2 - \epsilon^3 + \dots$ produces $1 - X^{-1} + \delta_y^2(L_\delta-1)X^{-2} + [1 - 2\delta_y^2(L_\delta-1) + \delta_y^4(L_\delta^2-L_\delta+2)]X^{-3} + \Ocal(L_\delta^3 X^{-4})$, proving~\eqref{eq:xib_asym} including its exact $+\delta_y^4(L_\delta^2-L_\delta+2)/X_{\max}^3$ regulator-squared cubic coefficient.
+\end{proof}
+
+Ancillary Script~3 verifies~\eqref{eq:s2_grouped_mult} directly against full $4N^2\times 4N^2$ operator diagonalization on $S^2_{3..6}$ ($\le 3.22\times 10^{-15}$) and $4$-point central-FD radial breathing on $S^2_4$ ($\le 1.38\times 10^{-13}$), checks all nine closed-form integrals and the $K=1$ identity at $50$-digit precision to $\le 1.41\times 10^{-45}$, verifies the $+\delta_y^4(L_\delta^2-L_\delta+2)/X_{\max}^3$ cubic term at $80$-digit precision across $X\in\{10^4,10^6,10^9\}$ ($X^3|\Delta\Xib| = 1.10\times 10^{-10}$ with the $\delta_y^4$ term vs.\ $1.63\times 10^{-2}$ when omitted at $X=10^9$), and benchmarks $4$th-order Euler--Maclaurin $\mathrm{EM}(K{=}4)$ against $50$-digit discrete sums across $N=10^3..10^5$ (reaching $|\Delta\Xib| = 4.20\times 10^{-40}$ at $N=10^5$) and ultra-large $N$ up to $10^{50}$ (Table~\ref{tab:s2_em}).
+
+\begin{table}[tp]
+\centering
+\caption{Exact grouped $S^2_N$ discrete sums versus $50$-digit Euler--Maclaurin asymptotics $\mathrm{EM}(K{=}0,1,4)$ across $N=3..10^{50}$ at fixed $(\alpha,c_F,\delta^2)=(1,0.25,0.005)$ (Theorem~\ref{thm:em_s2}; Ancillary Script~3).}
+\label{tab:s2_em}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{} l r r r r r r @{}}
+\toprule
+$N$ (regime) & $X_{\max}(N)$ & $N r_*(N)$ & $\Xib[S^2_N]$ & $\Xics[S^2_N]$ & $|\Delta\Xib|_{\mathrm{EM}(K=1)}$ & $|\Delta\Xib|_{\mathrm{EM}(K=4)}$ \\
+\midrule
+$3$ (below $0.349$)        & $0.625351$   & $0.790791$  & $0.323760643$ & $0.707581$ & ---                   & --- \\
+$4$ (enters $[0.349,0.72]$)& $0.739800$   & $0.860116$  & $0.370387484$ & $0.758136$ & ---                   & --- \\
+$100$ (interior)           & $2.555684$   & $1.598651$  & $0.671159561$ & $0.913395$ & ---                   & --- \\
+$240$ (last $\le 0.72$)    & $3.176514$   & $1.782278$  & $0.719947908$ & $0.932767$ & ---                   & --- \\
+$241$ (exits $>0.72$)      & $3.179555$   & $1.783131$  & $0.720155919$ & $0.932848$ & ---                   & --- \\
+$10^3$ ($50$-dps exact)    & $4.262511$   & $2.064585$  & $0.780163148$ & $0.955456$ & $8.52\times 10^{-12}$ & $4.94\times 10^{-21}$ \\
+$10^4$ ($50$-dps exact)    & $6.148501$   & $2.479617$  & $0.842295101$ & $0.975831$ & $1.40\times 10^{-15}$ & $1.68\times 10^{-30}$ \\
+$10^5$ ($50$-dps exact)    & $8.139393$   & $2.852962$  & $0.879349462$ & $0.985603$ & $2.12\times 10^{-19}$ & $4.20\times 10^{-40}$ \\
+$10^6$ (fp64 vs.\ EM4)     & $10.196086$  & $3.193131$  & $0.903114107$ & $0.990657$ & $4.44\times 10^{-16}$ & $4.44\times 10^{-16}$ \\
+$10^9$ (EM4 $50$-dps)      & $16.584393$  & $4.072394$  & $0.940034548$ & $0.996404$ & \multicolumn{2}{c}{$(1-\Xib)X_{\max}=0.994491$} \\
+$10^{20}$ (EM4 $50$-dps)   & $40.975432$  & $6.401206$  & $0.975632385$ & $0.999405$ & \multicolumn{2}{c}{$(1-\Xib)X_{\max}=0.998474$} \\
+$10^{50}$ (EM4 $50$-dps)   & $109.059733$ & $10.443167$ & $0.990835196$ & $0.999916$ & \multicolumn{2}{c}{$(1-\Xib)X_{\max}=0.999511$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Universal Tilted-Probability Master Identity, Edge-Softening Expansion, and Species-Scale Lock}
+\label{sec:species_lock}
+
+Theorem~\ref{thm:em_s2}(b) reveals why $\Xib\to 1$ when $(\alpha,c_F,\delta^2)$ are held fixed as $N\to\infty$: in~\eqref{eq:radial_stat_general}, the bosonic action carries $1/N$ while the fermionic $\ln\det$ carries $\Ocal(1)$, so balancing them at fixed $\alpha c_F$ forces the dimensionless UV cutoff exponent $X_{\max}(N)\sim\ln(\alpha c_F N)\to\infty$, concentrating the exponential weight $(2+y)e^y$ into a narrow boundary layer of width $\Ocal(1)$ at the upper spectral edge $y=X_{\max}$.
+
+Species locking~\cite{Dvali2010} instead fixes a limiting master-action parameter point by choice of schedule. Rescaling $D_K$ to $\sqrt{\alpha_N}D_K$ and multiplying the action by $N\alpha_N$ leaves, up to a field-independent constant, the same kernel at unit exponent with log coefficient $\lambda_F=N\alpha_N c_F$ and regulator $\delta_y^2=\alpha_N\delta^2$. Thus a fixed limiting density, $\delta_y^2\to0$ and $\lambda_F\to\lambda_0>0$ fix $X_*=\alpha_N\lambda_{\max}^2\to X_0$ by radial stationarity. For $S^4_\infty$ the target interval $[0.349,0.72]$ corresponds to choosing $\lambda_0$ in approximately $[0.598,52.13]$ (Table~\ref{tab:species_lock}). Only the particular choice $X_*=1$ is used for the $0.512166$ benchmark.
+
+\begin{theorem}[Universal Tilted-Probability Master Identity, Edge-Softening Expansion, and Double-Scaling Species-Scale Lock]
+\label{thm:species_lock}
+Let $\mu$ be any probability measure on $[0,1]$ with $\mu((0,1])>0$ and $1\in\operatorname{supp}(\mu)$ (encompassing both exact finite-$N$ empirical measures $\mu_N = \frac{1}{4N^2}\sum_{p=1}^{4N^2}\delta_{u_p}$ with $u_p=\lambda_p^2/\lambda_{\max}^2$ and continuum spectral densities $\dd\mu(u)=\tilde\rho(u)\,\dd u$). Set $X_* := \alpha\Lambda_{\mathrm{UV}}^2 > 0$, $Y := X_* u\in[0,X_*]$, $\tilde\delta^2 := \delta^2/\Lambda_{\mathrm{UV}}^2 \ge 0$, $\delta_y^2 := X_*\tilde\delta^2 = \alpha\delta^2$, and $\lambda_F := N\alpha c_F > 0$, adopting at $\tilde\delta^2=0$ the positive-regulator pointwise-limit convention $\frac{Y}{Y+\delta_y^2}\big|_{\delta_y^2=0} := \one_{Y>0}$ and $\frac{Y^2}{(Y+\delta_y^2)^2}\big|_{\delta_y^2=0} := \one_{Y>0}$ (assigning $0$ at $Y=0$). Then:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Exact non-asymptotic tilted-probability master identity.} Define the tilted probability measure $\dd\mathbb{P}_w(u) := \frac{(2+X_* u)e^{X_* u}\,\dd\mu(u)}{\int_{[0,1]}(2+X_* v)e^{X_* v}\,\dd\mu(v)}$ and the regulator ratio $R_F := \frac{\mathbb{E}_\mu[Y^2/(Y+\delta_y^2)^2]}{\mathbb{E}_\mu[Y/(Y+\delta_y^2)]}\in(0,1]$ (with $R_F=1$ at $\tilde\delta^2=0$ and $\lim_{\tilde\delta^2\to 0^+}R_F=1$). At any solution $X_*>0$ of radial stationarity $\mathbb{E}_\mu[Y(1+Y)e^Y] = \lambda_F\,\mathbb{E}_\mu[Y/(Y+\delta_y^2)]$,
+  \begin{equation}
+    \Xib = \frac{\bigl(\mathbb{E}_w[Y]\bigr)^2}{\mathbb{E}_w[Y^2] + R_F\,\mathbb{E}_w\!\left[\dfrac{Y(1+Y)}{2+Y}\right]},\qquad
+    \Xics = \frac{\bigl(\mathbb{E}_w[Y]\bigr)^2}{\mathbb{E}_w[Y^2]}.
+    \label{eq:prob_master_id}
+  \end{equation}
+  \item \textbf{Universal three-term upper-edge expansion.} If $\dd\mu(u)=\tilde\rho(u)\,\dd u$ is continuous near $u=1$ with upper-edge behavior $\tilde\rho(1-v) = C_\gamma v^{\gamma-1}[1 + a_1 v + \Ocal(v^2)]$ as $v=1-u\to 0^+$ ($C_\gamma>0$, $\gamma>0$, $a_1\in\mathbb{R}$), then as $X_*\to\infty$ with $d_F := 1 - R_F\in[0,1)$,
+  \begin{align}
+    \Xics &= 1 - \frac{\gamma}{X_*^2} - \frac{2\gamma(\gamma+a_1-1)}{X_*^3} + \Ocal(X_*^{-4}),
+    \label{eq:edge_xics}\\
+    \Xib &= 1 - \frac{1-d_F}{X_*} + \frac{-2(\gamma-1)+(\gamma-3)d_F+d_F^2}{X_*^2}
+         - \frac{3\gamma^2+3(a_1-3)\gamma+5}{X_*^3} \nonumber\\
+         &\quad + \frac{\bigl[\gamma^2+(a_1-9)\gamma+9\bigr]d_F + (2\gamma-5)d_F^2 + d_F^3}{X_*^3} + \Ocal(X_*^{-4}).
+    \label{eq:edge_xib}
+  \end{align}
+  \item \textbf{Double-scaling species-scale lock equivalence and exact $X_*=1$ continuum anchors.} For any fixed normalized density $\tilde\rho$ on $[0,1]$ ($\int_0^1\tilde\rho(u)\,\dd u=1$), $J_{\mathrm{stat}}^{(\tilde\rho)}(X_*) := \int_0^1 (X_* u)(1+X_* u)e^{X_* u}\tilde\rho(u)\,\dd u$ is a strictly increasing real-analytic homeomorphism $(0,\infty)\to(0,\infty)$. Consequently, along any sequence with $\tilde\delta^2(N)\to 0^+$ (and $\int_0^1\frac{u\,\tilde\rho(u)}{u+\tilde\delta^2(N)}\,\dd u\to 1$),
+  \begin{equation}
+    \begin{aligned}
+      \lambda_F(N) = N\alpha_N c_F &\longrightarrow \lambda_0\in(0,\infty)\\
+      \iff X_*(N) = \alpha_N\Lambda_{\mathrm{UV}}^2(N) &\longrightarrow X_0 = \bigl(J_{\mathrm{stat}}^{(\tilde\rho)}\bigr)^{-1}(\lambda_0)\in(0,\infty)
+    \end{aligned}
+    \label{eq:species_lock_iff}
+  \end{equation}
+  (and $0<\liminf\lambda_F\le\limsup\lambda_F<\infty \iff 0<\liminf X_*\le\limsup X_*<\infty$), locking $\lim_{N\to\infty}\Xib = \Xib^{(\tilde\rho)}(X_0;R_F{=}1)\in(0,1)$. At the chosen unit species lock $X_*=1$, $\tilde\delta^2\to 0^+$, sharp $d$-dimensional Weyl densities $\tilde\rho_d(u)=\frac{d}{2}u^{d/2-1}$ and Wigner/Marchenko--Pastur~\cite{MarchenkoPastur1967} ($q=1$, $\tilde\rho_{\mathrm{MP},1}(u)=\frac{2}{\pi}\sqrt{(1-u)/u}$) yield the exact closed forms
+  \begin{align}
+    \Xib(S^2_\infty;X_*{=}1) &= \frac{e^2}{(2e-1)(e+1)} \approx 0.44791947, \nonumber\\
+    \Xib(S^3_\infty;X_*{=}1) &= \frac{\bigl(10e - 3\sqrt{\pi}\operatorname{erfi}(1)\bigr)^2}{\bigl(6e - \sqrt{\pi}\operatorname{erfi}(1)\bigr)\bigl(27\sqrt{\pi}\operatorname{erfi}(1) - 10e\bigr)} \approx 0.48868641, \nonumber\\
+    \Xib(S^4_\infty;X_*{=}1) &= \frac{1}{e(e-2)} \approx 0.51216588 \in [0.349,0.72], \nonumber\\
+    \Xib(\mathrm{MP}_{q=1};X_*{=}1) &= \frac{\bigl(I_0(\tfrac{1}{2}) + I_1(\tfrac{1}{2})\bigr)^2}{2\bigl(2I_0(\tfrac{1}{2}) - I_1(\tfrac{1}{2})\bigr)\bigl(I_0(\tfrac{1}{2}) + 2I_1(\tfrac{1}{2})\bigr)} \approx 0.29576098,
+    \label{eq:x1_closed_forms}
+  \end{align}
+  where $I_{0,1}$ denote modified Bessel functions of the first kind. Furthermore, in the continuum UV-referenced action density $s_{\Lambda_{\mathrm{ref}}} := \lim_{N\to\infty} S_{\mathrm{pure}}^{(\Lambda_{\mathrm{ref}})}/(c_F N^2) = \frac{1}{\lambda_F}\mathbb{E}_\mu[Y e^Y] - \mathbb{E}_\mu[\ln((u+\tilde\delta^2)/(\Lambda_{\mathrm{ref}}^2/\Lambda_{\mathrm{UV}}^2))]$, unshifted $\Lambda_{\mathrm{ref}}^2=\Lambda_{\mathrm{UV}}^2$ is strictly positive on the small-regulator Jensen domain $\mathbb{E}_\mu[u]+\tilde\delta^2\le 1$ (yet fails at $\tilde\delta^2=1$ on $S^2_\infty$), whereas shifted $\Lambda_{\mathrm{ref}}^2=\Lambda_{\mathrm{UV}}^2+\delta^2$ satisfies $s_{\Lambda_{\mathrm{UV}}^2+\delta^2} > 0$ unconditionally for all $X_*>0$ and all $\tilde\delta^2\ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), dividing numerator and denominator of~\eqref{eq:xi_breath_def} by $(4N^2)^2\bigl(\mathbb{E}_\mu[(2+Y)e^Y]\bigr)^2$ and substituting $\lambda_F\,\mathbb{E}_\mu[Y^2/(Y+\delta_y^2)^2] = R_F\cdot\lambda_F\,\mathbb{E}_\mu[Y/(Y+\delta_y^2)] = R_F\,\mathbb{E}_\mu[Y(1+Y)e^Y] = R_F\,\mathbb{E}_\mu[(2+Y)e^Y]\,\mathbb{E}_w[Y(1+Y)/(2+Y)]$ produces~\eqref{eq:prob_master_id} without approximation.
+
+For~(b), change variables to $z := X_*(1-u)\in[0,X_*]$, so $Y = X_* - z$ and on any near-edge interval $z\in[0,\delta_0 X_*]$ (with the complementary tail $z>\delta_0 X_*$ exponentially suppressed as $\Ocal(e^{-\delta_0 X_*/2})$), $(2+Y)e^Y\tilde\rho(u)\,\dd u = C_\gamma X_*^{-\gamma} e^{X_*} (X_*+2) z^{\gamma-1}(1-\frac{z}{X_*+2})[1 + \frac{a_1 z}{X_*} + \Ocal(\frac{z^2}{X_*^2})]e^{-z}\,\dd z = C_\gamma X_*^{-\gamma}e^{X_*}(X_*+2)z^{\gamma-1}[1 + \frac{a_1-1}{X_*}z + \Ocal(\frac{z+z^2}{X_*^2})]e^{-z}\,\dd z$. Applying Watson's lemma in terms of the $\mathrm{Gamma}(\gamma,1)$ moments $\int_0^\infty z^{\gamma+m-1}e^{-z}\,\dd z = (\gamma)_m\Gamma(\gamma)$ (mean $\gamma$, variance $\gamma$, third central moment $2\gamma$) gives $\mathbb{E}_w[Z] = \gamma + \frac{\gamma(a_1-1)}{X_*} + \Ocal(X_*^{-2})$ ($Z:=X_*-Y$) and $\Var_w(Y) = \Var_w(Z) = \gamma + \frac{2\gamma(a_1-1)}{X_*} + \Ocal(X_*^{-2})$. Substituting $\mathbb{E}_w[Y] = X_* - \mathbb{E}_w[Z]$ into $\Xics = [1 + \Var_w(Z)/(\mathbb{E}_w[Y])^2]^{-1} = 1 - \frac{\gamma + 2\gamma(a_1-1)/X_*}{X_*^2(1-2\gamma/X_*)} + \Ocal(X_*^{-4})$ yields~\eqref{eq:edge_xics}. Likewise, writing $\frac{Y(1+Y)}{2+Y} = Y - 1 + \frac{2}{X_*+2-Z}$ inside~\eqref{eq:prob_master_id} gives $\Xib^{-1} = 1 + \frac{\Var_w(Z)}{(\mathbb{E}_w[Y])^2} + R_F\bigl[\frac{1}{\mathbb{E}_w[Y]} - \frac{1}{(\mathbb{E}_w[Y])^2} + \frac{\mathbb{E}_w[2/(X_*+2-Z)]}{(\mathbb{E}_w[Y])^2}\bigr]$, where every $\Ocal(X_*^{-2})$ remainder in $\mathbb{E}_w[Z]$ and $\Var_w(Z)$ is multiplied by $X_*^{-2}$ and enters only at $\Ocal(X_*^{-4})$; substituting $R_F = 1 - d_F$ and inverting through $\Ocal(X_*^{-3})$ yields~\eqref{eq:edge_xib}.
+
+For~(c), $J_{\mathrm{stat}}^{(\tilde\rho)}(0)=0$, $\lim_{X_*\to\infty}J_{\mathrm{stat}}^{(\tilde\rho)}(X_*)=+\infty$ (since $1\in\operatorname{supp}(\tilde\rho)$), and $\frac{\dd}{\dd X_*}J_{\mathrm{stat}}^{(\tilde\rho)}(X_*) = \int_0^1 u(1+3X_* u+X_*^2 u^2)e^{X_* u}\tilde\rho(u)\,\dd u > 0$ for all $X_*>0$, so $J_{\mathrm{stat}}^{(\tilde\rho)}$ is a strictly increasing homeomorphism $(0,\infty)\to(0,\infty)$. Since $\int_0^1\frac{u\tilde\rho(u)}{u+\tilde\delta^2(N)}\,\dd u\to 1$, stationarity $J_{\mathrm{stat}}^{(\tilde\rho)}(X_*(N)) = \lambda_F(N)[1+o(1)]$ establishes~\eqref{eq:species_lock_iff}. Evaluating the elementary Gaussian/Bessel integrals at $X_*=1, R_F=1$ gives~\eqref{eq:x1_closed_forms}: in particular, for $S^4_\infty$ ($\tilde\rho_4(u)=2u$, $Y=u\in[0,1]$), $\int_0^1 2u(2+u)e^u\,\dd u = 2[u^2 e^u]_0^1 = 2e$, $\int_0^1 2u^2(2+u)e^u\,\dd u = 2[(u^3-u^2+2u-2)e^u]_0^1 = 4$, and $\int_0^1 2u^2[u(2+u)+(1+u)]e^u\,\dd u = 2\int_0^1(u^4+3u^3+u^2)e^u\,\dd u = 2[(u^4-u^3+4u^2-8u+8)e^u]_0^1 = 2(4e-8)=8(e-2)$, so $\Xib(S^4_\infty;X_*{=}1) = \frac{(4)^2}{(2e)\cdot 8(e-2)} = \frac{1}{e(e-2)}$! Finally, Jensen's inequality on $-\ln$ gives $-\mathbb{E}_\mu[\ln(u+\tilde\delta^2)]\ge -\ln(\mathbb{E}_\mu[u]+\tilde\delta^2)\ge 0$ when $\mathbb{E}_\mu[u]+\tilde\delta^2\le 1$ (while $\mathbb{E}_\mu[Y e^Y]>0$), whereas $-\ln((u+\tilde\delta^2)/(1+\tilde\delta^2))\ge 0$ holds pointwise on $[0,1]$ for all $\tilde\delta^2\ge 0$.
+\end{proof}
+
+Ancillary Script~3 verifies~\eqref{eq:edge_xics}--\eqref{eq:edge_xib} at $50$-digit precision against exact Beta$(\alpha_{\mathrm{IR}},\gamma)$ integrals at $X_*=3000$ ($\le 4.13\times 10^{-13}$, including nontrivial $d_F\in\{0.25,0.50\}$ where omitting the cubic $d_F$ term degrades accuracy by $324\times$--$1563\times$) and $T^{1..4}$ Van~Hove Brillouin zones at $X_*=4000$ ($\le 4.51\times 10^{-13}$), confirms discrete Camporesi--Higuchi~\cite{CamporesiHiguchi1996} spinor convergence on round $S^{2,3,4}$ to $\le 5.91\times 10^{-5}$ at $L_{\max}=4000$, cross-checks all $10$ closed-form anchors in Table~\ref{tab:species_lock} against raw probability-measure integration to $\le 1.12\times 10^{-16}$, and maps the exact pre-image windows of $[0.349,0.72]$ across all eight continuum families (outward-rounded global envelope $X_*\in[0.4649, 4.4484]$ at $\delta_y^2=0$, and $X_*\in[0.4548, 4.4484]$, $4\lambda_F\in[2.35, 321.24]$ across $\delta_y^2\in\{0,0.005\}$; Table~\ref{tab:species_lock}).
+
+\begin{table}[tp]
+\centering
+\caption{Eight continuum spectral-density families under the double-scaling species-scale lock $\lambda_F = N\alpha_N c_F = J_{\mathrm{stat}}^{(\tilde\rho)}(X_*)$: exact $X_*=1$ and $X_*=2$ values ($\tilde\delta^2\to 0^+$), nearest-rounded boundary roots of $\Xib\in[0.349,0.72]$ at $\delta_y^2=0$ (and $\delta_y^2=0.005$), and shifted UV-reference action density $s_{\mathrm{UV}+\delta^2}/(c_F N^2)>0$ at $X_*=1$ (Theorem~\ref{thm:species_lock}; Ancillary Script~3).}
+\label{tab:species_lock}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{} l c r r c c r @{}}
+\toprule
+Continuum family $\tilde\rho(u)$ & $\gamma$ & $\Xib(1)$ & $\Xib(2)$ & $X_*$ window ($\delta_y^2{=}0$ / $0.005$) & $\lambda_F$ window ($\delta_y^2{=}0$) & $s_{\mathrm{UV}}(1)$ \\
+\midrule
+Weyl $S^2_\infty$ ($\tilde\rho=1$)                & $1$   & $0.447919$ & $0.611395$ & $[0.6335,3.1981]$ / $[0.6136,3.1772]$ & $[0.705,\,61.17]$ & $1.581977$ \\
+Weyl $S^3_\infty$ ($\tilde\rho=\tfrac{3}{2}u^{1/2}$) & $1$ & $0.488686$ & $0.641684$ & $[0.5209,2.9162]$ / $[0.5082,2.9042]$ & $[0.631,\,55.97]$ & $1.236122$ \\
+Weyl $S^4_\infty$ ($\tilde\rho=2u$)               & $1$   & $\mathbf{0.512166}$ & $0.658988$ & $[0.4650,2.7326]$ / $[0.4549,2.7232]$ & $[0.598,\,52.13]$ & $1.060405$ \\
+Brillouin torus $T^2$                             & $1$   & $0.446266$ & $0.601856$ & $[0.6315,3.4229]$ / $[0.6141,3.4058]$ & $[0.668,\,67.88]$ & $1.511763$ \\
+Brillouin torus $T^3$                             & $3/2$ & $0.446703$ & $0.596082$ & $[0.6264,3.6547]$ / $[0.6124,3.6427]$ & $[0.627,\,68.67]$ & $1.429690$ \\
+Brillouin torus $T^4$                             & $2$   & $0.447685$ & $0.594673$ & $[0.6227,3.7662]$ / $[0.6099,3.7552]$ & $[0.605,\,66.10]$ & $1.401940$ \\
+Marchenko--Pastur $q=0.5$                         & $3/2$ & $0.360333$ & $0.522219$ & $[0.9469,4.1808]$ / $[0.9227,4.1648]$ & $[0.836,\,80.31]$ & $2.012171$ \\
+Wigner / MP $q=1$                                 & $3/2$ & $0.295761$ & $0.465493$ & $[1.2802,4.4484]$ / $[1.2238,4.3792]$ & $[1.112,\,77.18]$ & $3.026557$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Continuum Gamma-Function Duality and the Four-Dimensional Pole No-Go for Decaying Kernels}
+\label{sec:gamma_pole}
+
+What if one removes the compact matrix cutoff $\Lambda_{\mathrm{UV}}$ altogether and replaces the growing matrix entire kernel $x e^{+\alpha x}$ on an unbounded $d$-dimensional Weyl spectrum $\lambda\in[0,\infty)$ ($\dd\mu(\lambda) = C_d\lambda^{d-1}\dd\lambda$) by the conventional decaying heat-type spectral-action kernel $f(x) = x e^{-\alpha x}$? Theorem~\ref{thm:gamma_pole} uncovers an exact $\Gamma$-function duality and a dimension-$4$ topological integration-by-parts obstruction tied directly to the vanishing zero-momentum Taylor moment $M_0 := \alpha f(0) = 0$.
+
+\begin{theorem}[Continuum $\Gamma$-Function Duality and $d=4$ Pole No-Go for Decaying $f(x)=x e^{-\alpha x}$]
+\label{thm:gamma_pole}
+On an unbounded $d$-dimensional Weyl continuum ($d>0$, spectral density $C_d\lambda^{d-1}\dd\lambda$ on $[0,\infty)$, $C_d>0$, $\alpha>0$):
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Negative radial slope and $d=4$ `4/0` pole no-go for $f(x)=x e^{-\alpha x}$ ($M_0=0$).} For $f(x)=x e^{-\alpha x}$ ($f(0)=0$, $f''(x)=\alpha(\alpha x-2)e^{-\alpha x}$), the bosonic radial action $S_{\mathrm{bos}}^{(-)}(s) := C_d\int_0^\infty\lambda^{d-1}f(e^{2s}\lambda^2)\,\dd\lambda = \frac{C_d}{2}\Gamma(\frac{d}{2}+1)\alpha^{-(d+2)/2}e^{-ds}$ has strictly negative radial slope $\partial_s S_{\mathrm{bos}}^{(-)}|_{s=0} = -\frac{d^2}{4}\Gamma(\frac{d}{2})C_d\alpha^{-(d+2)/2} < 0$ for all $d>0$ (precluding radial stationarity against $-\frac{c_F}{4}\Tr\ln(D^2+\delta^2)$ for any $c_F>0$). Moreover, the Higgs portal curvature moments $I_m^{(-)}(d) := \int_0^\infty 2 u^{d-1+2m}(u^2-2)e^{-u^2}\dd u$ ($m=0,1,2$) evaluate to
+  \begin{equation}
+    I_0^{(-)}(d) = \frac{d-4}{2}\Gamma\!\left(\frac{d}{2}\right),\quad
+    I_1^{(-)}(d) = \frac{d(d-2)}{4}\Gamma\!\left(\frac{d}{2}\right),\quad
+    I_2^{(-)}(d) = \frac{d^2(d+2)}{8}\Gamma\!\left(\frac{d}{2}\right),
+    \label{eq:decaying_moments}
+  \end{equation}
+  giving a non-stationary moment ratio (the negative slope excludes a radial stationary point in this model)
+  \begin{equation}
+    \Xics^{(-)}(d) := \frac{\bigl(I_1^{(-)}(d)\bigr)^2}{I_0^{(-)}(d)\,I_2^{(-)}(d)} = \frac{(d-2)^2}{(d-4)(d+2)},
+    \label{eq:decaying_xics}
+  \end{equation}
+  which is negative for $d\in(0,4)\setminus\{2\}$ ($0$ at $d=2$) and hits an exact \emph{pole ($4/0$) at $d=4$} because in four dimensions ($\lambda^3\,\dd\lambda = \frac{1}{2}x\,\dd x$) integration by parts forces $\langle\Ocal_2\rangle \propto \int_0^\infty x f''(x)\,\dd x = [x f'(x)-f(x)]_0^\infty = f(0) = 0$ while $I_1^{(-)}(4) = 2\Gamma(2) = 2\neq 0$.
+  \item \textbf{Cure by Paper~XIX's shifted kernel $f_1(x)=\frac{1}{\alpha}(1+\alpha x)e^{-\alpha x}$ ($M_0=1$).} Restoring $M_0 := \alpha f_1(0) = 1$ via $f_1(x)=\frac{1}{\alpha}(1+\alpha x)e^{-\alpha x}$ ($f_1''(x)=\alpha(\alpha x-1)e^{-\alpha x}$) shifts the moments to $I_0^{(f_1)}(d)=\frac{d-2}{2}\Gamma(\frac{d}{2})$, $I_1^{(f_1)}(d)=\frac{d^2}{4}\Gamma(\frac{d}{2})$, $I_2^{(f_1)}(d)=\frac{d(d+2)^2}{8}\Gamma(\frac{d}{2})$, moving the pole down to $d=2$ ($8/0$) and rendering $d>2$ positive and nonsingular with
+  \begin{equation}
+    \Xics^{(f_1)}(d) = \frac{d^3}{(d-2)(d+2)^2}\qquad\Bigl(\Xics^{(f_1)}(4) = \frac{8}{9}\approx 0.888889\Bigr).
+    \label{eq:f1_xics}
+  \end{equation}
+  Add a finite term $c_p e^{ps}$, $p>0$, independent of the uniform shift $\varepsilon=\|\phi\|^2$. Choose $c_p$ for stationarity in $s$ at the origin. For $d>2$ write
+  \[
+  S=C_d\int_0^\infty\lambda^{d-1}\alpha f_1(e^{2s}\lambda^2+\varepsilon/\alpha)\,\dd\lambda+c_p e^{ps}.
+  \]
+  The breathing ratio at the origin is
+  \begin{equation}
+    \begin{aligned}
+      \Xib^{(f_1,p)}(d)&:=\frac{S_{s\varepsilon}^2}{S_{\varepsilon\varepsilon} S_{ss}}
+      = \frac{d^3}{(d-2)(d+2)(d+p)},\\
+      \Xib^{(f_1,p)}(4)&=\frac{16}{3(4+p)}.
+    \end{aligned}
+    \label{eq:f1_p4_xib}
+  \end{equation}
+  For $p=2,3,4,6,8$ this gives $0.8889,0.7619,0.6667,0.5333,0.4444$, respectively. The interval $[0.349,0.72]$ corresponds to $16/(3\cdot0.72)-4\le p\le16/(3\cdot0.349)-4$, approximately $[3.41,11.28]$. Since $D\mapsto e^s D$ scales a finite $\Tr D^4$ by $e^{4s}$, $p=4$ models a regularized quartic term and yields $2/3$. The unregularized trace diverges here.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Using $\int_0^\infty 2 u^{2a-1}e^{-u^2}\dd u = \Gamma(a)$ ($a>0$), $I_m^{(-)}(d) = \Gamma(\frac{d}{2}+m+1) - 2\Gamma(\frac{d}{2}+m) = (\frac{d}{2}+m-2)\Gamma(\frac{d}{2}+m)$ immediately gives~\eqref{eq:decaying_moments}--\eqref{eq:decaying_xics}, and $I_m^{(f_1)}(d) = \Gamma(\frac{d}{2}+m+1) - \Gamma(\frac{d}{2}+m) = (\frac{d}{2}+m-1)\Gamma(\frac{d}{2}+m)$ gives~\eqref{eq:f1_xics}.
+After absorbing $C_d\alpha^{-d/2}$ into the overall normalization, the change of variable $u=e^s\sqrt{\alpha}\lambda$ gives $S=e^{-ds}A(\varepsilon)+c_p e^{ps}$ with $A(\varepsilon)=\Gamma(d/2)(1+d/2+\varepsilon)e^{-\varepsilon}/2$. Hence $pc_p=dA(0)$. At the origin, writing $G=\Gamma(d/2)$,
+\[
+ S_{ss}=d(d+p)A(0)=\frac{d(d+2)(d+p)}{4}G,\quad
+ S_{\varepsilon\varepsilon}=\frac{d-2}{4}G,\quad
+ S_{s\varepsilon}=\frac{d^2}{4}G.
+\]
+The quotient $(d^2/4)^2/[(d-2)/4\cdot d(d+2)(d+p)/4]$ gives~\eqref{eq:f1_p4_xib}.
+\end{proof}
+
+\subsection{Multi-Sheet Sum-Rule Compensation and Tilted-Centroid Locking}
+\label{sec:o2_sum_rule}
+
+Finally, why did Section~\ref{sec:large_n_cascade} find $\Xib$ nearly identical across single-sheet, equal-split, and tapered dome crystals at the same $N$, and so close to $S^2_N$, even though four-dimensional $O(2)$ crystals have higher spectral dimension ($d_s^{\mathrm{var,noz}}>3.3$) and significantly larger UV edge $X_{\max}$? Proposition~\ref{prop:o2_sum_rule} isolates the exact radial-stationarity sum-rule compensation mechanism.
+
+\begin{proposition}[Four-Dimensional Multi-Sheet $O(2)$ Sum-Rule Compensation and Tilted-Centroid Lock]
+\label{prop:o2_sum_rule}
+Across $29$ conserved-charge $O(2)$ stationary configurations ($\|\nabla_{O(2)}S_{\mathrm{pure}}\|_\infty \le 1.17\times 10^{-13}$) spanning $N\in\{7,8,12,16,20,24,28,32,40\}$ and sheet counts $m\in\{1,2,3\}$ at baseline $(\alpha,c_F,\delta^2)=(1,0.25,0.005)$---comprising unpinched $\mathbb{Z}_2$-even $m=1$ ($\ker D_K=4$, $N=7..32$), opposite-chirality $m=2$ ($\ker D_K=8$, $N=12..40$), equal-split parallel $m=2$ ($\ker D_K=8$, $N=12..40$), near-equal parallel $m=3$ ($\ker D_K=12$, $[8,8,8]$, $[11,10,11]$, $[13,14,13]$ at $N=24,32,40$), and lower-action asymmetric parallel $m=3$ domes ($\ker D_K=12$, $[6,12,6]$, $[7,14,7]$, $[8,16,8]$, $[11,18,11]$ at $N=24,28,32,40$, beating equal-split $m=2$ by $-0.1478\to -0.6899$; Ancillary Script~3; Table~\ref{tab:gamma_and_o2}(b)):
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Branchwise convergence toward $\Xib[S^2_N]$ and shrinking multi-branch spread.} Along the canonical eight-size trajectory $N\in\{7,8,12,16,20,28,32,40\}$ ($m=1$ $\ker=4$ for $N\le 32$ switching to opposite $m=2$ $\ker=8$ at $N=40$, as well as when augmented by the separately deposited $N=24$ unpinched $m=1$ record at $+0.002416$), $\Xib[O(2)_N]-\Xib[S^2_N]$ decreases strictly monotonically across successive tested sizes from $+0.005807$ ($N=8$) to $+0.001345$ ($N=40$), and decreases strictly monotonically across tested sizes $N\in\{12,16,20,24,28,32,40\}$ along opposite $m=2$ from $+0.003514$ ($N=12$) to $+0.001345$ ($N=40$). Simultaneously, the total spread across all five $m\in\{1,2,3\}$ branches shrinks monotonically over $N=24,32,40$ ($2.522\times 10^{-3}\to 1.646\times 10^{-3}\to 8.427\times 10^{-4}$, with $\ker=4$ and opposite $\ker=8$ differing by only $4.81\times 10^{-6}$ at $N=32$). By contrast, equal-split parallel $m=2$ exhibits a non-monotone gap ($+0.000978$ at $N=12$, peaking at $+0.002128$ at $N=24$, then falling to $+0.001296$ at $N=40$) and near-equal parallel $m=3$ increases slightly ($+0.000205\to +0.000312\to +0.000503$ over $N=24,32,40$).
+  \item \textbf{Boundary-layer sum-rule compensation and $<1\%$ tilted-centroid lock.} Because every $O(2)$ branch at fixed $(N,\alpha,c_F,\delta^2)$ satisfies the identical radial-stationarity sum rule $\frac{1}{4N^2}\sum_p y_p(1+y_p)e^{y_p} = N\alpha c_F\cdot\frac{1}{4N^2}\sum_p \frac{y_p}{y_p+\delta_y^2}\approx N\alpha c_F(1-\frac{\ker D_K}{4N^2})$, the softer four-dimensional upper spectral edge ($\gamma_{\mathrm{eff}}\approx 1.12$--$1.46 > 1$) forces $X_{\max}[O(2)_N]$ to exceed $X_{\max}[S^2_N]$ by $+2.12\%$ ($N=7$) up to $+4.87\%$ ($[8,16,8]$ at $N=32$) and $+5.36\%$ ($[8,8,8]$ at $N=24$), widening the boundary layer $\Delta_{\mathrm{BL}} = X_{\max}-\mu_Y$ by a compensating amount so that the tilted centroid $\mu_Y = \mathbb{E}_w[Y]$ remains locked to $\mu_Y[S^2_N]$ within relative difference $\le 0.882\%$ ($8.82\times 10^{-3}$) across all branches for $N\le 28$ and within $\le 0.971\%$ ($9.71\times 10^{-3}$) across all $29$ configurations up to $N=40$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Certified directly by the self-contained conserved-charge $O(2)$ engine and $50$-digit/fp64 verification gates in Ancillary Script~3.
+\end{proof}
+
+\begin{table}[tp]
+\centering
+\caption{(a) Unbounded Weyl continuum $\Gamma$-function duality comparing decaying $f(x)=x e^{-\alpha x}$ ($M_0=0$) against Paper~XIX shifted $f_1(x)=\frac{1}{\alpha}(1+\alpha x)e^{-\alpha x}$ ($M_0=1$) across $d\in\{1,2,3,4,6,8,12\}$ (Theorem~\ref{thm:gamma_pole}); (b) four-dimensional multi-sheet $O(2)$ sum-rule compensation and tilted-centroid locking against $S^2_N$ at $(\alpha,c_F,\delta^2)=(1,0.25,0.005)$ (Proposition~\ref{prop:o2_sum_rule}; Ancillary Script~3).}
+\label{tab:gamma_and_o2}
+\scriptsize\linespread{0.93}\selectfont
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{0.90}
+\begin{tabular}{@{} l c r r r r l @{}}
+\toprule
+\multicolumn{7}{@{}l}{\emph{(a) Unbounded Weyl $\Gamma$-duality: decaying $f(x)=x e^{-\alpha x}$ ($M_0=0$) vs.\ shifted $f_1(x)=\frac{1}{\alpha}(1+\alpha x)e^{-\alpha x}$ ($M_0=1$)}} \\
+Dim.\ $d$ & $I_0^{(-)}/\Gamma(\tfrac{d}{2})$ & $I_1^{(-)}/\Gamma(\tfrac{d}{2})$ & $\Xics^{(-)}(d)$ (exact) & $\Xics^{(f_1)}(d)$ (exact) & $\Xib^{(f_1,p=4)}(d)$ (exact) & $f(x)$ status at $d$ \\
+\midrule
+$d=1$  & $-3/2$ & $-1/4$ & $-1/9$ ($-0.111111$)   & $-1/9$ ($-0.111111$)   & $-1/15$ ($-0.066667$)  & Negative $\langle\Ocal_2\rangle < 0$ \\
+$d=2$  & $-1$   & $0$    & $0/1$ ($0.000000$)     & Pole ($8/0$)           & Pole ($8/0$)           & Zero num., $\langle\Ocal_2\rangle < 0$ \\
+$d=3$  & $-1/2$ & $+3/4$ & $-1/5$ ($-0.200000$)   & $27/25$ ($1.080000$)   & $27/35$ ($0.771429$)   & Negative $\langle\Ocal_2\rangle < 0$ \\
+$d=4$  & $\mathbf{0}$ & $\mathbf{+2}$ & \emph{Pole} ($\mathbf{4/0}$) & $\mathbf{8/9}$ ($0.888889$) & $\mathbf{2/3}$ ($\mathbf{0.666667}$) & \emph{No-Go:} $\langle\Ocal_2\rangle\propto M_0{=}0$ \\
+$d=6$  & $+1$   & $+6$   & $1/1$ ($1.000000$)     & $27/32$ ($0.843750$)   & $27/40$ ($0.675000$)   & Degenerate $\Xics^{(-)}=1$ \\
+$d=8$  & $+2$   & $+12$  & $9/10$ ($0.900000$)    & $64/75$ ($0.853333$)   & $32/45$ ($0.711111$)   & No $c_F>0$ stationarity \\
+$d=12$ & $+4$   & $+30$  & $25/28$ ($0.892857$)   & $216/245$ ($0.881633$) & $27/35$ ($0.771429$)   & No $c_F>0$ stationarity \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{} l c r r c r r @{}}
+\toprule
+\multicolumn{7}{@{}l}{\emph{(b) Four-dimensional multi-sheet $O(2)$ sum-rule compensation vs.\ $S^2_N$ ($N=7..40$, $29$ states across $m\in\{1,2,3\}$)}} \\
+$O(2)$ branch ($N$) & $\ker D_K$ & $X_{\max}[O(2)]$ & $\Delta X_{\max}/X_{\max}^{S^2}$ & $\mu_Y[O(2)]$ / $\mu_Y[S^2]$ & $|\Delta\mu_Y|/\mu_Y^{S^2}$ & $\Xib[O(2)]$ ($\Delta\Xi_{S^2}$) \\
+\midrule
+$m{=}1$ $[7]$ ($N{=}7$)           & $4$  & $1.009405$ & $+2.12\%$ & $0.604030$ / $0.606224$ & $0.362\%$ & $0.450008$ ($+0.005598$) \\
+$m{=}1$ $[8]$ ($N{=}8$, peak)     & $4$  & $1.078511$ & $+2.46\%$ & $0.649716$ / $0.652554$ & $0.435\%$ & $0.465644$ ($+0.005807$) \\
+$m{=}1$ $[12]$ / par.\ $[6,6]$    & $4/8$& $1.301859$ & $+3.47\%$ & $0.799412$ / $0.804337$ & $0.612\%$ & $0.507986$ / $0.503966$ \\
+$m{=}1$ $[20]$ / opp.\ $[10,10]$  & $4/8$& $1.599138$ & $+3.93\%$ & $1.012699$ / $1.020579$ & $0.772\%$ & $0.554193$ / $0.554171$ \\
+3-dome $[6,12,6]$ ($N{=}24$)      & $12$ & $1.721886$ & $+4.72\%$ & $1.096676$ / $1.104595$ & $0.717\%$ & $0.568245$ ($+0.001181$) \\
+3-dome $[7,14,7]$ ($N{=}28$)      & $12$ & $1.818882$ & $+4.80\%$ & $1.169160$ / $1.178395$ & $0.784\%$ & $0.581189$ ($+0.001214$) \\
+$m{=}1$ $[32]$ / opp.\ $[16,16]$  & $4/8$& $1.901873$ & $+4.71\%$ & $1.232802$ / $1.244343$ & $0.927\%$ & $0.592760$ / $0.592765$ \\
+3-dome $[8,16,8]$ ($N{=}32$)      & $12$ & $1.904738$ & $+4.87\%$ & $1.233897$ / $1.244343$ & $0.840\%$ & $0.591945$ ($+0.001138$) \\
+Opp.\ $m{=}2$ $[20,20]$ ($N{=}40$)& $8$  & $2.044983$ & $+4.65\%$ & $1.345462$ / $1.358646$ & $0.970\%$ & $0.609552$ ($+0.001345$) \\
+3-dome $[11,18,11]$ ($N{=}40$)    & $12$ & $2.048880$ & $+4.85\%$ & $1.346365$ / $1.358646$ & $0.904\%$ & $0.608940$ ($+0.000733$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{Discussion, Synthesis Scorecard, Limitations, and Open Frontiers}
+\label{sec:discussion}
+
+Table~\ref{tab:scorecard} summarizes the evidence for each question in Section~\ref{sec:open_questions}.
+
+\begin{table}[tp]
+\centering
+\caption{Paper~XXV (Part~III, Preprint~5) synthesis scorecard separating proven analytic theorems, full-$4N^2$ certified numerical propositions, $(3N-1)$-subspace $O(2)$ propositions, and open frontiers.}
+\label{tab:scorecard}
+\footnotesize\linespread{0.86}\selectfont
+\setlength{\tabcolsep}{2.0pt}
+\renewcommand{\arraystretch}{0.80}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{1.75cm} >{\raggedright\arraybackslash}p{6.45cm} >{\raggedright\arraybackslash}p{4.55cm} @{}}
+\toprule
+Result & Reference & Proven or certified content & Explicit scope boundary \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(1) Proven analytic theorems}} \\
+Transverse DK \& Ward & Thm.~\ref{thm:transverse_dk} & $\{D_0,V_\nu\}\neq 0$ norm; $O(2k{-}4)$ decoupling; $4N^2$-reduced $H_\perp=H_{\mathrm{I}}+H_{\mathrm{II}}$ ($H_{\mathrm{II}}\succeq 0$); Ward $\dim\ker H_\perp\ge 1+\mathrm{rank}\,G^{(4)}$ & Perturbative $\eta_\nu=0$ opening from $4$-matrix submanifold ($k\ge 3$) \\
+Action ranking & Thm.~\ref{thm:two_pillar} & Positive embeddings favor $k=2$ by spinor multiplicity $16$. Convex bounds give $I_6/I_2\ge12.78$ at baseline. & $N=2..5$, $L_0=1$ for the bound. $I_6<I_2$ at $N=364$, $L_0=1$. \\
+$U(1)_{\mathrm{axial}}$ $4N^2$ \& orbits & Thm.~\ref{thm:charge_sector} & $2N$ $\hat C$-blocks; $\mathbb{R}^{4N^2}=V_0\oplus\bigoplus_{q=1}^N V_q$ ($O(N^3)$ mem., $\Theta(N^6)$ GEMM); $\dim\Ocal = N^2{+}8$ (irred.), $N^2{+}7{-}m$ (round), $N^2{+}9{-}m$ (buckled) & Exact on $O(2)$-equivariant backgrounds $h(\theta)\in\mathcal{M}_{O(2)}$ \\
+Grouped $S^2_N$ EM law & Thm.~\ref{thm:em_s2} & $u_n=n^2$, $\sum m_n=4N^2$; all-orders EM; 6 integrals; Lambert-$W$ $X_{\max}$; $\Xics,\Xib\to 1$ incl.\ $+\delta_y^4(L_\delta^2{-}L_\delta{+}2)/X_{\max}^3$ & Fixed bare $(\alpha,c_F,\delta^2)$; $S^2_{N\ge 5}$ saddles; $[0.349,0.72]$ on $4\le N\le 240$ \\
+Master identity & Thm.~\ref{thm:species_lock} & $\lambda_F\to\lambda_0\iff X_*\to X_0$. On $S^4_\infty$, $X_*=1$ gives $\Xib=0.512166$. & Chosen $\lambda_0\in[0.598,52.13]$ (rounded), vanishing regulator \\
+$\Gamma$-duality \& $d{=}4$ pole & Thm.~\ref{thm:gamma_pole} & $f(x)=x e^{-\alpha x}$ ($M_0{=}0$): slope $<0$, $\Xics^{(-)}=\tfrac{(d-2)^2}{(d-4)(d+2)}$ ($4/0$ pole at $d{=}4$); $f_1$ ($M_0{=}1$): $\Xics=8/9$, $\Xib^{(f_1,p=4)}=2/3$ & Unbounded Weyl $[0,\infty)$; $2/3$ uses $\varepsilon$-indep.\ $c_4 e^{4s}$ counterterm \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(2) Full-$4N^2$ ambient certified numerical propositions}} \\
+$\mathrm{Cl}_{2k}$ \& $S^{4,6}$ collapse & Prop.~\ref{prop:snorm_nogo}, Tabs.~\ref{tab:transverse_hessian}--\ref{tab:cl12_sweep} & $S_{\mathrm{norm}}^{(k)}$ tachyonic on $S^2_{5..8}$ \& $N{=}5..10$ crystals ($\delta^2{=}0.005$); 24-cell $N{=}2..5$; $S^{4,6}$ collapse vs.\ $(S^2)^m$; $15.74\times$--$16.00\times$ best-of-seed & Unconstrained $\mathrm{Cl}_{12}$ sweep covers $N\le 5$ (seeded manifolds to $N=8$) \\
+31 $4N^2$ crystals ($N\le 36$) & Prop.~\ref{prop:full_4n2}, Tab.~\ref{tab:full_4n2_31} & $27$ strict $4N^2$ quotient minima ($\lambda_{\min}^+\ge 0.07570$, to $[9,17,10]$ $5184^2$) \& $4$ $q\in\{1,2\}$ saddles ($\ker{=}4$ $N{=}18,20$; $10{+}10$ $N{=}20$); $1{\to}2$ at $12$, $2{\to}3$ at $22$ & Fixed bare couplings ($\lambda_F=N/4$), $12\le N\le36$ \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(3) $(3N-1)$-parameter $O(2)$-subspace tested-partition propositions}} \\
+5-stage domes ($N\le 112$) & Prop.~\ref{prop:large_n_cascade}, Tab.~\ref{tab:large_n_cascades} & $\ker{=}4$ coex.\ $N{=}32..34$; eq.\ $m{=}2$ min to $88$, $m{=}3$ wins $76{\to}78$; 5-stage dome $m^*{=}1{\to}5$ ($d_s^{\mathrm{var,noz}}{=}3.3605$, $3.4008$ on $m{=}6$); spinodal $23..24$ vs.\ coex.\ $9{\to}18$ & Fixed bare couplings ($\lambda_F=N/4$), tested $O(2)$ partitions \\
+Multi-sheet sum rule & Prop.~\ref{prop:o2_sum_rule}, Tab.~\ref{tab:gamma_and_o2} & $29$ $O(2)$ states ($N{=}7..40, m{=}1..3$): canonical \& opp.\ $m{=}2$ gap monotone; 5-branch spread $2.52\mathrm{e}{-3}\to 8.43\mathrm{e}{-4}$; $\mu_Y$ locked $\le 0.971\%$ & Eq.\ par.\ $m{=}2$ non-monotone; eq.\ par.\ $m{=}3$ slightly rising ($N=24\to 40$) \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(4) Open frontiers for Papers~XXVI--XXVII}} \\
+Large-$N$ $4N^2$ domes & Sec.~\ref{sec:large_n_crystals} & Full-$4N^2$ domes certified to $N=36$ ($m=3,4$) & Certify $q\ge 1$ stability of $m^*=4,5$ domes ($N>36$) \\
+Dynamical $\lambda_F=\Ocal(1)$ & Sec.~\ref{sec:continuum_xi} & Kinematics $\lambda_F\to\lambda_0\iff X_*\to X_0$ proved & Derive $\alpha_N\propto (N c_F)^{-1}$ from 1-loop / HMC RG \\
+Lorentzian \& $F_{\mu\nu}^2 + D_F$ & Secs.~\ref{sec:dim_selection}, \ref{sec:continuum_xi} & Euclidean $\mathrm{Cl}_4$ sector, domes, bosonic $\Xib$ & Real-time Krein \& coupled $F_{\mu\nu}^2 + 96$-dim $D_F$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Reference dependence.} At $L_0=1$ and $N=2,\ldots,5$, convex bounds rank the $k=2$ total action below $k=6$ even after independent optimization. The $16$-fold spinor multiplicity favors $k=2$ on positive embedded configurations but reverses the comparison for negative actions. At $N=364$ the negative sphere trial forces $I_6<I_2$. No cross-sector ensemble is specified.
+  \item \emph{How four-dimensional matrix crystals stabilize and grow at large $N$.} Single-sheet $\ker D_K=4$ crystals succumb to azimuthal $q=2$ quadrupole buckling in full $\mathbb{R}^{4N^2}$ at $N=18$ (before their $O(2)$ spinodal at $N=23$), and equal-split $10{+}10$ two-sheet stacks buckle at $N=20$, yet two-sided inter-brane chiral repulsion stabilizes unbuckled round-$S^2$ domes all the way through $N=36$ ($[9,17,10]$, $5184\times 5184$ full-$4N^2$ quotient minimum, Theorem~\ref{thm:charge_sector} and Proposition~\ref{prop:full_4n2}). At $\lambda_F=N/4$, across tested $O(2)$ partitions up to $N=112$, cross-sectional area matching $n(x_4)\propto R^2-x_4^2$ drives a five-stage tapered 4D-ball dome cascade $m^*=1\to 5$ whose zero-mode-excluded variance spectral dimension reaches $d_s^{\mathrm{var,noz}}=3.3605$ ($3.4008$ on $m=6$; Proposition~\ref{prop:large_n_cascade}).
+  \item \emph{How $\Xig$ behaves as $N\to\infty$ and in the continuum.} Holding bare $(\alpha,c_F,\delta^2)$ fixed sends $X_{\max}(N)\sim W_0(\alpha c_F N)\to\infty$ and $\Xib\to 1$, exiting $[0.349,0.72]$ at $N=241$ on $S^2_N$ (Theorem~\ref{thm:em_s2}). Species locking uses scaling redundancy to fix a limiting master-action parameter point by choice of schedule. With vanishing regulator and sharp $S^4_\infty$ density, $\Xib\in[0.349,0.72]$ requires choosing $\lambda_0$ in the rounded interval $[0.598,52.13]$. The choice $X_*=1$ gives $0.512166$. On unbounded Weyl space, the bare moment ratio has a non-stationary pole. With the shifted kernel the stabilized value depends on $p$ as in~\eqref{eq:f1_p4_xib}.
+\end{enumerate}
+
+\paragraph{Scope and limitations.}
+(1)~In Section~\ref{sec:dim_selection}, the unconstrained $24$-cell L-BFGS-B sweep covers $N\in\{2,3,4,5\}\times k\in\{1,\dots,6\}$ (with seeded manifolds tested up to $N=8$), and the optimization-free convex lower-bound certificate $E_{\mathrm{norm}}(S^2_N)<\min(L_N(N),\frac{4}{3}L_1(N))$ of Theorem~\ref{thm:two_pillar}(a) is evaluated at $N\in\{2,3,4,5\}$ with $\Lambda_{\mathrm{ref}}^2=1$ (for large $N$, $L_1(N)$ under shifted $\Lambda_{\mathrm{ref}}^2=\Lambda_{\mathrm{UV}}^2+\delta^2$ depends on the sector scale $\Lambda_{\mathrm{UV}}^2$, and Theorem~\ref{thm:two_pillar}(c)'s $2^k e/(e-1)$ limit compares the common embedded $S^2_N$ trajectory across $k$ rather than independently globally optimized higher-$k$ minima). Furthermore, as proved in Theorem~\ref{thm:two_pillar}(b), the adaptive UV envelope $L_{\mathrm{UV}}(D_K)=\lambda_{\max}^2(D_K)+\delta^2$ is strictly a post-variational positivity diagnostic; any variational or HMC formulation at $N\ge 125$ must use a \emph{frozen} reference scale $\Lambda_{\mathrm{ref}}^2=L_0$ so that gradients and Hessians remain undistorted.
+(2)~In Section~\ref{sec:large_n_crystals}, full-$4N^2$ Frobenius Hessians are certified here for $31$ crystals across $12\le N\le 36$ ($5184\times 5184$). All phase-diagram entries for $36 < N \le 112$ (as well as $N=11$ and non-Table~\ref{tab:full_4n2_31} competitors at $N\le 36$) establish stationarity in $\mathbb{R}^{4N^2}$ via Palais symmetric criticality and local minimality $(0,3,3N-4)$ \emph{within the $(3N-1)$-parameter $O(2)$ subspace across tested partition families}, leaving azimuthal $q\ge 1$ transverse stability of $m^*=4,5$ domes at $N>36$ and exhaustive search over all integer compositions of $N$ open. Moreover, $d_s^{\mathrm{peak,inc}}=2.8518$ and $d_s^{\mathrm{var,noz}}=3.3605$ ($3.4008$ on $m=6$) at $N=112$ remain finite-$N$ heat-trace peak estimators rather than a proved $d_s\to 4$ continuum limit.
+(3)~In Section~\ref{sec:continuum_xi}, Theorem~\ref{thm:species_lock} proves the \emph{kinematic equivalence} $\lambda_F(N)\to\lambda_0\iff X_*(N)\to X_0$, rather than deriving the running coupling law $\alpha_N\propto (N c_F)^{-1}$ dynamically from a renormalization-group flow; in Theorem~\ref{thm:gamma_pole}(b), the continuum value $\Xib^{(f_1,p=4)}(4)=2/3$ assumes a finite homogeneous $\varepsilon$-independent radial counterterm $c_4 e^{4s}$ (because unregularized $\Tr D^4$ diverges on unbounded Weyl space $[0,\infty)$); and in Proposition~\ref{prop:o2_sum_rule}, while canonical and opposite-$m=2$ gaps and the $5$-branch spread shrink monotonically, equal-split parallel $m=2$ is non-monotone and near-equal parallel $m=3$ increases slightly over $N=24..40$.
+
+\paragraph{Open frontiers for Papers~XXVI--XXVII.}
+Three concrete problems define the next preprints of Part~III:
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Full-$4N^2$ azimuthal certification of $N>36$ domes and HMC thermodynamics of multi-sheet transitions.} Extend the $O(N^3)$-memory $U(1)_{\mathrm{axial}}$ charge-sector eigensolver (using iterative Lanczos extremal-eigenvalue screening on $H_{c,q}$ for $q=1,2,3$) to certify $m^*=4,5$ parabolic domes at $N=48..112$ in full $\mathbb{R}^{4N^2}$ and sample the $N=12$ ($1\to 2$) and $N=22$ ($2\to 3$) transitions via Euclidean HMC.
+  \item \emph{Dynamical renormalization-group origin of the species-scale lock $\lambda_F = \Ocal(1)$.} Derive the species scaling $\alpha_N \sim \lambda_0/(N c_F\Lambda_{\mathrm{UV}}^2)$ from integrating out UV matrix shells $N+\Delta N\to N$ (connecting the finite-$N$ growing stabilizer $x e^{+\alpha x}$ on compact spectra to Paper~XIX's continuum shifted kernel $f_1(x)=\frac{1}{\alpha}(1+\alpha x)e^{-\alpha x}$).
+  \item \emph{Real-time Lorentzian Krein dynamics and nonlinear non-Abelian $F_{\mu\nu}^2 + D_F$ unification.} Lift the dynamically selected $k=2$ tapered dome geometry to Paper~XXI's Lorentzian Krein triple~\cite{Barrett2007,vandenDungen2016,Ou2026XXI} and couple it to Paper~XXIV's $J_M$-symmetrized internal gauge fluctuations $V_{\mathrm{ad}}(A)$ together with the $96$-dimensional KO-dimension-$6$ Pati--Salam operator $D_F$~\cite{ChamseddineConnesVanSuijlekom2013,Ou2026XVII,Ou2026XVIII,Ou2026XXIV} to extract emergent $\Tr(F_{\mu\nu}F^{\mu\nu})$ Yang--Mills stiffness and continuum kinetic normalization $R_Z$.
+\end{enumerate}
+
+\paragraph{Ancillary reproducibility.}
+Three self-contained deterministic Python~3 verification scripts (zero PyTorch, no GPU, no network access; Scripts~1 and~2 require only NumPy and SciPy, and Script~3 additionally uses \texttt{mpmath} for $35$/$50$/$80$-digit arbitrary-precision verification) accompany this manuscript in \texttt{anc/}. Every check is an explicit \texttt{\_check} runtime guard active under \texttt{python3 -O}, single-threaded BLAS environment variables are pinned prior to NumPy/SciPy import, and each script writes a timing-free pure 7-bit ASCII, LF-terminated JSON summary beside itself. Run from the manuscript directory with \texttt{PYTHONHASHSEED=0 python3 -O -B -W error} followed by the script path; SHA-256 digests of all seven files in \texttt{anc/} are recorded in \texttt{anc/SHA256SUMS.txt}:
+\begin{itemize}\raggedright
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \path{anc/verify_two_pillar_dimension_selection_cl12.py} verifies Section~\ref{sec:dim_selection}: $\mathrm{Cl}_{2k}$ ($k=1..6$) monomial chiral blocks and $15$-pair $2^{k-m}$ embedding invariance, Theorem~\ref{thm:transverse_dk}, Proposition~\ref{prop:snorm_nogo}, and Theorem~\ref{thm:two_pillar} ($17{,}890$ runtime checks, including $24$ negative controls).
+  \item \path{anc/verify_large_n_crystal_cascade_and_4n2_stability.py} verifies Section~\ref{sec:large_n_crystals}: Theorem~\ref{thm:charge_sector}, Proposition~\ref{prop:full_4n2} ($31$ full-$4N^2$ certifications up to $5184\times 5184$), and Proposition~\ref{prop:large_n_cascade} through $N=112$ ($304{,}503$ runtime checks, including $34$ payload-mutation negative controls).
+  \item \path{anc/verify_continuum_xi_asymptotics_and_species_lock.py} checks the fixed-$\lambda_F$ stacks and verifies Section~\ref{sec:continuum_xi}: Theorems~\ref{thm:em_s2}, \ref{thm:species_lock}, and~\ref{thm:gamma_pole}, and Proposition~\ref{prop:o2_sum_rule} ($3{,}631$ runtime checks).
+\end{itemize}
+
+\paragraph{Disclosure.}
+Generative AI disclosure. The author used language models from OpenAI (Generative Pre-trained Transformer), Anthropic (Claude) and Google (Gemini) to assist with mathematical derivations, symbolic and numerical verification scripting, literature cross-checking, manuscript preparation, translation and language editing. The ancillary material provides deterministic symbolic checks and numerical evaluations of the reported identities and benchmarks. The author assumes full responsibility for the entire content, accuracy and integrity of the manuscript. Generative AI tools are not listed as authors.
+
+\begin{thebibliography}{99}
+\footnotesize\linespread{0.88}\selectfont\raggedright
+\setlength{\itemsep}{0.4pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{AlexanianBalachandranImmirziYdri2002} G.~Alexanian, A.~P.~Balachandran, G.~Immirzi, and B.~Ydri, \emph{Fuzzy $\mathbb{CP}^2$}, J.\ Geom.\ Phys.\ \textbf{42} (2002) 28--53, \href{https://arxiv.org/abs/hep-th/0103023}{hep-th/0103023}.
+\bibitem{AmbjornJurkiewiczLoll2005} J.~Ambj\o rn, J.~Jurkiewicz, and R.~Loll, \emph{The spectral dimension of the universe is scale dependent}, Phys.\ Rev.\ Lett.\ \textbf{95} (2005) 171301, \href{https://arxiv.org/abs/hep-th/0505113}{hep-th/0505113}.
+\bibitem{Barrett2007} J.~W.~Barrett, \emph{A Lorentzian version of the non-commutative geometry of the standard model of particle physics}, J.\ Math.\ Phys.\ \textbf{48} (2007) 012303, \href{https://arxiv.org/abs/hep-th/0608221}{hep-th/0608221}.
+\bibitem{Barrett2015} J.~W.~Barrett, \emph{Matrix geometries and fuzzy spaces as finite spectral triples}, J.\ Math.\ Phys.\ \textbf{56} (2015) 082301, \href{https://arxiv.org/abs/1502.05383}{arXiv:1502.05383}.
+\bibitem{Bhatia1997} R.~Bhatia, \emph{Matrix Analysis}, Graduate Texts in Mathematics \textbf{169}, Springer, New York (1997).
+\bibitem{CamporesiHiguchi1996} R.~Camporesi and A.~Higuchi, \emph{On the eigenfunctions of the Dirac operator on spheres and real hyperbolic spaces}, J.\ Geom.\ Phys.\ \textbf{20} (1996) 1--18, \href{https://arxiv.org/abs/gr-qc/9505009}{gr-qc/9505009}.
+\bibitem{CastelinoLeeTaylor1998} J.~Castelino, S.~Lee, and W.~Taylor, \emph{Longitudinal 5-branes as 4-spheres in Matrix theory}, Nucl.\ Phys.\ B \textbf{526} (1998) 334--350, \href{https://arxiv.org/abs/hep-th/9712105}{hep-th/9712105}.
+\bibitem{ChamseddineConnes1997} A.~H.~Chamseddine and A.~Connes, \emph{The spectral action principle}, Commun.\ Math.\ Phys.\ \textbf{186} (1997) 731--750, \href{https://arxiv.org/abs/hep-th/9606001}{hep-th/9606001}.
+\bibitem{ChamseddineConnesMarcolli2007} A.~H.~Chamseddine, A.~Connes, and M.~Marcolli, \emph{Gravity and the standard model with neutrino mixing}, Adv.\ Theor.\ Math.\ Phys.\ \textbf{11} (2007) 991--1089, \href{https://arxiv.org/abs/hep-th/0610241}{hep-th/0610241}.
+\bibitem{ChamseddineConnesVanSuijlekom2013} A.~H.~Chamseddine, A.~Connes, and W.~D.~van Suijlekom, \emph{Beyond the spectral standard model: emergence of Pati--Salam unification}, JHEP \textbf{11} (2013) 132, \href{https://arxiv.org/abs/1304.8050}{arXiv:1304.8050}.
+\bibitem{ChamseddineConnes2008} A.~H.~Chamseddine and A.~Connes, \emph{Why the Standard Model}, J.\ Geom.\ Phys.\ \textbf{58} (2008) 38--47, \href{https://doi.org/10.1016/j.geomphys.2007.09.011}{doi:10.1016/j.geomphys.2007.09.011}, \href{https://arxiv.org/abs/0706.3688}{arXiv:0706.3688}.
+\bibitem{Connes1994} A.~Connes, \emph{Noncommutative Geometry}, Academic Press, San Diego (1994).
+\bibitem{Connes1996} A.~Connes, \emph{Gravity coupled with matter and the foundation of non-commutative geometry}, Commun.\ Math.\ Phys.\ \textbf{182} (1996) 155--176, \href{https://arxiv.org/abs/hep-th/9603053}{hep-th/9603053}.
+\bibitem{Connes2006} A.~Connes, \emph{Noncommutative geometry and the standard model with neutrino mixing}, JHEP \textbf{11} (2006) 081, \href{https://arxiv.org/abs/hep-th/0608226}{hep-th/0608226}.
+\bibitem{Connes2013} A.~Connes, \emph{On the spectral characterization of manifolds}, J.\ Noncommut.\ Geom.\ \textbf{7} (2013) 1--82, \href{https://arxiv.org/abs/0810.2088}{arXiv:0810.2088}.
+\bibitem{Corless1996} R.~M.~Corless, G.~H.~Gonnet, D.~E.~G.~Hare, D.~J.~Jeffrey, and D.~E.~Knuth, \emph{On the Lambert $W$ function}, Adv.\ Comput.\ Math.\ \textbf{5} (1996) 329--359.
+\bibitem{DaleckiiKrein1965} Ju.~L.~Daleckii and S.~G.~Krein, \emph{Integration and differentiation of functions of Hermitian operators and applications to the theory of perturbations}, Amer.\ Math.\ Soc.\ Transl.\ (2) \textbf{47} (1965) 1--30.
+\bibitem{vandenDungen2016} K.~van den Dungen, \emph{Krein spectral triples and the fermionic action}, Math.\ Phys.\ Anal.\ Geom.\ \textbf{19} (2016) 4, \href{https://arxiv.org/abs/1505.01939}{arXiv:1505.01939}.
+\bibitem{Dvali2010} G.~Dvali, \emph{Black holes and large $N$ species solution to the hierarchy problem}, Fortschr.\ Phys.\ \textbf{58} (2010) 528--536, \href{https://arxiv.org/abs/0706.2050}{arXiv:0706.2050}.
+\bibitem{FilevOConnor2013} V.~G.~Filev and D.~O'Connor, \emph{Multi-matrix models at general coupling}, J.\ Phys.\ A: Math.\ Theor.\ \textbf{46} (2013) 475403, \href{https://doi.org/10.1088/1751-8113/46/47/475403}{doi:10.1088/1751-8113/46/47/475403}, \href{https://arxiv.org/abs/1304.7723}{arXiv:1304.7723}.
+\bibitem{GuralnikRamgoolam2001} Z.~Guralnik and S.~Ramgoolam, \emph{On the polarization of unstable D0-branes into non-commutative odd spheres}, JHEP \textbf{02} (2001) 032, \href{https://arxiv.org/abs/hep-th/0101001}{hep-th/0101001}.
+\bibitem{Imai2004} T.~Imai, Y.~Kitazawa, Y.~Takayama, and D.~Tomino, \emph{Effective actions of matrix models on homogeneous spaces}, Nucl.\ Phys.\ B \textbf{679} (2004) 143--167, \href{https://doi.org/10.1016/j.nuclphysb.2003.11.038}{doi:10.1016/j.nuclphysb.2003.11.038}, \href{https://arxiv.org/abs/hep-th/0307007}{arXiv:hep-th/0307007}.
+\bibitem{Kim2012} S.-W.~Kim, J.~Nishimura, and A.~Tsuchiya, \emph{Expanding (3+1)-dimensional universe from a Lorentzian matrix model for superstring theory in (9+1)-dimensions}, Phys.\ Rev.\ Lett.\ \textbf{108} (2012) 011601, \href{https://doi.org/10.1103/PhysRevLett.108.011601}{doi:10.1103/PhysRevLett.108.011601}, \href{https://arxiv.org/abs/1108.1540}{arXiv:1108.1540}.
+\bibitem{Madore1992} J.~Madore, \emph{The fuzzy sphere}, Class.\ Quant.\ Grav.\ \textbf{9} (1992) 69--87.
+\bibitem{MarchenkoPastur1967} V.~A.~Marchenko and L.~A.~Pastur, \emph{Distribution of eigenvalues for some sets of random matrices}, Math.\ USSR-Sb.\ \textbf{1} (1967) 457--483.
+\bibitem{Myers1999} R.~C.~Myers, \emph{Dielectric-branes}, JHEP \textbf{12} (1999) 022, \href{https://arxiv.org/abs/hep-th/9910053}{hep-th/9910053}.
+\bibitem{NishimuraSugino2002} J.~Nishimura and F.~Sugino, \emph{Dynamical generation of four-dimensional space-time in the IIB matrix model}, JHEP \textbf{05} (2002) 001, \href{https://doi.org/10.1088/1126-6708/2002/05/001}{doi:10.1088/1126-6708/2002/05/001}, \href{https://arxiv.org/abs/hep-th/0111102}{arXiv:hep-th/0111102}.
+\bibitem{Palais1979} R.~S.~Palais, \emph{The principle of symmetric criticality}, Commun.\ Math.\ Phys.\ \textbf{69} (1979) 19--30.
+\bibitem{Ramgoolam2001} S.~Ramgoolam, \emph{On spherical harmonics for fuzzy spheres in diverse dimensions}, Nucl.\ Phys.\ B \textbf{610} (2001) 461--488, \href{https://arxiv.org/abs/hep-th/0105006}{hep-th/0105006}.
+\bibitem{Witten1996} E.~Witten, \emph{Bound states of strings and p-branes}, Nucl.\ Phys.\ B \textbf{460} (1996) 335--350, \href{https://arxiv.org/abs/hep-th/9510135}{hep-th/9510135}.
+\bibitem{Ou2026XV} \AuthorName, \emph{Ghost-Free Entire Spectral Action, Two-Stage Pati--Salam Stability, and the 4D Matrix-Geometry Phase Diagram}, Paper~XV in this series, Zenodo archive \href{https://doi.org/10.5281/zenodo.25442972}{doi:10.5281/zenodo.25442972} (2026).
+\bibitem{Ou2026XVII} \AuthorName, \emph{An Entire-Function Spectral Action for Ghost-Free Quantum Gravity and Pati--Salam Unification}, Paper~XVII in this series, Zenodo archive \href{https://doi.org/10.5281/zenodo.25442972}{doi:10.5281/zenodo.25442972} (2026).
+\bibitem{Ou2026XVIII} \AuthorName, \emph{First-Principles Entire-Function Fluctuation--Dissipation, Non-$U(1)_B$ Single-Benchmark Unification of 205-Scalar Pati--Salam $+ \mathbf{10}_F$, No-Go D, and Reheating Freeze-In Cosmology}, Paper~XVIII in this series, Zenodo archive \href{https://doi.org/10.5281/zenodo.25442972}{doi:10.5281/zenodo.25442972} (2026).
+\bibitem{Ou2026XIX} \AuthorName, \emph{Conformal Asymptotic Safety, Shifted Entire-Kernel Species-Scale Locking, $\mathrm{Spin}(1,13)$ Ghost Classification, and UV Coupling Obstructions (No-Go E--G) with Single-Parameter $3\to 1$ Consolidation}, Paper~XIX in this series, Zenodo archive \href{https://doi.org/10.5281/zenodo.25442972}{doi:10.5281/zenodo.25442972} (2026).
+\bibitem{Ou2026XXI} \AuthorName, \emph{Modular-Register Realization of Barrett Spectral Geometry: Single-Factor Rigidity, Bott-Periodic Dimension Constraints, the Entropic Ghost Obstruction, and Chiral Spherical Condensation}, Paper~XXI in this series, preprint (2026).
+\bibitem{Ou2026XXII} \AuthorName, \emph{Chiral Zero Modes, Fuzzy-Sphere Instabilities, and Finite-Chain Euclidean HMC in Modular Matrix Geometries}, Paper~XXII in this series, preprint (2026).
+\bibitem{Ou2026XXIII} \AuthorName, \emph{Coincident-Brane Chiral Repulsion, Local Relative-Entropy Stabilization in a Parameter Window, Exact Fuzzy-Sphere Tachyon Mechanics, and Fixed-Background Dirac Propagation Fronts and Commutator Bounds}, Paper~XXIII in this series, preprint (2026).
+\bibitem{Ou2026XXIV} \AuthorName, \emph{Spectator vs.\ Bimodule Internal Fluctuations, Exact $O(2)$ Crystal Reduction, Parameter-Dependent Higgs $\Xi$, and Matter Backreaction in Modular Matrix Geometries}, Paper~XXIV in this series, preprint (2026).
+
+\end{thebibliography}
+\end{document}

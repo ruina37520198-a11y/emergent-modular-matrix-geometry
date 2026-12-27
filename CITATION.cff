@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use these preprints or verification scripts in academic work, please cite this series."
+title: "Emergent Modular Matrix Geometry (Part III-A: Papers XXI-XXV)"
+type: software
+version: "1.0.0"
+date-released: "2026-12-28"
+license: MIT
+authors:
+  - alias: "ruina37520198-a11y"
+    affiliation: "Independent Researcher, Taiwan"
+    orcid: "https://orcid.org/0009-0005-2916-6121"
+keywords:
+  - quantum gravity
+  - spectral action
+  - noncommutative geometry
+  - Barrett matrix geometry
+  - emergent spacetime
+  - Tomita-Takesaki modular flow
+  - fuzzy sphere
+  - matrix models
+  - Wigner 6j symbol
+  - hybrid Monte Carlo
+  - species scale
+  - reproducible mathematical physics
+abstract: >-
+  Initial public archival release of Part III-A (Papers XXI-XXV, 160 pages total)
+  of an arXiv-formatted mathematical physics preprint series and 15 self-contained
+  deterministic Python verification scripts, continuing Part I (Papers I-X,
+  doi:10.5281/zenodo.25288742) and Part II (Papers XI-XX,
+  doi:10.5281/zenodo.25442972). Papers XXI-XXV develop bottom-up finite-N modular
+  matrix geometries from finite quantum algebras and Tomita-Takesaki modular flow:
+  single-factor rigidity, KO-6 even-rank constraints, CCvS entropic ghost pole,
+  and 4D biharmonic spherical condensation (Paper XXI); flat-spectrum collapse
+  (No-Go H), generalized Spin(4) / Ramgoolam fuzzy-S^3 zero-mode obstructions
+  (No-Go I), and beta=100,200,400 finite-chain Euclidean HMC (Paper XXII);
+  coincident-brane chiral repulsion (No-Go J), local Umegaki stabilization window
+  on S^2_4, exact Wigner-6j fuzzy-sphere tachyon mechanics, and fixed-background
+  Dirac propagation fronts (Paper XXIII); spectator vs. faithful order-zero
+  bimodule internal fluctuations, tracial-reservoir reparametrization, exact O(2)
+  crystal reduction, parameter-dependent fixed-lambda_F and HMC Higgs
+  susceptibility self-consistency, and matter-ansatz backreaction (Paper XXIV);
+  and positivity-conditioned unnormalized-action ranking of k=2 over k=6 in Cl_12,
+  31 full-4N^2 Hessians through N=36, O(2)-reduced tapered multi-sheet dome
+  cascades through N=112, species-locking continuum asymptotics, and the
+  general-p counterterm susceptibility law (Paper XXV).

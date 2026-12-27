@@ -1,0 +1,513 @@
+{
+  "all_checks_passed": true,
+  "script": "verify_register_dimension_selection_and_ccvs_pole.py",
+  "theorem_3_1_dimension_selection": {
+    "bott_periodic_k1_to_k9": [
+      {
+        "d": 2,
+        "eucl_ok": false,
+        "k": 1,
+        "lor_ok": false
+      },
+      {
+        "d": 4,
+        "eucl_ok": true,
+        "k": 2,
+        "lor_ok": true
+      },
+      {
+        "d": 6,
+        "eucl_ok": false,
+        "k": 3,
+        "lor_ok": false
+      },
+      {
+        "d": 8,
+        "eucl_ok": false,
+        "k": 4,
+        "lor_ok": false
+      },
+      {
+        "d": 10,
+        "eucl_ok": false,
+        "k": 5,
+        "lor_ok": false
+      },
+      {
+        "d": 12,
+        "eucl_ok": true,
+        "k": 6,
+        "lor_ok": true
+      },
+      {
+        "d": 14,
+        "eucl_ok": false,
+        "k": 7,
+        "lor_ok": false
+      },
+      {
+        "d": 16,
+        "eucl_ok": false,
+        "k": 8,
+        "lor_ok": false
+      },
+      {
+        "d": 18,
+        "eucl_ok": false,
+        "k": 9,
+        "lor_ok": false
+      }
+    ],
+    "d8_role_of_nonzero_DF": {
+      "DF_nonzero_alt_J_mixed_parity": true,
+      "DF_nonzero_standard_J_form_norm": 383.6825216484067,
+      "DF_nonzero_standard_J_form_rel_antisym_part": 0.0,
+      "DF_zero_alt_J_skew_form_norm": 382.50391109252666,
+      "DF_zero_alt_J_skew_rel_err": 0.0
+    },
+    "euclidean_2k_0_table": [
+      {
+        "chiral_ok": true,
+        "d": 0,
+        "dim_reg": 1,
+        "eps": 1,
+        "eps_p": 1,
+        "eps_pp": -1,
+        "eucl_pfaffian_allowed": false,
+        "grassmann_ok": false,
+        "k": 0,
+        "matrix_test": "M_plus_symmetric_grassmann_zero",
+        "s_reg": 0,
+        "s_tot": 6
+      },
+      {
+        "chiral_ok": false,
+        "d": 2,
+        "dim_reg": 2,
+        "eps": 1,
+        "eps_p": 1,
+        "eps_pp": 1,
+        "eucl_pfaffian_allowed": false,
+        "grassmann_ok": false,
+        "k": 1,
+        "matrix_test": "M_plus_zero_chiral_killed",
+        "s_reg": 2,
+        "s_tot": 0
+      },
+      {
+        "all_5_trials_same_relative_phase": true,
+        "chiral_ok": true,
+        "d": 4,
+        "dim_reg": 4,
+        "eps": -1,
+        "eps_p": 1,
+        "eps_pp": -1,
+        "eucl_pfaffian_allowed": true,
+        "grassmann_ok": true,
+        "k": 2,
+        "matrix_test": "PASS_nonzero_Pfaffian_constant_relative_phase",
+        "pf_vs_det18_max_log_err": 3.552713678800501e-14,
+        "s_reg": 4,
+        "s_tot": 2
+      },
+      {
+        "chiral_ok": false,
+        "d": 6,
+        "dim_reg": 8,
+        "eps": -1,
+        "eps_p": 1,
+        "eps_pp": 1,
+        "eucl_pfaffian_allowed": false,
+        "grassmann_ok": true,
+        "k": 3,
+        "matrix_test": "M_plus_zero_chiral_killed",
+        "s_reg": 6,
+        "s_tot": 4
+      },
+      {
+        "chiral_ok": true,
+        "d": 8,
+        "dim_reg": 16,
+        "eps": 1,
+        "eps_p": 1,
+        "eps_pp": -1,
+        "eucl_pfaffian_allowed": false,
+        "grassmann_ok": false,
+        "k": 4,
+        "s_reg": 0,
+        "s_tot": 6
+      },
+      {
+        "chiral_ok": false,
+        "d": 10,
+        "dim_reg": 32,
+        "eps": 1,
+        "eps_p": 1,
+        "eps_pp": 1,
+        "eucl_pfaffian_allowed": false,
+        "grassmann_ok": false,
+        "k": 5,
+        "s_reg": 2,
+        "s_tot": 0
+      },
+      {
+        "chiral_ok": true,
+        "d": 12,
+        "dim_reg": 64,
+        "eps": -1,
+        "eps_p": 1,
+        "eps_pp": -1,
+        "eucl_pfaffian_allowed": true,
+        "grassmann_ok": true,
+        "k": 6,
+        "s_reg": 4,
+        "s_tot": 2
+      }
+    ],
+    "lorentzian_krein_exhaustive": {
+      "mostly_minus_dm1_1": {
+        "k=1_d=2": {
+          "solutions": [],
+          "valid_count": 0
+        },
+        "k=2_d=4": {
+          "solutions": [
+            {
+              "C": "C_imag",
+              "J_tot": "J_M x J_F",
+              "dim_H_plus": 64,
+              "ep_L": 1,
+              "ep_M": 1,
+              "eps_eta": -1,
+              "eps_r": 1,
+              "rank": 64
+            },
+            {
+              "C": "C_imag",
+              "J_tot": "J_M x J_F g_F",
+              "dim_H_plus": 64,
+              "ep_L": -1,
+              "ep_M": -1,
+              "eps_eta": -1,
+              "eps_r": 1,
+              "rank": 64
+            },
+            {
+              "C": "C_real",
+              "J_tot": "J_M x J_F",
+              "dim_H_plus": 64,
+              "ep_L": 1,
+              "ep_M": 1,
+              "eps_eta": 1,
+              "eps_r": -1,
+              "rank": 64
+            },
+            {
+              "C": "C_real",
+              "J_tot": "J_M x J_F g_F",
+              "dim_H_plus": 64,
+              "ep_L": -1,
+              "ep_M": -1,
+              "eps_eta": 1,
+              "eps_r": -1,
+              "rank": 64
+            }
+          ],
+          "valid_count": 4
+        },
+        "k=3_d=6": {
+          "solutions": [],
+          "valid_count": 0
+        },
+        "k=4_d=8": {
+          "solutions": [],
+          "valid_count": 0
+        }
+      },
+      "mostly_plus_1_dm1": {
+        "k=1_d=2": {
+          "solutions": [],
+          "valid_count": 0
+        },
+        "k=2_d=4": {
+          "solutions": [
+            {
+              "C": "C_imag",
+              "J_tot": "J_M x J_F",
+              "dim_H_plus": 64,
+              "ep_L": 1,
+              "ep_M": 1,
+              "eps_eta": -1,
+              "eps_r": 1,
+              "rank": 64
+            },
+            {
+              "C": "C_imag",
+              "J_tot": "J_M x J_F g_F",
+              "dim_H_plus": 64,
+              "ep_L": -1,
+              "ep_M": -1,
+              "eps_eta": -1,
+              "eps_r": 1,
+              "rank": 64
+            },
+            {
+              "C": "C_real",
+              "J_tot": "J_M x J_F",
+              "dim_H_plus": 64,
+              "ep_L": 1,
+              "ep_M": 1,
+              "eps_eta": 1,
+              "eps_r": -1,
+              "rank": 64
+            },
+            {
+              "C": "C_real",
+              "J_tot": "J_M x J_F g_F",
+              "dim_H_plus": 64,
+              "ep_L": -1,
+              "ep_M": -1,
+              "eps_eta": 1,
+              "eps_r": -1,
+              "rank": 64
+            }
+          ],
+          "valid_count": 4
+        },
+        "k=3_d=6": {
+          "solutions": [],
+          "valid_count": 0
+        },
+        "k=4_d=8": {
+          "solutions": [],
+          "valid_count": 0
+        }
+      }
+    },
+    "mixed_signatures_k1_to_k3": [
+      {
+        "eucl_pf_s_tot_2": false,
+        "k": 1,
+        "n_1forms": 2,
+        "n_higher_forms": 0,
+        "n_odd_matrices": 2,
+        "p": 2,
+        "q": 0,
+        "s_reg": 2,
+        "s_tot": 0
+      },
+      {
+        "eucl_pf_s_tot_2": false,
+        "k": 1,
+        "n_1forms": 2,
+        "n_higher_forms": 0,
+        "n_odd_matrices": 2,
+        "p": 1,
+        "q": 1,
+        "s_reg": 0,
+        "s_tot": 6
+      },
+      {
+        "eucl_pf_s_tot_2": false,
+        "k": 1,
+        "n_1forms": 2,
+        "n_higher_forms": 0,
+        "n_odd_matrices": 2,
+        "p": 0,
+        "q": 2,
+        "s_reg": 6,
+        "s_tot": 4
+      },
+      {
+        "eucl_pf_s_tot_2": true,
+        "k": 2,
+        "n_1forms": 4,
+        "n_higher_forms": 4,
+        "n_odd_matrices": 8,
+        "p": 4,
+        "pf_constant_relative_phase_verified": true,
+        "q": 0,
+        "s_reg": 4,
+        "s_tot": 2
+      },
+      {
+        "eucl_pf_s_tot_2": false,
+        "k": 2,
+        "n_1forms": 4,
+        "n_higher_forms": 4,
+        "n_odd_matrices": 8,
+        "p": 3,
+        "q": 1,
+        "s_reg": 2,
+        "s_tot": 0
+      },
+      {
+        "eucl_pf_s_tot_2": false,
+        "k": 2,
+        "n_1forms": 4,
+        "n_higher_forms": 4,
+        "n_odd_matrices": 8,
+        "p": 2,
+        "q": 2,
+        "s_reg": 0,
+        "s_tot": 6
+      },
+      {
+        "eucl_pf_s_tot_2": false,
+        "k": 2,
+        "n_1forms": 4,
+        "n_higher_forms": 4,
+        "n_odd_matrices": 8,
+        "p": 1,
+        "q": 3,
+        "s_reg": 6,
+        "s_tot": 4
+      },
+      {
+        "eucl_pf_s_tot_2": true,
+        "k": 2,
+        "n_1forms": 4,
+        "n_higher_forms": 4,
+        "n_odd_matrices": 8,
+        "p": 0,
+        "pf_constant_relative_phase_verified": true,
+        "q": 4,
+        "s_reg": 4,
+        "s_tot": 2
+      },
+      {
+        "eucl_pf_s_tot_2": false,
+        "k": 3,
+        "n_1forms": 6,
+        "n_higher_forms": 26,
+        "n_odd_matrices": 32,
+        "p": 6,
+        "q": 0,
+        "s_reg": 6,
+        "s_tot": 4
+      },
+      {
+        "eucl_pf_s_tot_2": true,
+        "k": 3,
+        "n_1forms": 6,
+        "n_higher_forms": 26,
+        "n_odd_matrices": 32,
+        "p": 5,
+        "pf_constant_relative_phase_verified": true,
+        "q": 1,
+        "s_reg": 4,
+        "s_tot": 2
+      },
+      {
+        "eucl_pf_s_tot_2": false,
+        "k": 3,
+        "n_1forms": 6,
+        "n_higher_forms": 26,
+        "n_odd_matrices": 32,
+        "p": 4,
+        "q": 2,
+        "s_reg": 2,
+        "s_tot": 0
+      },
+      {
+        "eucl_pf_s_tot_2": false,
+        "k": 3,
+        "n_1forms": 6,
+        "n_higher_forms": 26,
+        "n_odd_matrices": 32,
+        "p": 3,
+        "q": 3,
+        "s_reg": 0,
+        "s_tot": 6
+      },
+      {
+        "eucl_pf_s_tot_2": false,
+        "k": 3,
+        "n_1forms": 6,
+        "n_higher_forms": 26,
+        "n_odd_matrices": 32,
+        "p": 2,
+        "q": 4,
+        "s_reg": 6,
+        "s_tot": 4
+      },
+      {
+        "eucl_pf_s_tot_2": true,
+        "k": 3,
+        "n_1forms": 6,
+        "n_higher_forms": 26,
+        "n_odd_matrices": 32,
+        "p": 1,
+        "pf_constant_relative_phase_verified": true,
+        "q": 5,
+        "s_reg": 4,
+        "s_tot": 2
+      },
+      {
+        "eucl_pf_s_tot_2": false,
+        "k": 3,
+        "n_1forms": 6,
+        "n_higher_forms": 26,
+        "n_odd_matrices": 32,
+        "p": 0,
+        "q": 6,
+        "s_reg": 2,
+        "s_tot": 0
+      }
+    ],
+    "random_96dim_ko6_signclass_internal_operator_k2": {
+      "description": "random 96-dim KO-6 sign-class internal operator (matching the 3-generation Pati-Salam Hilbert-space dimension)",
+      "dim_H_plus": 768,
+      "log_abs_pf_vs_det18_err": 1.0231815394945443e-12,
+      "two_trial_relative_phase_ratio_real": 1.0000000000000033
+    }
+  },
+  "theorem_3_2_ccvs_entropy_nogo": {
+    "M0_ln2": 0.6931471805599453,
+    "M2_9over2_zeta3": 5.409256064218174,
+    "M2_num_err_float64": 8.881784197001252e-16,
+    "M4_225over4_zeta5": 58.32718622681456,
+    "M4_num_err_float64": 0.0,
+    "Pi2_at_z_plus_residual": 0.0,
+    "Pi2_grid_all_positive": true,
+    "Pi2_grid_min": 0.0002907805430540922,
+    "Pi2_grid_values_no_assertion": [
+      0.8265929371852736,
+      0.6846676508239864,
+      0.4687149014095886,
+      0.3151672158865455,
+      0.20303205962565618,
+      0.11950882314797673,
+      0.056370797130879224,
+      0.03065096628830155,
+      0.008112745780044173,
+      0.0002907805430540922
+    ],
+    "Pi2_grid_z_no_assertion": [
+      5.0,
+      10.0,
+      20.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      65.0,
+      70.0,
+      71.9
+    ],
+    "Pi2_prime_0": -0.038442283319423294,
+    "Pi2_prime_at_z_plus": -0.004008608343097131,
+    "Pi2_prime_fd_err": 1.1649570197391768e-12,
+    "analytic_positivity_split_t0": 0.06,
+    "asymptotic_zPi2_limit_minus_75_zeta5_over_zeta3": -64.69708832529992,
+    "bracket_Pi2_71p97": 9.905321145087242e-06,
+    "bracket_Pi2_71p98": -3.0178135520753102e-05,
+    "euclidean_propagator_residue_at_z_plus": -3.4660910026176177,
+    "jacobi_theta4_seam_t0p1_rel_err_50dps": 1.463267473180488e-51,
+    "laplace_reconstruction_max_err": 1.1102230246251565e-16,
+    "large_t_min_coeff_2pi2_minus_1overt0": 3.072542135512048,
+    "moments_precision_note": "M_2, M_4 compared in float64 (scipy quad); only the theta_4 seam uses 50 digits",
+    "small_t_leibniz_ratio_max_a2_over_a1": 1.4906612688314684e-05,
+    "spacelike_spin2_zero_z_plus_float64": 71.97247093335031
+  }
+}

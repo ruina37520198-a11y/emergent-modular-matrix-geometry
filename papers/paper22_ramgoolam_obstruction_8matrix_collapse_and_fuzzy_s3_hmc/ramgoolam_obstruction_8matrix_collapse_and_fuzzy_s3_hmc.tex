@@ -1,0 +1,763 @@
+\pdfoutput=1
+\ifdefined\XeTeXversion\pdfoutput=0\relax\fi
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\ifdefined\XeTeXversion\else\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+
+\numberwithin{equation}{section}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}{Corollary}[theorem]
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\GNS}{\mathrm{GNS}}
+\newcommand{\reg}{\mathrm{reg}}
+
+\newcommand{\AuthorName}{ruina37520198-a11y}
+\newcommand{\AuthorAffiliation}{Independent Researcher, Taiwan}
+
+\hypersetup{
+  pdftitle={Chiral Zero Modes, Fuzzy-Sphere Instabilities, and Finite-Chain Euclidean HMC in Modular Matrix Geometries},
+  pdfauthor={ruina37520198-a11y}
+}
+
+\title{\large\bfseries Chiral Zero Modes, Fuzzy-Sphere Instabilities, and\\[3pt]
+Finite-Chain Euclidean HMC in Modular Matrix Geometries\\[8pt]
+\normalsize\mdseries Part~III-A, Proof Module~2 (Paper~XXII) of the Entire-Function Spectral Action Program}
+
+\author{\normalsize \AuthorName\\[3pt]\small\emph{\AuthorAffiliation}\\[2pt]\small\href{https://orcid.org/0009-0005-2916-6121}{ORCID: 0009-0005-2916-6121}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study a chiral log-determinant coupled to an entire-function spectral action on finite modular matrix geometries. Restoring four anticommutators alongside the four commutators allows exact flat-squared global minima, even for traceless data at even $N$. In the self-modular sector, a parity grading and Schur's lemma give a Dirac nullity bound for every finite $\mathrm{Spin}(4)$ module carrying a vector quadruple. It yields $8n^2(n+2)$ forced zeros on the Guralnik--Ramgoolam fuzzy three-sphere of size $2n(n+1)$. We enumerate all admissible modules at $N=4,\ldots,12$ and show that no irreducible covariant quadruple exists at $N=6$. The fuzzy two-sphere has just four zero modes and wins the infrared comparison at each fixed size. An internal KO-dimension-six operator supplies a Pfaffian mass sum. At $(\alpha,c_F,\delta^2)=(1,0.25,0.005)$, numerical transverse quadrupole curvatures are positive at $N=4$ and negative at $N=5,6,7$. Multiple starts find four-axis configurations below the two-sphere at $N=5,\ldots,10$. Holding $Nc_F$ at either $1.5$ or $12$ destabilizes even the $N=4$ two-sphere. At the baseline point the full Hessians at $N=4,6$ are numerically positive transverse to the symmetry orbits. Finite Euclidean Hamiltonian Monte Carlo chains show distinct fourth-axis weights at these two sizes. At $N=6$ hot and cold measurements through $\beta=400$ are compatible with an inverse-temperature correction to a one-dimensional soft-mode estimate.
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% ===========================================================================
+\section{Introduction}
+\label{sec:intro}
+
+In the opening preprint of Part~III (Paper~XXI~\cite{XXI}), we examined how much of Barrett's $(4,0)$ finite spectral geometry~\cite{Barrett2015}, spacetime dimensionality, and spatial condensation follows from a finite observable algebra $\Acal = M_N(\mathbb{C})$, faithful quantum states, Tomita--Takesaki modular operators, and explicit $k$-qubit Clifford and KO-dimension~$6$ matter inputs, without presupposing a metric or causal diamonds. Under the entire-function master action~\cite{XV,XVII}
+\begin{equation}
+  S[D,\Psi] = \Tr\!\left(D^2 e^{\alpha D^2/\Lambda^2}\right) + \frac{1}{2}\langle J\Psi, D\Psi \rangle,
+  \label{eq:master_action}
+\end{equation}
+restricted to the pure self-modular four-matrix sector $D_K = \sum_{\mu=1}^4 (i\gamma^\mu\gamma_5)\otimes [h_\mu,\cdot]$ with an infrared-regulated chiral log-determinant proxy $-\frac{c_F}{4}\ln\det(D_K^2+\delta^2\one)$, Paper~XXI proved that commuting equilibria cannot fill any four-dimensional interior and documented three deterministic optimization regimes at $N=6,8$, culminating in irreducible connected four-axis spherical-shell candidates (Phase~III) whose $SO(4)$ harmonic structure remained unresolved.
+
+Four immediate dynamical questions were left open at the end of Paper~XXI:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(Q\arabic{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item What happens when the four relative-modular anticommutators $A_\mu = \{a_\mu,\cdot\}$ are restored alongside $K_\mu = [h_\mu,\cdot]$ in the full eight-matrix Barrett Dirac operator $D_{\mathrm{mod}}$?
+  \item Why did Phase~III at $N=6,8$ break exact $SO(4)$ fourfold harmonic degeneracy, and does a chiral entire action select the standard $SO(4)$-covariant Guralnik--Ramgoolam fuzzy three-spheres $S^3_F(n)$~\cite{GuralnikRamgoolam2001,Ramgoolam2001} at their magic dimensions $N_n = 2n(n+1) = 4, 12, 24, \dots$? (Our label $n$ is related to the Guralnik--Ramgoolam odd symmetric-power label $n_{\mathrm{GR}} = 2n-1$ by $n = (n_{\mathrm{GR}}+1)/2$.)
+  \item What is the physical origin of the infrared regulator $\delta^2$ when the internal KO-dimension~$6$ matter operator $D_F$ is restored, and how do four-axis crystals compete with Madore's exact $SU(2)$ fuzzy two-spheres $S^2_N$~\cite{Madore1992} as $N$ grows?
+  \item At the tested minima, is the Hessian positive transverse to the symmetry orbit? How do the shell width and fourth-axis weight change under finite-chain Euclidean Hamiltonian Monte Carlo (HMC)~\cite{Duane1987} from the disordered $\beta=1$ samples to the ordered range $\beta=80$--$400$?
+\end{enumerate}
+
+\paragraph{Relation to earlier ensembles.}
+Simulations of random finite geometries probe the dependence on the Clifford type and the scaling of transitions~\cite{BarrettGlaser2016,Glaser2017}. Spectral estimators~\cite{BarrettDruceGlaser2019} and reconstruction from spectral truncations~\cite{GlaserStern2021} address complementary aspects of how spectra encode geometry. Random-matrix approaches include analytic work on phase transitions and broader classes of Dirac ensembles~\cite{KhalkhaliPagliaroli2021,HessamEtAl2022}. Fermion integrals for real finite triples and large-$N$ fuzzy geometries coupled to fermions have been studied in~\cite{Barrett2024,KhalkhaliPagliaroliVerhoeven2024}. Matrix simulations also exhibit spontaneous fuzzy spheres and transitions between geometric and matrix regimes~\cite{AzumaEtAl2004,DelgadilloBlandoOConnorYdri2008,OConnorDolanVachovski2013}. The specific ensemble in (Q4) combines the entire-function heat-kernel weight $x e^{\alpha x}$, a regulated chiral log-determinant and the self-modular commutator sector. Its inverse temperature controls the whole effective action. The normalization near a single $96$-dimensional Pfaffian at $\beta=200$ is derived in Section~\ref{sec:ko6_and_inflation}.
+
+\paragraph{Results and scope.}
+Section~\ref{sec:nogo_hi} proves flat-squared collapse in the full space (Theorem~\ref{thm:nogo_h}) and a zero-mode obstruction for arbitrary covariant data (Theorem~\ref{thm:nogo_i}). The latter separates two issues in (Q2). At $N=6$ covariance precludes an irreducible quadruple. At $N=8$ it forces at least $76$ zeros, incompatible with the observed four. At every fixed size the chiral logarithm excludes covariant competitors for sufficiently small regulator (Corollary~\ref{cor:ramgoolam_exclusion}).
+
+Section~\ref{sec:ko6_and_inflation} derives the internal mass sum and two-sphere spectrum, then tests connectivity, transverse curvature and four-axis minima. Section~\ref{sec:hessian_and_hmc} compares the Hessians and finite-chain Gibbs averages at $N=4,6$. Unless specified otherwise the numerical point is $(\alpha,c_F,\delta^2)=(1,0.25,0.005)$. The $N=4$ two-sphere minimum and the measured contrast with $N=6$ refer to that point. Section~\ref{sec:conclusions} summarizes the limits of the comparisons.
+
+\section{Eight-Matrix Flat-Spectrum Collapse and Covariant Dirac Zero Modes}
+\label{sec:nogo_hi}
+
+Let $\Hcal_M = \Hcal_\reg \otimes \Hcal_\GNS = \mathbb{C}^4 \otimes M_N(\mathbb{C})$ be the $k=2$ modular-register bimodule of Paper~XXI~\cite{XXI}, with Euclidean Clifford matrices $\gamma^\mu$ ($\mu=1,\dots,4$), chirality $\gamma_5 = \sigma_z\otimes\sigma_z$, axials $\Gamma^\mu := i\gamma^\mu\gamma_5$, left/right multiplications $L(a)X = aX$, $R(b)X = Xb$, and full $(4,0)$ Barrett Dirac operator
+\begin{equation}
+  D_{\mathrm{mod}}[a, h] := \sum_{\mu=1}^4 \gamma^\mu \otimes \{a_\mu, \cdot\} + \sum_{\mu=1}^4 \Gamma^\mu \otimes [h_\mu, \cdot], \qquad a_\mu, h_\mu \in \Herm(N).
+  \label{eq:D8_def}
+\end{equation}
+We study the regulated chiral entire-function effective action from Paper~XXI~\cite{XXI}:
+\begin{equation}
+  S_{\mathrm{pure}}[D] := \frac{1}{4N}\Tr\!\left(F(D^2)\right) - \frac{c_F}{4}\ln\det\!\left(D^2 + \delta^2 \one_{4N^2}\right), \qquad F(x) = x e^{\alpha x},
+  \label{eq:S_pure_p22}
+\end{equation}
+with $\alpha, c_F > 0$ and $\delta \ge 0$. Defining the single-eigenvalue potential $V_\delta(x) := \frac{1}{4N} F(x) - \frac{c_F}{4}\ln(x+\delta^2)$ on $[0,\infty)$ (with $V_0(0) := +\infty$), coercivity $V_\delta(x) \to +\infty$ as $x \to +\infty$ together with strict convexity $V_\delta''(x) = \frac{\alpha(2+\alpha x)e^{\alpha x}}{4N} + \frac{c_F}{4(x+\delta^2)^2} > 0$ implies a unique global minimizer $x_* \in [0,\infty)$ (with $x_* > 0$ whenever $\delta = 0$ or $\delta^2 < N c_F$, since $V_\delta'(0) = (\delta^2 - N c_F)/(4N\delta^2)$, and $x_* = 0$ otherwise) and the exact global lower bound $S_{\mathrm{pure}}[D] \ge 4N^2 V_\delta(x_*)$, saturated if and only if $D^2 = x_*\one_{4N^2}$.
+
+\subsection{No-Go H: Exact flat-spectrum collapse in the full eight-matrix Barrett space}
+
+Paper~XXI showed that setting $A_\mu = 0$ (restricting to $D_K = D_{\mathrm{mod}}[0, h]$) forces $\dim\ker D_K \ge 4$ and therefore forbids any nonzero flat-squared spectrum $D_K^2 = x_*\one$ ($x_* > 0$). Can the full eight-matrix space~\eqref{eq:D8_def} also evade flat-squared collapse---for instance by forbidding scalar trace parts ($\Tr a_\mu = 0$) or by restricting to normalized steered modular states? The following theorem answers negatively.
+
+\begin{theorem}[No-Go H: Exact Flat-Spectrum Collapse in the Eight-Matrix Barrett Space]
+\label{thm:nogo_h}
+Let $F(x)$ be any smooth function on $[0,\infty)$ such that $V_\delta(x) = \frac{1}{4N}F(x) - \frac{c_F}{4}\ln(x+\delta^2)$ has a unique global minimizer $x_* > 0$ on $[0,\infty)$ (in particular $F(x)=x e^{\alpha x}$ whenever $\delta = 0$ or $\delta^2 < N c_F$). Then over the full eight-matrix $(4,0)$ Barrett space~\eqref{eq:D8_def}, the global flat-squared minimum $S_{\mathrm{pure}} = 4N^2 V_\delta(x_*)$ ($D_{\mathrm{mod}}^2 = x_*\one_{4N^2}$, linear spectral dimension $d_s(\sigma) = 2\sigma x_*$, zero Weyl plateau) is attained by three explicit disconnected families:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Scalar anticommutator collapse (all $N \ge 2$).} Setting $a_1 = \frac{\sqrt{x_*}}{2}\one_N$ and all other $a_\mu, h_\mu = 0$ achieves $D_{\mathrm{mod}}^2 = x_*\one_{4N^2}$ with totally disconnected Connes commutant $\dim\ker\bigl([D_{\mathrm{mod}}, \pi(\cdot)]\bigr) = N^2$.
+  \item \textbf{Traceless involution collapse (all even $N \ge 2$).} Even under the traceless restriction $\Tr(a_\mu) = \Tr(h_\mu) = 0$ for all $\mu=1,\dots,4$, let $U \in \Herm(N)$ be any traceless Hermitian involution ($U^2 = \one_N$, $\Tr U = 0$). Setting
+  \begin{equation}
+    a_1 = h_1 = \frac{\sqrt{x_*}}{2}\, U, \qquad a_2=a_3=a_4=h_2=h_3=h_4=0
+    \label{eq:traceless_involution}
+  \end{equation}
+  achieves $D_{\mathrm{mod}}^2 = x_*\one_{4N^2}$ with disconnected Connes commutant
+  \begin{equation}
+    \dim\ker\bigl([D_{\mathrm{mod}}, \pi(\cdot)]\bigr) = \frac{N^2}{2}.
+    \label{eq:involution_ker}
+  \end{equation}
+  \item \textbf{Normalized steered modular submanifold collapse (all even $N \ge 2$).} Even on the normalized steered submanifold of Paper~XXI, on which \emph{only} the anticommutator data are constrained, $a_\mu = h'_\mu - h_0$ with $\Tr e^{-h'_\mu} = \Tr e^{-h_0} = 1$ (which forbids $a_1 = c\one_N \neq 0$), while the commutator data $h_\mu \in \Herm(N)$ remain free (exactly as in Ancillary Script~1, where the anticommutator and commutator amplitudes are independent), let $\rho_0 = \one_N/N$ ($h_0 = (\ln N)\one_N$), let $c > 0$ be the unique positive solution of $8(c^2 + \ln^2\cosh c) = x_*$, set $b := \ln\cosh c$, and choose the normalized steered states $\rho'_1 = e^{-cU}/(N\cosh c)$ and $\rho'_2 = e^{+cU}/(N\cosh c)$. Then
+  \begin{equation}
+    a_1 = c U + b\one_N, \quad a_2 = -c U + b\one_N, \quad h_1 = h_2 = c U, \quad a_3=a_4=h_3=h_4=0
+    \label{eq:steered_flat}
+  \end{equation}
+  satisfies $\Tr e^{-h'_1} = \Tr e^{-h'_2} = \Tr e^{-h_0} = 1$, achieves the exact global minimum $D_{\mathrm{mod}}^2 = x_*\one_{4N^2}$, and has disconnected commutant $\dim\ker\bigl([D_{\mathrm{mod}}, \pi(\cdot)]\bigr) = N^2/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) For $a_1 = c\one_N$ ($c = \frac{\sqrt{x_*}}{2}$), $\{a_1, X\} = 2c X$, so $D_{\mathrm{mod}} = 2c\,\gamma^1\otimes\one_{N^2}$ satisfies $D_{\mathrm{mod}}^2 = 4c^2\one_{4N^2} = x_*\one_{4N^2}$ and $[D_{\mathrm{mod}}, \pi(a)] = 0$ for all $a \in M_N(\mathbb{C})$ ($\dim\ker = N^2$).
+
+(b) For~\eqref{eq:traceless_involution} with $c = \frac{\sqrt{x_*}}{2}$, we have $D_{\mathrm{mod}} = c\,\gamma^1\otimes(L(U)+R(U)) + c\,\Gamma^1\otimes(L(U)-R(U))$. Because $\{\gamma^1, \Gamma^1\} = \{\gamma^1, i\gamma^1\gamma_5\} = 0$ while $(\gamma^1)^2 = (\Gamma^1)^2 = \one_4$, and because $L(U)$ and $R(U)$ commute with $L(U)^2 = R(U)^2 = \one_{N^2}$, squaring gives
+\begin{align*}
+  D_{\mathrm{mod}}^2
+  &= c^2 \one_4 \otimes \Bigl[(L(U)+R(U))^2 + (L(U)-R(U))^2\Bigr] \\
+  &= c^2 \one_4 \otimes \bigl[2 L(U)^2 + 2 R(U)^2\bigr]
+   = 4c^2 \one_{4N^2} = x_* \one_{4N^2}.
+\end{align*}
+Furthermore, for any $a \in M_N(\mathbb{C})$, $[D_{\mathrm{mod}}, \pi(a)] = c(\gamma^1 + \Gamma^1)\otimes L([U,a])$. Since $\gamma^1 + \Gamma^1 = \gamma^1(\one_4 + i\gamma_5) \neq 0$, we have $[D_{\mathrm{mod}}, \pi(a)] = 0 \iff [U,a] = 0$, i.e.\ $a \in \{U\}'$. Because $U^2 = \one_N$ and $\Tr U = 0$, $U$ has eigenvalues $+1$ and $-1$ each of multiplicity $N/2$, so $\{U\}' \cong M_{N/2}(\mathbb{C}) \oplus M_{N/2}(\mathbb{C})$, yielding~\eqref{eq:involution_ker}.
+
+(c) The continuous map $c \mapsto 8(c^2 + \ln^2\cosh c)$ increases strictly from $0$ to $+\infty$ on $[0,\infty)$, so $8(c^2+b^2)=x_*$ has a unique solution $c > 0$. Since $U$ has $\frac{N}{2}$ eigenvalues $+1$ and $\frac{N}{2}$ eigenvalues $-1$, $\Tr e^{-(\ln N + b)\one_N \mp cU} = \frac{1}{N\cosh c}\cdot N\cosh c = 1$. Writing $D_{\mathrm{mod}} = D_1 + D_2$ with $D_1 = \gamma^1\otimes(c(L+R)+2b\one) + \Gamma^1\otimes c(L-R)$ and $D_2 = \gamma^2\otimes(-c(L+R)+2b\one) + \Gamma^2\otimes c(L-R)$ (abbreviating $L=L(U)$, $R=R(U)$), we obtain
+\begin{align*}
+  D_1^2 &= \one_4 \otimes \bigl[4c^2\one + 4b^2\one + 4bc(L+R)\bigr], \\
+  D_2^2 &= \one_4 \otimes \bigl[4c^2\one + 4b^2\one - 4bc(L+R)\bigr],
+\end{align*}
+whose sum is $8(c^2+b^2)\one_{4N^2} = x_*\one_{4N^2}$. For the cross term $\{D_1, D_2\}$, $\{\gamma^1,\gamma^2\} = \{\Gamma^1,\Gamma^2\} = 0$ while $\{\gamma^1,\Gamma^2\} = -\{\Gamma^1,\gamma^2\} = 2i\gamma^1\gamma^2\gamma_5$, leaving
+\begin{align*}
+  \{D_1, D_2\}
+  &= 2i\gamma^1\gamma^2\gamma_5 \otimes c(L-R)\bigl[(c(L+R)+2b\one) - (-c(L+R)+2b\one)\bigr] \\
+  &= 4ic^2\gamma^1\gamma^2\gamma_5 \otimes (L^2 - R^2) = 0,
+\end{align*}
+because $L^2 = R^2 = \one_{N^2}$. Finally, $[D_{\mathrm{mod}}, \pi(a)] = c(\gamma^1+\Gamma^1-\gamma^2+\Gamma^2)\otimes L([U,a])$, and the Clifford prefactor is nonzero because $\gamma^1,\Gamma^1,\gamma^2,\Gamma^2$ are trace-orthogonal; hence $\ker\ad_D = \{U\}'$ of dimension $N^2/2$.
+\end{proof}
+
+\begin{remark}[Only the anticommutator data are steered]
+\label{rem:tied}
+In~\eqref{eq:steered_flat}, part~(c) constrains $a_\mu = h'_\mu - h_0$ alone; the commutator amplitudes $h_\mu$ are independent Hermitian matrices. If instead $h_2$ were tied to the traceless part of the same steered state, $h_2 = -cU$ (keeping $h_1 = cU$), the cross term in the proof becomes $A_1 B_2 - B_1 A_2 = -c(L-R)(A_1 + A_2) = -4bc\,(L-R)$ with $A_{1,2} = \pm c(L+R) + 2b\one$, so
+\[
+  \{D_1, D_2\} = -8ibc\,\gamma^1\gamma^2\gamma_5 \otimes (L - R) \neq 0 .
+\]
+Since $i\gamma^1\gamma^2\gamma_5$ is a traceless Hermitian involution and $L-R$ has eigenvalues $0,\pm 2$, $D_{\mathrm{mod}}^2$ has eigenvalues $x_*$ and $x_* \pm 16bc$ with $b = \ln\cosh c > 0$, so flatness fails and, by strict convexity of $V_\delta$, the action lies strictly above $4N^2 V_\delta(x_*)$. Ancillary Script~1 verifies this anticommutator identity (Frobenius residual $\le 1.6\times 10^{-16}$), the flatness violation $\|D_{\mathrm{mod}}^2 - x_*\one\|_F = 0.1506, 0.5696, 1.1862$, and the strictly positive action excess $\Delta E = 0.0128, 0.0908, 0.2768$ above the flat minimum at $N=2,4,6$.
+\end{remark}
+
+\begin{remark}[Why parts (b) and (c) require even $N$]
+\label{rem:even}
+Part~(b) and the connected example below use the two-axis ansatz $a_1 = h_1 = A$, $a_2 = -h_2 = B$ (part~(b) is the case $B = 0$), for which $D_{\mathrm{mod}} = (\gamma^1+\Gamma^1)\otimes L(A) + (\gamma^1-\Gamma^1)\otimes R(A) + (\gamma^2-\Gamma^2)\otimes L(B) + (\gamma^2+\Gamma^2)\otimes R(B)$. Using the Clifford identities listed in the next remark,
+\[
+  D_{\mathrm{mod}}^2 = 2\,\one_4\otimes\bigl[L(A^2+B^2) + R(A^2+B^2)\bigr] - 2i\gamma^1\gamma^2\gamma_5 \otimes \ad_{\{A,B\}},
+\]
+so flatness with $x_* > 0$ requires both $A^2+B^2$ and $\{A,B\}$ to be scalar, i.e.\ $(A+B)^2$ and $(A-B)^2$ are scalar. Under the traceless constraint $\Tr A = \Tr B = 0$, at least one of $A \pm B$ is then a nonzero multiple of a traceless Hermitian involution, which forces $N$ to be even. Part~(c) adds the trace shifts $b\one_N$ demanded by normalization: at odd $N$, any $U$ with eigenvalues $\pm 1$ has unequal multiplicities $p \neq q$, so the normalization shifts $b_1 = \ln\bigl[(pe^{-c}+qe^{c})/N\bigr]$ and $b_2 = \ln\bigl[(pe^{c}+qe^{-c})/N\bigr]$ differ and $D_1^2 + D_2^2$ retains the non-scalar term $4c(b_1-b_2)(L+R)$, so this construction is not flat. Whether \emph{other} constructions achieve flat collapse at odd $N$ under the traceless or normalized-steered constraints is an open problem; only the scalar family~(a) is established for all $N$.
+\end{remark}
+
+\begin{remark}[Connected flat example at $N=2$]
+\label{rem:connected_flat_n2}
+While all three families of Theorem~\ref{thm:nogo_h} have disconnected commutants, an exact flat-squared spectrum $D_{\mathrm{mod}}^2 = x_*\one$ does \emph{not} universally imply $\dim\ker\ad_D > 1$. At $N=2$, taking $a_1 = h_1 = c\sigma_x$ and $a_2 = -h_2 = c\sigma_z$ with $c = \sqrt{x_*/8}$ (all remaining matrices zero) gives
+\[
+  D_{\mathrm{mod}} = c(\gamma^1+\Gamma^1)\otimes L(\sigma_x) + c(\gamma^1-\Gamma^1)\otimes R(\sigma_x) + c(\gamma^2-\Gamma^2)\otimes L(\sigma_z) + c(\gamma^2+\Gamma^2)\otimes R(\sigma_z),
+\]
+for which all six pairwise anticommutators of the four terms vanish identically: the two same-side pairs ($L$--$L$ and $R$--$R$) vanish by $[\gamma^1,\gamma^2] = [\Gamma^1,\Gamma^2]$, $[\gamma^1,\Gamma^2] = [\Gamma^1,\gamma^2] = 0$, and $\{\sigma_x,\sigma_z\}=0$; the two pairs sharing a Clifford axis vanish by $(\gamma^\mu)^2 = (\Gamma^\mu)^2 = \one_4$; and the two $L$--$R$ cross terms $\{\gamma^1\pm\Gamma^1, \gamma^2\pm\Gamma^2\}$ vanish because $\{\gamma^1,\gamma^2\} = \{\Gamma^1,\Gamma^2\} = 0$ and $\{\gamma^1,\Gamma^2\} = -\{\Gamma^1,\gamma^2\}$. This yields $D_{\mathrm{mod}}^2 = 8c^2\one_{16} = x_*\one_{16}$ yet irreducible connected commutant $[D_{\mathrm{mod}},\pi(a)] = 0 \iff [\sigma_x,a]=[\sigma_z,a]=0 \iff a\in\mathbb{C}\one_2$ ($\dim\ker\ad_D = 1$, with flatness residual $1.26\times 10^{-17}$ in Script~1). The universal pathology of No-Go~H is therefore spectral flattening (zero spectral dispersion and zero Weyl plateau), accompanied by disconnected realizations in all three families of Theorem~\ref{thm:nogo_h}. Restricting to the pure self-modular sector $A_\mu = 0$ is a sufficient condition, absent another mechanism suppressing or stabilizing $A_\mu$, to prevent flat-spectrum collapse.
+\end{remark}
+
+Ancillary Script~1 verifies Theorem~\ref{thm:nogo_h} directly (all residuals are Frobenius norms; reported bounds are rounded outward): (a) at $N=2,3,4$ (scalar); (b) at $N=2,4,6$ (traceless involution, $\|D_{\mathrm{mod}}^2 - x_*\one\|_F \le 4.5\times 10^{-16}$, $\dim\ker\ad_D = N^2/2$); (c) at $N=2,4,6$ (two-axis normalized steered collapse, $\|D_{\mathrm{mod}}^2 - x_*\one\|_F \le 1.4\times 10^{-15}$, $\Tr\rho'_1 = \Tr\rho'_2 = 1$), together with the tied-$h_2$ counter-check of Remark~\ref{rem:tied}; (d) a guided one-axis steered Nelder--Mead comparison at $N=4$ from a single start $(c_A,c_K)=(0.3,0.3)$, whose final energy $E = 6.1308$ lies strictly below the fuzzy $S^2_4$ energy $8.3452$ (computed in the script by radial minimization, not hard-coded), with $\dim\ker(\ad_D) = 8$ and $|D|\in[0.5310, 0.7251]$; (e) the connected $N=2$ example; and (f) six coordinates of the full $8$-matrix analytic gradient against central finite differences (relative error $\le 2.5\times 10^{-8}$), followed by unconstrained L-BFGS-B optimization at $N=4$ ($\alpha=1.0, c_F=0.25$) from exactly one deterministic random start per $\delta^2$, which converges to within $2.7\times 10^{-9}$ of the exact flat global minimum at both $\delta^2 = 0.05$ ($E = 5.576713$, $|D|$ spread $3.4\times 10^{-5}$) and $\delta^2 = 0.005$ ($E = 5.971460$, $|D|$ spread $3.4\times 10^{-5}$).
+
+\subsection{No-Go I and the Spin(4) multiplicity bound}
+
+Covariance means that conjugation by a unitary representation on $V$ takes the ordered matrices into the real vector representation $T=(\tfrac12,\tfrac12)$ of $\mathrm{Spin}(4)=SU(2)_L\times SU(2)_R$. We allow spinorial summands, repeated irreducibles and spectators. The vector action descends to $SO(4)$. We call a Hermitian quadruple irreducible if its joint commutant consists of scalars. This is a condition on the matrices, distinct from irreducibility of $V$ as a group module.
+
+Write $V=V_0\oplus V_1$ according to the parity of $2j_L$, or equivalently the eigenvalue $(-1)^{2j_L}$ of $(-1,1)$. Denote by $E_0,E_1$ the corresponding diagonal and off-diagonal parts of $\End V$. Let $S_+=(\tfrac12,0)$, $S_-=(0,\tfrac12)$. In each row of
+\[
+\begin{array}{c|cc}
+ &\mathcal S_1&\mathcal S_2\\ \hline
+ A&S_+\otimes E_0&S_-\otimes E_1\\
+ B&S_-\otimes E_0&S_+\otimes E_1
+\end{array}
+\]
+write $m_{si}(p,q)$ for the multiplicity of $(p,q)$ in column $i$ of row $s$.
+
+\begin{theorem}[No-Go I for covariant quadruples and octets]
+\label{thm:nogo_i}
+Let $V$ be any finite-dimensional $\mathrm{Spin}(4)$ module admitting a nonzero vector quadruple. Every covariant Hermitian quadruple $h$ satisfies
+\begin{equation}
+ \dim\ker D_K[h]\ \ge\ B(V):=
+ \sum_{s=A,B}\sum_{p,q}|m_{s1}(p,q)-m_{s2}(p,q)|(2p+1)(2q+1)>4 .
+ \label{eq:schur_general}
+\end{equation}
+The same bound holds for $D_{\mathrm{mod}}[a,h]$ when both quadruples are covariant. In particular, on the Guralnik--Ramgoolam module~\cite{GuralnikRamgoolam2001,Ramgoolam2001}
+\begin{equation}
+ V^{(n)}=V_+^{(n)}\oplus V_-^{(n)}
+ =(\tfrac n2,\tfrac{n-1}2)\oplus(\tfrac{n-1}2,\tfrac n2),
+ \qquad N_n=2n(n+1)
+ \label{eq:ramgoolam_space}
+\end{equation}
+one has for every integer $n\ge1$
+\begin{equation}
+ B(V^{(n)})=8n^2(n+2)\sim 2\sqrt{2}\,N_n^{3/2}.
+ \label{eq:ramgoolam_bound}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Tensoring with $T$ changes both doubled spins by one in absolute value. In particular every vector matrix is odd for the chosen parity. Left and right multiplication by it exchange $E_0$ and $E_1$. Both Clifford vectors $\gamma^\mu$ and $i\gamma^\mu\gamma_5$ exchange $S_+$ and $S_-$. The contracted operator~\eqref{eq:D8_def} intertwines the group action and maps the two columns of each row into one another. On an isotypic summand Schur's lemma gives a rectangular map of the multiplicity spaces tensored with the identity and its adjoint in the reverse direction. Rank-nullity gives~\eqref{eq:schur_general} with arbitrary multiplicities.
+
+For strictness, put $a=\max_V j_L$. An allowed edge requires $a\ge\tfrac12$. The tensor square of a highest-left-spin summand with its dual contains $(2a,0)$ in $E_0$. Thus $(2a+\tfrac12,0)$ occurs in $S_+\otimes E_0$ and cannot occur in $S_-\otimes\End V$. The total dimensions on the two spinor chiralities agree, so this excess of dimension at least $4a+2$ is balanced by an opposite excess. Hence $B(V)\ge 2(4a+2)\ge8$.
+
+For~\eqref{eq:ramgoolam_space}, $E_0=\mathrm{Diag}_n$ and $E_1=\mathrm{Off}_n$ take the form
+\begin{align}
+  \mathrm{Diag}_n &:= \End(V_+^{(n)}) \oplus \End(V_-^{(n)}) \cong \bigoplus_{a=0}^n \bigoplus_{b=0}^{n-1} (a, b) \;\oplus\; \bigoplus_{a=0}^{n-1} \bigoplus_{b=0}^n (a, b),
+  \label{eq:diag_decomp} \\
+  \mathrm{Off}_n &:= \Hom(V_-^{(n)}, V_+^{(n)}) \oplus \Hom(V_+^{(n)}, V_-^{(n)}) \cong 2 \bigoplus_{a'=\frac{1}{2}}^{n-\frac{1}{2}} \bigoplus_{b'=\frac{1}{2}}^{n-\frac{1}{2}} (a', b').
+  \label{eq:off_decomp}
+\end{align}
+From~\eqref{eq:diag_decomp}--\eqref{eq:off_decomp}, the two multiplicities $m_i=m_{Ai}$ in row A are as follows, with unlisted values zero.
+\begin{itemize}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item In $\mathcal{S}_2$: every $p \in \{\frac{1}{2},\dots,n-\frac{1}{2}\}$ has $m_2(p,0)=2$, $m_2(p,q)=4$ for $1 \le q \le n-1$, and $m_2(p,n)=2$ (with $m_2 = 0$ for $p = n+\frac{1}{2}$).
+  \item In $\mathcal{S}_1$: for $0 \le q \le n-1$, $m_1(n+\frac{1}{2},q)=1$, $m_1(n-\frac{1}{2},q)=3$, and $m_1(p,q)=4$ for $\frac{1}{2}\le p\le n-\frac{3}{2}$; for $q=n$, $m_1(n-\frac{1}{2},n)=1$ and $m_1(p,n)=2$ for $\frac{1}{2}\le p\le n-\frac{3}{2}$.
+\end{itemize}
+Every interior irrep ($\frac{1}{2}\le p\le n-\frac{3}{2}$, $1\le q\le n$) cancels identically ($m_1 - m_2 = 0$), leaving exactly five boundary strips in Sector~A:
+\begin{align*}
+  \sum_{(p,q)} |m_1 - m_2|(2p+1)(2q+1)
+  &= (2n+2)\sum_{q=0}^{n-1}(2q+1) + 2n\cdot 1 + 2n\sum_{q=1}^{n-1}(2q+1) \\
+  &\quad + 2n(2n+1) + 2\sum_{k=1}^{n-1} 2k \\
+  &= 2n^2(n+1) + 2n + 2n(n^2-1) + 2n(2n+1) + 2n(n-1) \\
+  &= 4n^3 + 8n^2 = 4n^2(n+2).
+\end{align*}
+By $SU(2)_L \leftrightarrow SU(2)_R$ symmetry, Sector~B contributes an identical $4n^2(n+2)$ forced zero modes, proving $\dim\ker(D_{\mathrm{mod}}) \ge 8n^2(n+2)$ for all $n \ge 1$.
+\end{proof}
+
+\paragraph{All modules through dimension twelve.}
+In the graph of distinct irreducible labels, an edge joins labels exactly when both doubled spins differ by one. Each ordered edge carries a unique vector intertwiner up to scale, by the two $SU(2)$ tensor product rules. A nonzero Hermitian quadruple exists precisely when there is an edge, since one can add the adjoint edge. Script~1 enumerates nondecreasing multisets of pairs $(i,j)=(2j_L,2j_R)$ of total cost $\sum(i+1)(j+1)=N$, keeping those with an edge. For each ordered pair of summands, including repeats, it adds the doubled spins $|i-i'|,|i-i'|+2,\ldots,i+i'$ and their right-spin counterparts to $E_0$ or $E_1$, then tensors with the two spinors. Table~\ref{tab:modules} minimizes the resulting integer~\eqref{eq:schur_general}. Connectivity of the label graph is necessary for irreducibility. The restricted column imposes graph connectivity and no repeated labels. It makes no assumption about saturation of the bound or irreducibility of particular choices of edge amplitudes. Irreducible quadruples with higher multiplicities, if present, obey the unrestricted bound.
+
+\begin{table}[htbp]
+\centering
+\caption{Spin(4) accounting. The count includes all modules up to equivalence, keeping left and right distinct. $B_{\min}$ is unrestricted. $B_c$ and the displayed minimizing modules refer to the connected multiplicity-free subset. A dash means the subset is empty. A mirror exchanges the two spins throughout.}
+\label{tab:modules}
+\small
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$N$ & $4N^2$ & Count & $B_{\min}$ & $B_c$ & Minimizers for $B_c$\\
+\midrule
+4&64&1&24&24&$(0,\tfrac12)+(\tfrac12,0)$\\
+5&100&2&36&36&$(0,0)+(\tfrac12,\tfrac12)$\\
+6&144&4&52&---&---\\
+7&196&10&60&60&$(0,1)+(\tfrac12,\tfrac12)$ and mirror\\
+8&256&18&76&76&$(0,\tfrac12)+(\tfrac12,1)$ and mirror\\
+9&324&33&104&---&---\\
+10&400&59&80&80&$(0,1)+(\tfrac12,\tfrac12)+(1,0)$\\
+11&484&105&100&100&$(0,0)+(0,1)+(\tfrac12,\tfrac12)+(1,0)$\\
+12&576&174&116&128&$(\tfrac12,1)+(1,\tfrac12)=V^{(2)}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Why six dimensions are impossible.}
+The only adjacent pairs of total cost at most six are the two spinors $L=(\tfrac12,0)$ and $R=(0,\tfrac12)$ of cost four together, and the singlet $S=(0,0)$ with $T$ of cost five together. Indeed the next such costs are $3+4$ and $2+6$. Filling the remainder gives exactly
+\[
+ S^{\oplus2}\oplus T,\qquad L^{\oplus2}\oplus R,\qquad
+ L\oplus R^{\oplus2},\qquad L\oplus R\oplus S^{\oplus2}.
+\]
+In the first case the unique edge tensor is multiplied by a single two-component multiplicity vector common to all four matrices. Rotating the two singlets leaves one uncoupled. In the next two cases the same rank-one argument leaves respectively one $L$ and one $R$ uncoupled. Hermiticity fixes the reverse edge to be the adjoint in each case. In the last case both singlets are isolated. Thus no irreducible $SO(4)$-covariant Hermitian quadruple exists at $N=6$. This argument concerns one quadruple, since two could use different multiplicity vectors. The empty restricted column at $N=9$ alone gives no such conclusion.
+
+\paragraph{Explicit five-dimensional check.}
+On $S\oplus T$ use $h_\mu=E_{0\mu}+E_{\mu0}$ for $\mu=1,\ldots,4$. The generators $i[h_a,h_b]$ act in the vector law. Products $h_\mu h_\nu=E_{\mu\nu}$ for $\mu\ne\nu$ generate the remaining matrix units together with the $h_\mu$, so the joint commutant is scalar. Script~1 constructs these matrices and finds $\dim\ker D_K=36$ out of $100$ and $\dim\ker\Delta_{\mathrm{mod}}=1$ for $\Delta_{\mathrm{mod}}=\sum_\mu\ad_{h_\mu}^2$. Explicit covariant matrices are tested at $N=4,5,12$. The exhaustive $N=4,\ldots,12$ calculation is at the level of representation labels.
+
+\begin{remark}[The covariant octets form a two-complex-parameter family]
+On~\eqref{eq:ramgoolam_space} the vector $(\frac{1}{2},\frac{1}{2})$ occurs exactly once in $\Hom(V_-^{(n)}, V_+^{(n)})$ and once in $\Hom(V_+^{(n)}, V_-^{(n)})$, and not at all in $\mathrm{Diag}_n$. Hence the complex space of covariant vector quadruples is two-dimensional, and with $P_\pm$ the projectors onto $V_\pm^{(n)}$ every Hermitian covariant octet is $(a_\mu, h_\mu) = (X_\mu(z_A), X_\mu(z_K))$ with $X_\mu(z) := z\,P_+X_\mu^{(n)}P_- + \bar z\,P_-X_\mu^{(n)}P_+$ and $(z_A, z_K) \in \mathbb{C}^2$. A common phase of $(z_A, z_K)$ is removed by the unitary $e^{i\theta}P_+ + P_-$, but the relative phase is not. Theorem~\ref{thm:nogo_i} covers this whole family.
+\end{remark}
+
+\paragraph{Exceptional relative phases.}
+Put $d=n(n+1)$ and use the chirality ordering of~\eqref{eq:ramgoolam_space}. With $z_K\ne0$ the two lines $z_A=\pm i z_K$ have complex codimension one in $\mathbb C^2$ (real codimension two). The phase condition alone has real codimension one. Equal moduli are essential. Remove the common phase and scale so $z_K=1$, and write $X^\pm_\mu=P_\pm X_\mu^{(n)}P_\mp$. On input of spinor chirality $+$ the two multiplication terms have coefficients $a_\mu+i h_\mu$ on the left and $a_\mu-i h_\mu$ on the right. Thus on the $+i$ line only $L(X^+)$ and $R(X^-)$ survive, with opposite signs. The $-i$ line interchanges the arrows. The $+$ input block sends the $(-,-)$ block to both off-diagonal blocks and the off-diagonal blocks to $(+,+)$, annihilating $(+,+)$ (reverse the labels for $-i$). The adjoint of the second map starts on the opposite spinor chirality and opposite diagonal block. Interchanging the two $SU(2)$ factors gives the same one-sided coupling problem as for the first map. Thus the maps have equal rank $r_\pm$. The full nullity is $16d^2-4r_\pm$.
+
+To compute $r_\pm$, consider the first map. Its two outputs lie in distinct blocks, so its kernel is the intersection of the two one-sided kernels. For $+i$, each contraction $S_+\otimes V_-\to S_-\otimes V_+$ is nonzero and the only common summand is $(n/2,n/2)$. Nonvanishing follows from linear independence of the four chiral Clifford blocks. For the right action use the dual representation, which has the same spins. Thus each contraction retains the upper coupling of spin $1/2$ to a left spin $j=(n-1)/2$. Both lower couplings cannot hold simultaneously. Indeed $2\mathbf S\cdot(\mathbf J_1+\mathbf J_2)$ would have eigenvalue $-2(j+1)$ below the lower bound $-(2j+1)$, since the two spins sum to at most $2j$. Hence $r_+=2d^2$.
+
+For $-i$ the common summand is $((n-1)/2,(n-1)/2)$ and each map retains the lower coupling to $j=n/2$. Both upper couplings hold precisely in the maximal total left spin $2j+1/2$, since only there does the sum of the two spin products attain the sum of their maxima. The two spectator right spins have dimension $n$ each. Hence $r_-=2d^2-(2n+2)n^2$. Script~1 checks the resulting nullities $32,48$ at $n=1$ and $288,384$ at $n=2$, in sign order $+,-$. Both controls $z_A=\pm i z_K/2$ return to~\eqref{eq:ramgoolam_bound}.
+
+\begin{corollary}[Infrared exclusion of covariant quadruples]
+\label{cor:ramgoolam_exclusion}
+At fixed $N,\alpha,c_F$ and $0<\delta^2\le1$, let $B=B(V)$ or the minimum over all admissible $V$ of dimension $N$. For any covariant quadruple,
+\[
+ S_{\mathrm{pure}}[D_K]-\inf_{r>0} S_{\mathrm{pure}}[D_K(S^2_N(r))]
+ \ \ge\ \frac{c_F}{4}(B-4)\ln(1/\delta^2)-C(N,B).
+\]
+The coefficient is positive for all such modules, in particular for every row of Table~\ref{tab:modules}. For the Guralnik--Ramgoolam family it is $c_F[2n^2(n+2)-1]$. Thus neither this family nor any other covariant quadruple can minimize the self-modular action at sufficiently small regulator.
+\end{corollary}
+
+\begin{proof}
+Each zero contributes $(c_F/4)\ln(1/\delta^2)$. Each other term is bounded below by $-b_N$, where $b_N=\max(0,-\inf_{x\ge0}V_1(x))$. Use the fixed competitor $r=1/N$, with just four zeros by Theorem~\ref{thm:s2_exact_spec}. Its nonzero squared eigenvalues $w$ lie in $(0,1]$, with $V_\delta(w)\le V_0(w)$. Hence one may take
+\[
+ C(N,B)=\sum_{w>0} V_0(w)+(4N^2-B)b_N,\qquad
+ C_n=C(N_n,8n^2(n+2)).
+\]
+The sum counts multiplicities. It is $O(N^2)$ at fixed couplings since $\sum_{l=1}^N l\ln(N/l)=O(N^2)$. The minimizer of $V_1$ is zero or solves $(1+x)(1+\alpha x)e^{\alpha x}=Nc_F$, hence is $O(\ln N)$. This gives $C_n=O(N_n^2\ln\ln N_n)=O(n^4\ln\ln n)$ asymptotically. No uniform large-size threshold follows.
+\end{proof}
+
+\paragraph{Finite regulator.}
+At $(1,0.25,0.005)$ Script~1 gives $C_1=7.5094$ and $C_2=51.3603$ with this choice. We can compare directly at the same couplings. Up to unitary conjugation every pure covariant quadruple on~\eqref{eq:ramgoolam_space} is $h_\mu=rX_\mu^{(n)}$, with $X^{(1)}_\mu=\gamma^\mu$ and $X^{(2)}_\mu$ the sum of Clifford matrices on $\mathrm{Sym}^3(\mathbb C^4)$ projected to the $\pm1$ eigenspaces of the sum of chiralities. For either family the action is strictly convex in $r^2$ because each squared eigenvalue is $r^2$ times its unit-scale value. Solving the radial derivative equation separately gives
+\[
+\begin{array}{c|rr|rr|r}
+ N&r_{\rm cov}&E_{\rm cov}&r_{S^2}&E_{S^2}&E_{\rm cov}-E_{S^2}\\ \hline
+ 4&0.174098&12.1647&0.215029&8.3452&+3.8195\\
+ 12&0.140529&81.3849&0.093473&46.0302&+35.3547
+\end{array}
+\]
+The finite-regulator comparison concerns these two modules. The general exclusion uses the infrared limit. Together with the $N=6$ impossibility and the $N=8$ lower bound, this answers (Q2) for exact vector covariance. Accidental spectral degeneracies and constructions using other algebras or projections~\cite{Ramgoolam2002,DolanOConnor2003} require separate analysis.
+
+Script~1 checks~\eqref{eq:ramgoolam_bound} for $n=1,\ldots,10$ and the vector law $[G_{ab},X_c]=i(\delta_{bc}X_a-\delta_{ac}X_b)$ at $n=1,2$ (residual $\le 5.6\times10^{-15}$). Table~\ref{tab:nogo_hi} separates the original samples from the added phase tests. At $n=1$ the maximum is $24$ over the sampled real/generic rays only. At $n=2$ eleven original samples give $128$ and one gives $288$. A scalar anticommutator breaks covariance and lifts all zeros in the displayed control.
+
+\begin{table}[t]
+\centering
+\caption{Verification benchmarks for No-Go~H (Theorem~\ref{thm:nogo_h}) and No-Go~I (Theorem~\ref{thm:nogo_i}) from Ancillary Script~1 ($\alpha=1.0, c_F=0.25$).}
+\label{tab:nogo_hi}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.7cm} c c >{\raggedright\arraybackslash}p{5.0cm} @{}}
+\toprule
+Test / configuration & $N$ & $\delta^2$ & Verified outcome \\
+\midrule
+Thm.~\ref{thm:nogo_h}(b) traceless involution & $2,4,6$ & $0.005$ & $\|D^2-x_*\one\|_F\le 4.45\times 10^{-16}$; $\ker\ad_D = 2,8,18$ ($N^2/2$) \\
+Thm.~\ref{thm:nogo_h}(c) $2$-axis norm.\ steered, free $h_\mu$ & $2,4,6$ & $0.005$ & $\|D^2-x_*\one\|_F\le 1.34\times 10^{-15}$; $\Tr\rho'_{1,2}=1$; $\ker\ad_D=N^2/2$ \\
+Rem.~\ref{rem:tied}: tied $h_2=-cU$ & $2,4,6$ & $0.005$ & $\|D^2-x_*\one\|_F = 0.151, 0.570, 1.186$; $\Delta E = 0.0128, 0.0908, 0.2768$ \\
+Rem.~\ref{rem:connected_flat_n2}, connected flat example & $2$ & $0.005$ & $\|D^2-x_*\one\|_F=1.26\times 10^{-17}$; $\ker\ad_D = 1$ (connected) \\
+Thm.~\ref{thm:nogo_h} unconstrained $8$-mat opt (1 start each) & $4$ & $0.05,0.005$ & Within $2.68\times 10^{-9}$ of flat min $E=5.5767, 5.9715$ \\
+Thm.~\ref{thm:nogo_i}, original samples & $4,12$ & --- & $33/33$ at $24$ (sampled real/generic rays), $11/12$ at $128$, one at $288$ \\
+Extra $z_A=+i z_K,-i z_K$ tests & $4,12$ & --- & $32,48$ at $N=4$ and $288,384$ at $N=12$ \\
+Thm.~\ref{thm:nogo_i} Ramgoolam $S^3_F(1)$ & $4$ & --- & $\ker\Delta_{\mathrm{mod}}=1$; nullity $24/64$ for $D_K$, $D_A$ and $0.5D_A+D_K$ \\
+Thm.~\ref{thm:nogo_i} Ramgoolam $S^3_F(2)$ & $12$ & --- & $R^2=12\one_{12}$; $\ker\Delta_{\mathrm{mod}}=1$; $\ker=128/576$ (all $3$ tests) \\
+Thm.~\ref{thm:nogo_i} $SO(4)$-breaking control & $4$ & --- & $a_1=\one_4, h_\mu=\gamma_\mu \implies \ker(D)=0/64$, $\min|D|=0.4215$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{KO-6 Factorization, Transverse Fuzzy-Sphere Instabilities, and Four-Axis Minima}
+\label{sec:ko6_and_inflation}
+
+\subsection{Exact internal KO-6 factorization and light-fermion connectivity}
+
+Paper~XXI used the single-scale regulated chiral proxy $-\frac{c_F}{4}\ln\det(D_K^2+\delta^2\one)$ to control the compulsory zero modes of $D_K$. Restoring an invertible internal KO-dimension~$6$ matter triple $(\Acal_F, \Hcal_F, D_F, J_F, \gamma_F)$ (real structures and KO-dimension signs as in~\cite{Connes1996}) supplies a physical mass-regulated chiral determinant without an ad hoc infrared regulator (whereas any zero eigenvalue of $D_F$ leaves the compulsory kernel of $D_K$ unregulated).
+
+\begin{theorem}[Exact KO-6 Chiral Pfaffian Factorization over Internal Fermion Masses]
+\label{thm:ko6_factorization}
+Let $D_{\mathrm{mod}}$ be any Hermitian odd-chiral ($\{D_{\mathrm{mod}}, \gamma_M\} = 0$) Barrett Dirac operator on the $k=2$ register bimodule (KO-dimension~$4$: $\epsilon_M=-1, \epsilon'_M=+1, \epsilon''_M=+1$), and let $(\Hcal_F, D_F, J_F, \gamma_F)$ be a finite internal KO-dimension~$6$ matter triple ($\epsilon_F=+1, \epsilon'_F=+1, \epsilon''_F=-1$) with Hermitian $D_F = D_F^\dagger$ having squared eigenvalues $\{m_a^2\}_{a=1}^{d_F}$ ($d_F = \dim\Hcal_F$). On the untwisted product KO-dimension~$2$ space with real structure $J_{\mathrm{tot}} = J_M\otimes J_F$ ($\epsilon=-1, \epsilon'=+1, \epsilon''=-1$, so $J_{\mathrm{tot}}^2 = -\one$, $J_{\mathrm{tot}} D_{\mathrm{tot}} = +D_{\mathrm{tot}} J_{\mathrm{tot}}$, $J_{\mathrm{tot}}\gamma_{\mathrm{tot}} = -\gamma_{\mathrm{tot}} J_{\mathrm{tot}}$), grading $\gamma_{\mathrm{tot}} = \gamma_M\otimes\gamma_F$, positive-chirality subspace $\Hcal_+ := \{\Psi \in \Hcal_M\otimes\Hcal_F : \gamma_{\mathrm{tot}}\Psi = +\Psi\}$, and product Dirac operator $D_{\mathrm{tot}} = D_{\mathrm{mod}}\otimes\one_F + \gamma_M\otimes D_F$:
+\begin{equation}
+  D_{\mathrm{tot}}^2 = D_{\mathrm{mod}}^2 \otimes \one_F + \one_M \otimes D_F^2.
+  \label{eq:Dtot_sq}
+\end{equation}
+Suppose $D_{\mathrm{tot}}$ is invertible. This holds whenever $D_F$ is invertible, including cases with $\ker D_{\mathrm{mod}}\ne\{0\}$. Form the skew block $M_+=(U_{J_{\mathrm{tot}}}^\dagger D_{\mathrm{tot}})|_{\Hcal_+}$ as in Paper~XXI, Theorem~3.1(a), without a further Majorana projection. The chiral Grassmann integral then satisfies
+\begin{equation}
+  -\ln\bigl|\Pf(M_+)\bigr| = -\frac{1}{8}\sum_{a=1}^{d_F} \ln\det\!\bigl(D_{\mathrm{mod}}^2 + m_a^2 \one_{4N^2}\bigr).
+  \label{eq:pf_mass_sum}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $\{D_{\mathrm{mod}}, \gamma_M\} = 0$ and $\gamma_M^2 = \one_M$, the cross terms in $D_{\mathrm{tot}}^2$ equal $(D_{\mathrm{mod}}\gamma_M + \gamma_M D_{\mathrm{mod}})\otimes D_F = 0$, immediately yielding~\eqref{eq:Dtot_sq}. Diagonalizing $D_{\mathrm{mod}}^2$ and $D_F^2$ simultaneously gives $\det(D_{\mathrm{tot}}^2) = \prod_{a=1}^{d_F} \det(D_{\mathrm{mod}}^2 + m_a^2\one_{4N^2})$. Because the KO-dimension~$2$ product signs give $M_+^T = -M_+$ and $M_+^\dagger M_+ = D_{\mathrm{tot}}^2|_{\Hcal_+}$, substituting into $|\Pf(M_+)| = \det(D_{\mathrm{tot}}^2)^{1/8}$ (Paper~XXI Theorem~3.1(a)) yields~\eqref{eq:pf_mass_sum}.
+\end{proof}
+
+Ancillary Script~2 verifies~\eqref{eq:Dtot_sq} ($3.53\times 10^{-13}$) and~\eqref{eq:pf_mass_sum} ($6.82\times 10^{-13}$) directly on a random $96$-dimensional KO-$6$-compatible block operator matching the $3$-generation Pati--Salam internal Hilbert space dimension at $N=2$ ($\dim\Hcal_+ = 768$) via Parlett--Reid Pfaffian evaluation (this tests the KO-$6$ grading/reality algebra directly rather than constructing a full Pati--Salam algebra representation or physical Yukawa spectrum). Physically,~\eqref{eq:pf_mass_sum} shows that for invertible $D_F$, Paper~XXI's $\delta^2$ parameter is realized by the dimensionless squared-mass eigenvalues $m_a^2/\Lambda^2$ of $D_F^2$.
+
+\subsection{Scaling and the master-action normalization}
+For $d=\delta^2$ abbreviate~\eqref{eq:S_pure_p22} by $S(\alpha,c_F,d)[h]$. Since $D_K[sh]=sD_K[h]$, factoring $s^2$ out of each of the $4N^2$ logarithms gives, for $s>0$,
+\begin{equation}
+ S(\alpha,c_F,d)[sh]=s^2 S(\alpha s^2,c_F/s^2,d/s^2)[h]-N^2c_F\ln s^2 .
+ \label{eq:scale}
+\end{equation}
+Taking $s^2=1/\alpha$ shows that classical shapes depend only on $(\alpha c_F,\alpha d)$ at fixed $N$. In the Gibbs density the trace coefficient is then proportional to $\beta/\alpha$ and the logarithmic coefficient to $\beta c_F$. Thus the three parameters are $(\beta/\alpha,\beta c_F,\alpha d)$, since the Jacobian on the traceless subspace is constant.
+
+In cutoff units $\Lambda=1$, normalize the bosonic trace in~\eqref{eq:master_action} to one and take a common mass for the $96$ internal states in~\eqref{eq:pf_mass_sum}. The coefficient of $-\ln\det$ is $96/8=12$. With $q=Nc_F/12$ define
+\[
+ S_m[h]=\Tr(D_K^2e^{\alpha_m D_K^2})-12\ln\det(D_K^2+\delta_m^2\one),
+ \quad \alpha_m=\alpha Nc_F/12,\quad \delta_m^2=12d/(Nc_F).
+\]
+Equation~\eqref{eq:scale} yields $S[\sqrt q\,h]=qS_m[h]/(4N)-N^2c_F\ln q$. This dictionary refers to the modular bosonic trace and the degenerate-mass determinant. It does not replace the mass sum for a split spectrum.
+
+For the actual Gibbs exponent $\beta S$ a unit trace coefficient instead fixes $s^2=4N/\beta$, giving $\alpha_m=4N\alpha/\beta$, $\delta_m^2=\beta d/(4N)$ and log weight $\beta c_F/4$. Exact agreement of the two normalizations requires $\beta c_F=48$. At $\beta=200$, $c_F=0.25$, the weight $12.5$ is close to $12$, with $\alpha_m=0.12$ at $N=6$ and $0.08$ at $N=4$ for $\alpha=1$. The disordered $\beta=1$ sample and ordered samples at $\beta=80$--$400$ in Section~\ref{sec:hessian_and_hmc} probe different Gibbs weights.
+
+\begin{proposition}[Weighted mass comparison at $N=6$]
+\label{prop:ko6_hierarchy}
+Replace the logarithm in~\eqref{eq:S_pure_p22} by $-\sum_r(w_r/4)\ln\det(D_K^2+m_r^2\one)$. At $\alpha=1$ the proxy weights sum to $0.25$. For a single unrescaled Pfaffian they would be $w_r=d_r/2$ for multiplicities $d_r$, summing to $48$. This qualitative test uses seeds $1,\ldots,20$ per spectrum. All $60$ optimizations meet the convergence criteria below with $\|\nabla S\|_\infty<3.2\times10^{-7}$. We report the two nullities as $\dim\ker\Delta_{\mathrm{mod}}/\dim\ker D_K$ and write $\mathrm{YM}=\sum_{\mu<\nu}\|[h_\mu,h_\nu]\|_F^2$.
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Heavy scale only} ($m_R^2 = 0.25$, $w = 0.25$): two basins. Eighteen starts ($18/20$, including the best, $E = 8.407549$) reach disconnected commuting Phase~I ($\ker(\Delta_{\mathrm{mod}})/\ker(D_K) = 6/24$, $\mathrm{YM} \le 2.2\times 10^{-15}$, $\Delta R^2/\bar R^2 \le 2.1\times 10^{-7}$, fully degenerate Gram pattern $4$ at $0.260029$). Seeds $5,9$ ($2/20$) stop in a higher, partially connected basin ($E = 8.523740$, $\ker = 2/8$, $\mathrm{YM} = 0.0200$, Gram pattern $3{+}1$).
+  \item \textbf{Heavy plus light weights} ($(w,m^2) = (0.15, 0.25)$ and $(0.10, 0.002)$): one energy group reached by $20/20$ seeds ($E = 11.606900$), connected minimal-nullity Phase~III ($\ker = 1/4$, $\mathrm{gap}_{D_K} = 0.1319$, $\mathrm{YM} = 0.0423$, $\Delta R^2/\bar R^2 = 0.0498$, Gram eigenvalues $0.334$, $0.334$, $0.323$, $0.188$, pattern $2{+}1{+}1$).
+  \item \textbf{Three-scale hierarchy} ($(0.05, 0.50)$, $(0.05, 0.05)$, $(0.15, 0.001)$): likewise one Phase~III energy group reached by $20/20$ seeds ($E = 13.382603$, $\ker = 1/4$, $\mathrm{gap}_{D_K} = 0.1380$, $\mathrm{YM} = 0.0493$, $\Delta R^2/\bar R^2 = 0.0365$, Gram eigenvalues $0.360$, $0.360$, $0.354$, $0.197$, pattern $2{+}1{+}1$).
+\end{enumerate}
+\end{proposition}
+
+The additional light weight changes the lowest observed solution from commuting to connected in these finite suites. The results do not establish a phase transition.
+
+\subsection{Fuzzy two-sphere spectrum and transverse curvature}
+
+In the fuzzy Dirac literature~\cite{GrosseKlimcikPresnajder1995,CarowWatamuraWatamura1997}, operator conventions affect both the kernel and the highest multiplet. On $\mathbb C^2\otimes M_N(\mathbb C)$ put $D_{\rm GKP}=\one+\sum_a\sigma_a\otimes\ad_{J_a}$ in unit-radius conventions. The operator below is unitarily equivalent to
+$r[(D_{\rm GKP}-\one)\oplus -(D_{\rm GKP}-\one)]$.
+The chirality-compatible Carow-Watamura--Watamura construction has a different finite-cutoff spectrum. In their Eq.~(68), translating their cutoff to $N-1$, the squared eigenvalues are $k^2[1-(k^2-1)/(N^2-1)]$ for $k=j_{\rm tot}+1/2$. Here the four zeros come from the constant matrices.
+
+\begin{theorem}[Exact Closed-Form Dirac Spectrum of $D_K$ on Madore Fuzzy Two-Spheres $S^2_N$]
+\label{thm:s2_exact_spec}
+For every integer $N \ge 2$ and scale $r > 0$, let $h_1,h_2,h_3 = r J_1, r J_2, r J_3$ be the $N$-dimensional irreducible $SU(2)$ generators and $h_4 = 0$. Then the self-modular Dirac operator $D_K[S^2_N] = r \sum_{a=1}^3 \Gamma^a \otimes [J_a, \cdot]$ has exact spectrum (as a multiset union, summing multiplicities where $\pm r l$ and $\pm r(l'+1)$ coincide)
+\begin{equation}
+  \mathrm{Spec}\bigl(D_K[S^2_N]\bigr) = \bigl\{0\text{ (mult }4)\bigr\} \;\uplus\; \biguplus_{l=1}^{N-1} \Bigl\{\pm r l\text{ (mult }2l+2\text{ each)},\; \pm r(l+1)\text{ (mult }2l\text{ each)}\Bigr\}.
+  \label{eq:s2_exact_spec}
+\end{equation}
+In particular, $\dim\ker(D_K[S^2_N]) = 4$ identically for all $N \ge 2$, with zero accidental Clifford zero modes.
+\end{theorem}
+
+\begin{proof}
+Let $L_a := \ad_{J_a} = L(J_a) - R(J_a)$ ($a=1,2,3$). Under the adjoint $SU(2)$ action, $\Hcal_\GNS = M_N(\mathbb{C}) \cong (j)\otimes (j) = \bigoplus_{l=0}^{N-1} V_l$, where $\dim V_l = 2l+1$ and $\sum_{a=1}^3 L_a^2|_{V_l} = l(l+1)\one$. In the Jordan--Wigner basis of Paper~XXI, $\Gamma^1 = \sigma_y\otimes\sigma_z$, $\Gamma^2 = -\sigma_x\otimes\sigma_z$, and $\Gamma^3 = \one_2\otimes\sigma_y$, so the Hermitian involution $\chi_3 := -i\Gamma^1\Gamma^2\Gamma^3 = \sigma_z\otimes\sigma_y$ ($\chi_3^2 = \one_4$, $\Tr\chi_3 = 0$) commutes with $\Gamma^1,\Gamma^2,\Gamma^3$ and splits $\Hcal_\reg = W_+ \oplus W_-$ into two $2$-dimensional eigenspaces with $\Gamma^a|_{W_+} \cong +\sigma_a$ and $\Gamma^a|_{W_-} \cong -\sigma_a$. On $W_+ \otimes V_l$, $\sum_a \sigma_a \otimes L_a = 2\mathbf{S}\cdot\mathbf{L} = \mathbf{J}_{\mathrm{tot}}^2 - \mathbf{L}^2 - \mathbf{S}^2$ yields $0$ (mult $2$) at $l=0$, and $+l$ (mult $2l+2$, from $j_{\mathrm{tot}}=l+\frac{1}{2}$) plus $-(l+1)$ (mult $2l$, from $j_{\mathrm{tot}}=l-\frac{1}{2}$) for $l \ge 1$. On $W_- \otimes V_l$, the minus sign reverses all eigenvalues, yielding $0$ (mult $2$) at $l=0$ and $-l$ (mult $2l+2$), $+(l+1)$ (mult $2l$) for $l \ge 1$. Combining $W_+ \oplus W_-$ gives~\eqref{eq:s2_exact_spec} (total count $4 + \sum_{l=1}^{N-1}[2(2l+2)+2(2l)] = 4 + \sum_{l=1}^{N-1}(8l+4) = 4N^2$).
+\end{proof}
+
+Minimal nullity alone does not settle local stability. At the baseline couplings the numerical search reproduces $S^2_4$ and finds lower four-axis energies at the sampled larger sizes. We test the cost of a perturbation in the fourth direction.
+
+\paragraph{Numerical protocol.}
+Because every $\Gamma^\mu$ anticommutes with $\gamma_5$, in the $\gamma_5$ eigenbasis $D_K = \bigl(\begin{smallmatrix} 0 & M \\ M^\dagger & 0\end{smallmatrix}\bigr)$ with $M = \sum_\mu \Gamma^\mu_{+-}\otimes[h_\mu,\cdot\,]$ of size $2N^2\times 2N^2$. The spectrum of $D_K$ is $\{\pm s_k\}$, where $s_k$ are the singular values of $M$, so $S_{\mathrm{pure}} = 2\sum_k V_\delta(s_k^2)$ and $\partial S_{\mathrm{pure}}/\partial M = 4M\,V_\delta'(M^\dagger M)$. Scripts~2 and~3 cross-check this reduction against full diagonalization at random high-energy points and at the actual numerical minima for $N=4,6$. Script~2 also tests the three-scale minimum. Errors in energy and gradient, normalized by the larger of one and the corresponding reference norm, are below $3.4\times10^{-14}$ throughout. Directional finite differences agree to $5.3\times10^{-8}$.
+
+For the baseline and weighted suites use $x_0=0.25\,\xi$ in real diagonal and upper-triangle coordinates, with standard normal $\xi$ from NumPy's \texttt{default\_rng(seed)}. The fixed-$Nc_F$ suites use $0.10\,\xi$ to reduce initial exponential growth. Use seeds $1,\ldots,20$ through $N=6$ and $1,\ldots,10$ above. L-BFGS-B (\texttt{ftol} $10^{-15}$, memory $30$) may restart from the endpoint with fresh curvature memory. We require solver success and $\|\nabla S\|_\infty<10^{-6}$. Script~2 meets both tests on all $360$ runs. One fixed-product run ($Nc_F=12$, $N=4$, seed $7$) needed a directional curvature step along the negative gradient before the final solver check. Energies within $10^{-6}$ of the best count as hits. These counts describe the stated starts only and do not estimate basin probabilities or distinguish isospectral solutions.
+
+After subtracting scalar shifts we order the eigenvalues of $G_{\mu\nu}=\Tr(h_\mu h_\nu)$ as $\lambda_1\ge\cdots\ge\lambda_4$, grouping adjacent values within $10^{-4}\lambda_1$. For $R^2=\sum_\mu h_\mu^2$ we report the eigenvalue range divided by its mean. Nullity cutoffs are $10^{-6}$ for $\Delta_{\mathrm{mod}}$ and $10^{-4}$ for $|D_K|$. The gap denotes the smallest retained $|D_K|$ eigenvalue.
+
+\begin{proposition}[Numerical transverse instabilities and four-axis minima]
+\label{prop:s2_inflation}
+Script~2 gives the following results for the baseline action~\eqref{eq:S_pure_p22} with $(\alpha,c_F,\delta^2)=(1,0.25,0.005)$.
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Numerical transverse $h_4$ multipole instability ($N=3,\dots,7$).} At the radially optimized (bounded Brent search plus Newton polish) $SU(2)$ fuzzy two-sphere $S^2_N$, which is fully stationary ($\|g\|_\infty \le 1.8\times 10^{-14}$), the central finite-difference orthonormal Frobenius Hessian $H_4$ (step $10^{-5}$, zero tolerance $10^{-2}$) in the transverse fourth-axis block ($\delta h_4 \in \Herm(N)$) decomposes by $SU(2)$ equivariance into spherical-harmonic multiplets of degeneracy $2l+1$ ($l=0,\dots,N-1$; Table~\ref{tab:s2_tachyons}):
+  \begin{itemize}
+    \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item $l=0$ (scalar shift) and $l=1$ ($SO(4)/SO(3)$ rigid rotations) form a $4$-fold zero mode ($0.000$) across all tested $N=3,\dots,7$;
+    \item the $5$-fold $l=2$ quadrupole is positive at $N=3$ ($+2.770$) and marginally positive at $N=4$ ($+0.0283$), then turns negative (tachyonic) at $N=5$ ($-2.121$), $N=6$ ($-3.917$), and $N=7$ ($-5.484$);
+    \item the $7$-fold $l=3$ octupole remains positive at $N=4,5,6$ ($+6.621$, $+3.508$, $+0.816$) and turns negative at $N=7$ ($-1.576$, giving $12$ total transverse tachyons at $N=7$).
+  \end{itemize}
+  Two exact facts justify this block analysis. First, radial stationarity implies full stationarity. $S_{\mathrm{pure}}$ is invariant under the diagonal $SU(2)$ acting by conjugation together with rotation of the axes $1,2,3$, so at $h_a = rJ_a$ the gradient $(G_1,G_2,G_3)$ is an $SU(2)$ vector operator. Since $l=1$ occurs once in $M_N(\mathbb{C})$, Wigner--Eckart gives $G_a = \kappa J_a$, and $\partial_r S = \kappa\sum_a\Tr J_a^2 = 0$ forces $\kappa = 0$; moreover $G_4 = 0$ by the reflection below. Second, the reflection $h_4\mapsto -h_4$ is implemented by conjugation with $\Gamma^1\Gamma^2\Gamma^3$, which commutes with $\Gamma^{1,2,3}$ and anticommutes with $\Gamma^4$. Hence $S_{\mathrm{pure}}$ is even in $h_4$, the mixed Hessian block between $h_{1,2,3}$ and $h_4$ vanishes at $h_4 = 0$, and $H_4$ is an exact diagonal block of the full Hessian (Script~2 finds the finite-difference mixed block $\le 1.6\times 10^{-9}$ at $N=3,\dots,7$). An analytic proof of the $l=2$ tachyon sign for all $N \ge 5$ remains open.
+  \item \textbf{Four-axis search.} Table~\ref{tab:n_scaling} gives the best energies. At the baseline point all $20$ starts at $N=4$ reproduce the two-sphere energy. For $N=5,\ldots,10$ the best four-axis configurations beat the radially optimized two-spheres by increasing margins. The fourth-axis weight grows from $0.3378$ to $0.8959$, while the relative Casimir spread peaks at $0.0489$ at $N=7$. The Gram multiplicities change twice, so these observations do not identify a single smooth family. Higher energy groups all have nullities $2/8$, with energies $15.5369$ at $N=6$, $23.7896$ and $23.7918$ at $N=8$, $28.3705$ at $N=9$, and $33.0200$ and $33.2486$ at $N=10$.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[t]
+\centering
+\caption{Numerical central finite-difference orthonormal Frobenius transverse Hessian $H_4$ multiplets ($\delta h_4$, step $10^{-5}$) on stationary $SU(2)$ fuzzy two-spheres $S^2_N$ ($\alpha=1.0, c_F=0.25, \delta^2=0.005$, Ancillary Script~2). Bold negative entries mark tachyonic multipoles ($l=2$ at $N=5,6,7$; $l=3$ joining at $N=7$).}
+\label{tab:s2_tachyons}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} r c r r r r r r r @{}}
+\toprule
+$N$ & $r_*$ & Neg & $l=0,1$ ($\times 4$) & $l=2$ ($\times 5$) & $l=3$ ($\times 7$) & $l=4$ ($\times 9$) & $l=5$ ($\times 11$) & $l=6$ ($\times 13$) \\
+\midrule
+$3$ & $0.26360$ & $0$  & $0.000$ & $+2.770$          & ---               & ---      & ---       & --- \\
+$4$ & $0.21503$ & $0$  & $0.000$ & $+0.028$          & $+6.621$          & ---      & ---       & --- \\
+$5$ & $0.18275$ & $5$  & $0.000$ & $\mathbf{-2.121}$ & $+3.508$          & $+9.776$ & ---       & --- \\
+$6$ & $0.15957$ & $5$  & $0.000$ & $\mathbf{-3.917}$ & $+0.816$          & $+6.782$ & $+12.429$ & --- \\
+$7$ & $0.14203$ & $12$ & $0.000$ & $\mathbf{-5.484}$ & $\mathbf{-1.576}$ & $+4.037$ & $+9.658$  & $+14.742$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Best observed energies and centered Gram data at $(1,0.25,0.005)$ from Script~2. Each best group has nullities $1/4$. Hits count starts within $10^{-6}$ of its energy. The fourth Gram eigenvalue vanishes numerically at $N=4$.}
+\label{tab:n_scaling}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{} r r r r c c c c c c @{}}
+\toprule
+$N$ & $E_{\mathrm{opt}}$ & $E_{S^2_N}$ & $E_{\mathrm{opt}} - E_{S^2_N}$ & $\mathrm{gap}_{D_K}$ & $\Delta R^2/\bar R^2$ & $\lambda_4/\lambda_1$ & Gram eigenvalues & Pattern & Hits \\
+\midrule
+$4$ & $8.3452$ & $8.3452$ & $+0.0000$ & $0.2150$ & $0.0000$ & $0.0000$ & $.231,.231,.231,.000$ & $3{+}1$ & $20/20$ \\
+$5$ & $11.6844$ & $11.7396$ & $-0.0552$ & $0.1675$ & $0.0237$ & $0.3378$ & $.306,.306,.298,.103$ & $2{+}1{+}1$ & $20/20$ \\
+$6$ & $15.3632$ & $15.5712$ & $-0.2080$ & $0.1430$ & $0.0323$ & $0.5431$ & $.386,.386,.380,.209$ & $2{+}1{+}1$ & $19/20$ \\
+$7$ & $19.3546$ & $19.8028$ & $-0.4482$ & $0.1142$ & $0.0489$ & $0.6720$ & $.478,.467,.467,.321$ & $1{+}2{+}1$ & $10/10$ \\
+$8$ & $23.6348$ & $24.4037$ & $-0.7689$ & $0.0996$ & $0.0373$ & $0.7695$ & $.569,.560,.560,.438$ & $1{+}2{+}1$ & $7/10$ \\
+$9$ & $28.1819$ & $29.3479$ & $-1.1659$ & $0.0882$ & $0.0341$ & $0.8412$ & $.664,.658,.658,.558$ & $1{+}2{+}1$ & $8/10$ \\
+$10$ & $32.9763$ & $34.6130$ & $-1.6367$ & $0.0790$ & $0.0250$ & $0.8959$ & $.762,.762,.762,.683$ & $3{+}1$ & $8/10$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Comparison at fixed $Nc_F$.}
+In Table~\ref{tab:fixed_product}, $c_F$ varies with $N$ at $\alpha=1$, $\delta^2=0.005$. The normalized pairs $(\alpha_m,\delta_m^2)$ are $(0.125,0.04)$ and $(1,0.005)$. For each optimum and a nearby displacement, Script~2 checks~\eqref{eq:scale} and its first derivative with absolute energy and gradient errors below $4.2\times10^{-14}$. For example, at $N=6$ the rescaled triple $(0.125,2,0.04)$ gives $S=-26.814159$ in rescaled units. Multiplying by $1/8$ and subtracting $9\ln(1/8)$ recovers $15.363204$. The $N=4$ quadrupole changes from positive at baseline to $-0.108$ and $-3.81$, respectively. Even the weaker instability gives a small energy gain. At $\alpha_m=1$ the fourth-axis ratio reaches $0.1224$ at $N=4$.
+
+\begin{table}[htbp]
+\centering
+\caption{Fixed-product scans in original energy units. $H_2$ is the transverse quadrupole curvature on the stationary sphere, $\Delta E=E_{\rm best}-E_{S^2}$, and $u=\lambda_4/\lambda_1$. All best groups have nullities $1/4$.}
+\label{tab:fixed_product}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{$Nc_F=1.5$}&\multicolumn{4}{c}{$Nc_F=12$}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+$N$ & $H_2$ & $\Delta E$ & $u$ & Hits & $H_2$ & $\Delta E$ & $u$ & Hits\\
+\midrule
+$4$ & $-0.108$ & $-0.00012$ & $0.0152$ & $20/20$ & $-3.807$ & $-0.07035$ & $0.1224$ & $20/20$ \\
+$5$ & $-2.437$ & $-0.07029$ & $0.3430$ & $20/20$ & $-13.531$ & $-1.00740$ & $0.4077$ & $20/20$ \\
+$6$ & $-3.917$ & $-0.20804$ & $0.5431$ & $19/20$ & $-19.665$ & $-2.39735$ & $0.5711$ & $20/20$ \\
+$7$ & $-4.926$ & $-0.37513$ & $0.6726$ & $8/10$ & $-23.819$ & $-3.97369$ & $0.6716$ & $8/10$ \\
+$8$ & $-5.647$ & $-0.55523$ & $0.7725$ & $10/10$ & $-26.778$ & $-5.63041$ & $0.7562$ & $8/10$ \\
+$9$ & $-6.183$ & $-0.74100$ & $0.8469$ & $9/10$ & $-28.969$ & $-7.31626$ & $0.8210$ & $9/10$ \\
+$10$ & $-6.593$ & $-0.92900$ & $0.9041$ & $6/10$ & $-30.642$ & $-9.01030$ & $0.8723$ & $8/10$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Full Hessians and Finite-Chain Euclidean HMC Diagnostics}
+\label{sec:hessian_and_hmc}
+
+\subsection{Full-space quadratic stability modulo symmetry zero modes}
+
+To test local stability at the baseline $N=4$ and $N=6$ stationary points, we compute their complete Hessian matrices in the $U(N)$-invariant Frobenius inner product $\sum_{\mu=1}^4 \Tr(\delta h_\mu^2) = \sum_{\mu}\bigl[\sum_i (\delta h_{\mu,ii})^2 + 2\sum_{i<j}((\mathrm{Re}\,\delta h_{\mu,ij})^2 + (\mathrm{Im}\,\delta h_{\mu,ij})^2)\bigr]$ (weighting off-diagonal real coordinates by $w_{\mathrm{off}} = 2$ and diagonal entries by $w_d = 1$, giving $H_{\mathrm{Frob}} = W^{-1/2} H W^{-1/2}$).
+
+The pure action~\eqref{eq:S_pure_p22} is invariant under: (i) $4$ scalar shifts $h_\mu \mapsto h_\mu + c_\mu\one_N$; (ii) $N^2-1$ $SU(N)$ unitary gauge conjugations $h_\mu \mapsto U h_\mu U^\dagger$; and (iii) $6$ $SO(4)$ global rotations $h_\mu \mapsto O_{\mu\nu} h_\nu$. For a linear infinitesimal symmetry generator $T$ (gauge or rotation), invariance gives $\nabla S(x)^{T}\,Tx = 0$ for all $x$; differentiating once more yields $H(x)\,Tx = -T^{T}\nabla S(x)$, which vanishes at stationary points (and $Hc = 0$ directly for the constant shift directions $c$). At a stationary irreducible four-axis configuration with no continuous combined gauge--rotation stabilizer, this produces $4 + (N^2-1) + 6 = N^2 + 9$ exact Hessian zero modes; at stationary $S^2_4$, the $3$ $SO(3)$ rotations are already generated by $SU(4)$ conjugation, leaving $4 + 15 + 3 = 22$ exact Hessian zero modes.
+
+\begin{proposition}[Numerical Full-Space Frobenius Hessian Stability and Symmetry-Orbit Rank at $N=4,6$]
+\label{prop:full_hessian}
+At $(\alpha, c_F, \delta^2) = (1.0, 0.25, 0.005)$ (Ancillary Script~3, central finite-difference step $10^{-5}$, zero tolerance $10^{-4}$), explicit construction of the symmetry tangent generators ($4$ shifts, $N^2-1$ $SU(N)$ commutators, $6$ $SO(4)$ rotations) in orthonormal Frobenius coordinates (SVD cutoff $10^{-8} s_{\max}$) confirms:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{$N=4$ fuzzy $S^2_4$ ($64 \times 64$ Frobenius Hessian).} At the radially optimized stationary point $E_{\min} = 8.345179$ ($\|g\|_\infty = 2.7\times 10^{-15}$), $H_{\mathrm{Frob}}$ has $0$ negative eigenvalues, $22$ zero modes matching the numerically verified rank-$22$ symmetry tangent orbit ($\|H_{\mathrm{Frob}} Q_{\mathrm{sym}}\|_2 = 1.50\times 10^{-8}$, zero-subspace projector difference $\|Q_{\mathrm{sym}}Q_{\mathrm{sym}}^T - Q_{\mathrm{zero}}Q_{\mathrm{zero}}^T\|_2 = 3.01\times 10^{-8}$), and $42/42$ strictly positive physical fluctuation modes, with lowest physical multiplet the marginal $5$-fold $l=2$ quadrupole at $0.02832$ (followed by $6.62143$; largest eigenvalue $40.14$).
+  \item \textbf{$N=6$ four-axis minimum ($144\times144$).} With the starts of Proposition~\ref{prop:s2_inflation}, $19/20$ runs reach $E_{\min}=15.363204$ within $10^{-6}$. At the best endpoint (seed $13$, $\|g\|_\infty=3.3\times10^{-8}$) the Hessian has $0$ negative, $45$ zero and $99$ positive modes. The symmetry orbit has rank $45$, with $\|H_{\mathrm{Frob}}Q_{\mathrm{sym}}\|_2=5.23\times10^{-7}$ and projector difference $6.48\times10^{-6}$. The softest eigenvalue is $0.01472$, followed by a pair at $4.33500$, then $4.72780$, $5.44451$ and $6.71002$. The largest is $51.84$.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Parameter sensitivity of the $N=4$ quadrupole margin.}
+The full Hessians and HMC runs use the baseline point $(\alpha, c_F, \delta^2) = (1, 0.25, 0.005)$, where the $S^2_4$ stability margin is small. Script~3 therefore evaluates the transverse $l=2$ quadrupole eigenvalue on $S^2_N$ (Rayleigh quotient of the Frobenius Hessian on the normalized harmonic $h_4 \propto J_3^2 - \frac{j(j+1)}{3}\one$, an exact eigenvector by $SU(2)$ Schur and the $h_4\mapsto -h_4$ reflection) on a $7$-point grid. At the baseline it reproduces the full-Hessian value $+0.02832$ at $N=4$ and gives $-2.1206$ at $N=5$. Varying one parameter at a time, the $N=4$ margin is $+0.0826$ ($\alpha=0.8$), $-0.0291$ ($\alpha=1.2$), $+0.0772$ ($c_F=0.2$), $-0.0243$ ($c_F=0.3$), $+0.0409$ ($\delta^2=0.0025$), and $+0.0035$ ($\delta^2=0.01$), whereas the $N=5$ quadrupole stays tachyonic throughout ($-1.7953$ to $-2.4373$). The local stability of $S^2_4$, and hence the location of the $S^2_N\to$ four-axis crossover between $N=4$ and $N=5$, is thus parameter-dependent: a $20\%$ increase of $\alpha$ or $c_F$ already destabilizes $S^2_4$, while the $N=5$ curvature stays negative on this grid.
+
+\subsection{Hot and cold starts, soft modes, and equipartition}
+
+To address (Q4) of Section~\ref{sec:intro}, we sample the finite-dimensional Gibbs measure
+\begin{equation}
+  P_\beta[h_1,\dots,h_4] \;\propto\; \exp\!\bigl(-\beta\, S_{\mathrm{pure}}[h_1,\dots,h_4]\bigr)
+  \label{eq:boltzmann}
+\end{equation}
+on the $4(N^2-1)$ traceless coordinates, removing the four noncompact shift directions. We use the Frobenius mass matrix $W$ and Hamiltonian $H=\beta S_{\mathrm{pure}}+p^TW^{-1}p/2$. Leapfrog updates project both coordinates and momenta onto the traceless subspace. Proposals undergo a Metropolis test. A numerical guard rejects nonfinite states, coordinates larger than $10^6$ in modulus or $\max_i\alpha e_i^2>200$, where $e_i$ are Dirac eigenvalues. No measurement triggered the guard.
+
+\paragraph{Starts and adaptation.}
+For~\eqref{eq:boltzmann} each $N=4$ run starts with a fresh Gaussian configuration of coordinate scale $0.15$. The first hot $N=6$ stage uses scale $0.08$. Both start with $\epsilon_0=0.6/\sqrt{\beta\lambda_{\max}(H_{\rm Frob})}$. Subsequent hot stages at $N=6$ inherit the preceding final state and use $\epsilon_0=\epsilon_{\rm prev}\sqrt{\beta_{\rm prev}/\beta}$. Each cold stage starts at the centered $N=6$ minimum with $\epsilon_0$ set to the corresponding hot stage's tuned step. The configuration draws and all trajectory streams have distinct seeds (see \path{anc/README.md}). The annealing and step-size transfers couple the stages.
+
+Each run adapts $\ln\epsilon$ toward acceptance $0.78$ with gain $1.2/\sqrt{t+1}$ starting at $t=0$. The exponential of the mean over the second half fixes the nominal step. We round $0.5/\epsilon$ to the nearest integer for $n_{\rm leap}$, bounded below by $2$ and above by $100$ at $N=4$ or $120$ at $N=6$. During thermalization and measurement a uniform $10\%$ jitter in either direction changes the step at fixed $n_{\rm leap}$ once per trajectory. The adaptation, thermalization and measurement windows contain $(40,20,240)$ trajectories at $N=4$ and $(30,10,180)$ at $N=6$. Every measured endpoint, including repeats after rejections, contributes to the means.
+
+For each series we sum autocorrelations starting at lag one, adding $1/2$, up to the first Sokal window $W_s\ge5\tau_{\rm int}(W_s)$. We floor the estimate at $1/2$. No window reached the half-series cutoff. The Monte Carlo standard error (MCSE) is $\sigma\sqrt{2\tau_{\rm int}/n_{\rm meas}}$. If the measure concentrates near the minimum orbit of Proposition~\ref{prop:full_hessian}, the Gaussian approximation in the transverse directions predicts
+\begin{equation}
+  2\beta\bigl(\langle S_{\mathrm{pure}} \rangle_\beta - E_{\min}\bigr) \;\longrightarrow\; n_{\mathrm{phys}}
+  \qquad (n_{\mathrm{phys}} = 42 \text{ at } N=4,\quad n_{\mathrm{phys}} = 99 \text{ at } N=6).
+  \label{eq:equipartition}
+\end{equation}
+\paragraph{One-dimensional soft-mode estimate.}
+To estimate departures from~\eqref{eq:equipartition}, Script~3 measures the even part of the action on a straight line $x_*+tv$ with $v^TWv=1$. For $N=4$ we choose $\delta h_4=\operatorname{diag}(1,-1,-1,1)/2$ in the quadrupole multiplet. For $N=6$ we convert the lowest positive Frobenius eigenvector to coordinate components using $W^{-1/2}$. Write $V(t)=\lambda t^2/2+c_4t^4$ for the even Taylor polynomial after subtracting the minimum. With $g=\nabla S$, put
+\[
+ A(t)=\frac{v^T[g(x_*+tv)-g(x_*-tv)]}{2t},\qquad
+ K(t)=\frac{A(t)-A(t/2)}{3t^2}.
+\]
+Since $A(t)=\lambda+4c_4t^2+O(t^4)$, we estimate $c_4$ by $[4K(t/2)-K(t)]/3$ at $t=0.004$. We obtain $(\lambda,c_4)=(0.028323,15.69744)$ and $(0.014718,11.61727)$ at $N=4,6$ respectively. For soft multiplicity $m=5,1$, respectively, define
+\[
+ b_\beta=\frac{\int_{\mathbb R}\beta V(t)e^{-\beta V(t)}\,\dd t}
+                   {\int_{\mathbb R}e^{-\beta V(t)}\,\dd t},
+ \qquad Q_\beta=n_{\rm phys}-m+2m b_\beta .
+\]
+Quadrature after $u=(\beta c_4)^{1/4}t$ satisfies $\langle\beta tV'(t)\rangle=1$ to $10^{-10}$. At $N=4$ and $\beta=80,200$, $b_\beta=0.255334,0.258371$, giving $Q_\beta=39.553,39.584$. At $N=6$ and $\beta=100,200,400$, $b_\beta=0.253617,0.255097,0.257172$, giving $98.507,98.510,98.514$. This estimate assigns each soft direction the same one-dimensional integral. It omits mode coupling, odd terms and the change in orbit volume.
+
+\begin{proposition}[Finite-chain diagnostics at the baseline point]
+\label{prop:euclidean_hmc}
+At $(1,0.25,0.005)$ the $14$ measurement windows in Tables~\ref{tab:hmc_results} and~\ref{tab:hmc_diagnostics} give the following comparisons.
+\begin{enumerate}
+\item \textbf{Shell and fourth axis.} At $\beta=1$ the mean relative shell widths are $0.973$ and $1.131$ at $N=4,6$, respectively. In the ordered samples at $\beta=80$--$400$ the shells narrow and the gaps increase. At $N=4$ the fourth-axis ratio peaks at $0.298$ at $\beta=20$ and falls to $0.1275(41)$ at $\beta=200$. At $N=6$ the hot and cold means at $200$ are $0.5193(50)$ and $0.5146(47)$. This contrast pertains to the baseline couplings only. Table~\ref{tab:fixed_product} shows why the $N=4$ trend cannot be assumed at fixed $Nc_F$.
+\item \textbf{Hot and cold starts.} For $N=6$ at $\beta=100,200,400$ the hot minus cold energy differences are $+0.0050,-0.0009,-0.0010$. Dividing by the quadrature sum of the two MCSEs gives $+0.46,-0.12,-0.25$. The largest absolute standardized difference among energy, fourth-axis ratio, relative width and gap is $1.79$ for the gap at $200$. These are descriptive comparisons given the shared tuning.
+\item \textbf{Equipartition.} At $N=4$, $2\beta\Delta E$ at $\beta=200$ agrees with $Q_\beta$, while the $\beta=80$ estimate is $3.2$ MCSEs lower. At $N=6$ the deficits $Q_\beta-2\beta\Delta E$ at $\beta=100,200,400$ are $2.63,1.96,1.00$ hot and $3.62,1.61,0.22$ cold. Fitting $A/\beta$ through zero with inverse MCSE-squared weights gives $A=288\pm134$ hot and $347\pm146$ cold, with weighted residual sums of squares $0.147$ and $0.144$ on two nominal degrees of freedom. The three points are compatible with a $1/\beta$ correction. Their uncertainties and possible interstage correlations preclude identifying its exponent or mechanism.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[htbp]
+\centering
+\caption{Gibbs averages at the baseline couplings. The first column gives $N$ and hot (H) or cold (C) start. Parentheses give MCSEs in the last digits. Here $\Delta E=\langle E\rangle-E_{\min}$, $u=\lambda_4/\lambda_1$ and $w=\Delta R^2/\bar R^2$. The gap uses the first singular value above the two compulsory chiral zeros.}
+\label{tab:hmc_results}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Run & $\beta$ & $\langle E\rangle$ & $2\beta\Delta E$ & $\langle u\rangle$ & $\langle w\rangle$ & $\langle\mathrm{gap}\rangle$\\
+\midrule
+4H & $1$ & $18.012(221)$ & $19.3(4)$ & $0.2503(149)$ & $0.973(22)$ & $0.0564(22)$ \\
+4H & $5$ & $10.992(81)$ & $26.5(8)$ & $0.2684(60)$ & $0.885(14)$ & $0.0612(16)$ \\
+4H & $20$ & $9.240(22)$ & $35.8(9)$ & $0.2976(67)$ & $0.659(9)$ & $0.1166(19)$ \\
+4H & $80$ & $8.5719(64)$ & $36.3(10)$ & $0.1974(65)$ & $0.363(8)$ & $0.1777(11)$ \\
+4H & $200$ & $8.4440(22)$ & $39.5(9)$ & $0.1275(41)$ & $0.247(5)$ & $0.1921(5)$ \\
+\midrule
+6H & $1$ & $35.789(721)$ & $40.9(14)$ & $0.4175(132)$ & $1.131(20)$ & $0.0310(16)$ \\
+6H & $5$ & $21.257(76)$ & $58.9(8)$ & $0.4652(66)$ & $1.040(14)$ & $0.0315(12)$ \\
+6H & $25$ & $17.257(47)$ & $94.7(23)$ & $0.5171(75)$ & $0.753(9)$ & $0.0838(13)$ \\
+6H & $100$ & $15.8426(74)$ & $95.9(15)$ & $0.5002(87)$ & $0.405(5)$ & $0.1279(6)$ \\
+6H & $200$ & $15.6046(40)$ & $96.6(16)$ & $0.5193(50)$ & $0.296(4)$ & $0.1336(5)$ \\
+6H & $400$ & $15.4851(31)$ & $97.5(25)$ & $0.5230(39)$ & $0.215(3)$ & $0.1367(4)$ \\
+\midrule
+6C & $100$ & $15.8376(78)$ & $94.9(16)$ & $0.5024(83)$ & $0.411(6)$ & $0.1288(7)$ \\
+6C & $200$ & $15.6055(61)$ & $96.9(24)$ & $0.5146(47)$ & $0.294(4)$ & $0.1348(4)$ \\
+6C & $400$ & $15.4861(22)$ & $98.3(18)$ & $0.5154(40)$ & $0.216(3)$ & $0.1368(3)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Sampler diagnostics for Table~\ref{tab:hmc_results}. The nominal trajectory length is $\tau=\epsilon n_{\rm leap}$. Acc.\ is the accepted fraction, $C=\langle e^{-\Delta H}\rangle$ is the unclipped Creutz average with MCSE, and $M=\max|\Delta H|$. The final two columns give integrated autocorrelation times in trajectories.}
+\label{tab:hmc_diagnostics}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Run & $\beta$ & $\epsilon$ & $n_{\rm leap}$ & $\tau$ & Acc. & $C$ & $M$ & $\tau_{\rm int}^E$ & $\tau_{\rm int}^u$\\
+\midrule
+4H & $1$ & $0.071432$ & $7$ & $0.5000$ & $0.7458$ & $0.970(72)$ & $31.70$ & $0.69$ & $2.94$ \\
+4H & $5$ & $0.044639$ & $11$ & $0.4910$ & $0.8292$ & $1.028(37)$ & $1.87$ & $1.75$ & $0.58$ \\
+4H & $20$ & $0.024940$ & $20$ & $0.4988$ & $0.8417$ & $0.973(23)$ & $1.32$ & $1.36$ & $0.55$ \\
+4H & $80$ & $0.014121$ & $35$ & $0.4943$ & $0.8708$ & $1.001(22)$ & $1.21$ & $1.56$ & $0.76$ \\
+4H & $200$ & $0.008340$ & $60$ & $0.5004$ & $0.9125$ & $1.005(17)$ & $0.75$ & $1.35$ & $0.71$ \\
+\midrule
+6H & $1$ & $0.053936$ & $9$ & $0.4854$ & $0.7944$ & $0.975(37)$ & $7.45$ & $2.64$ & $1.82$ \\
+6H & $5$ & $0.039087$ & $13$ & $0.5081$ & $0.7778$ & $1.005(41)$ & $3.12$ & $0.84$ & $0.54$ \\
+6H & $25$ & $0.020336$ & $25$ & $0.5084$ & $0.8500$ & $1.017(33)$ & $1.74$ & $2.38$ & $0.59$ \\
+6H & $100$ & $0.010187$ & $49$ & $0.4992$ & $0.8278$ & $1.009(36)$ & $1.37$ & $1.13$ & $0.90$ \\
+6H & $200$ & $0.008993$ & $56$ & $0.5036$ & $0.7833$ & $1.005(48)$ & $2.72$ & $1.37$ & $0.70$ \\
+6H & $400$ & $0.007071$ & $71$ & $0.5020$ & $0.7333$ & $1.053(70)$ & $2.98$ & $2.92$ & $0.57$ \\
+\midrule
+6C & $100$ & $0.010708$ & $47$ & $0.5033$ & $0.8000$ & $0.992(40)$ & $1.52$ & $1.13$ & $0.98$ \\
+6C & $200$ & $0.008061$ & $62$ & $0.4998$ & $0.7333$ & $0.951(37)$ & $1.51$ & $3.62$ & $0.66$ \\
+6C & $400$ & $0.005164$ & $97$ & $0.5009$ & $0.8667$ & $1.016(35)$ & $1.57$ & $1.67$ & $0.79$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The runs use $136{,}131$ gradient evaluations including initial states. All Creutz averages are within $1.35$ MCSEs of unity. Forward and reversed leapfrog trajectories at the nominal hot $\beta=200$ steps give position and momentum errors $(9.79\times10^{-15},4.03\times10^{-13})$ at $N=4$ ($60$ steps) and $(1.24\times10^{-14},3.82\times10^{-13})$ at $N=6$ ($56$ steps). These checks address numerical integration. The finite chains cannot establish global mixing or thermodynamic stability.
+
+\section{Conclusions and Reproducibility}
+\label{sec:conclusions}
+
+Table~\ref{tab:p22_scorecard} separates exact restrictions from numerical observations. Allowing anticommutators can flatten the entire squared spectrum. In the commutator sector the unavoidable kernel is smallest on the two-sphere, but many configurations share that nullity. The transverse curvature and energy comparisons then distinguish configurations at the same size and couplings. In particular, the apparent boundary between $N=4$ and $N=5$ moves with the normalization. A large-$N$ extrapolation requires a specified path in coupling space.
+
+\begin{table}[htbp]
+\centering
+\caption{Results and scope for the four questions of Section~\ref{sec:intro}.}
+\label{tab:p22_scorecard}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{5.3cm}@{}}
+\toprule
+Result & Finding & Scope \\
+\midrule
+No-Go H\newline Thm.~\ref{thm:nogo_h} &
+$D^2=x_*\one$ is attainable by a scalar at every size and by traceless or normalized steered data at even size. &
+The steered construction leaves $h_\mu$ free. Remark~\ref{rem:connected_flat_n2} gives a connected flat example.\\
+\addlinespace
+No-Go I\newline Thm.~\ref{thm:nogo_i}, Cor.~\ref{cor:ramgoolam_exclusion} &
+The parity bound holds with multiplicities. The Guralnik--Ramgoolam bound is $8n^2(n+2)$. On $z_A=\pm i z_K\ne0$ the two kernels are $32,48$ at $n=1$ and $288,384$ at $n=2$. &
+The sampled real/generic rays at $n=1$ give at most $24$. Table~\ref{tab:modules} covers $N=4,\ldots,12$. Exclusion as $\delta^2\to0$ is at fixed size.\\
+\addlinespace
+Mass sum\newline Thm.~\ref{thm:ko6_factorization}, Prop.~\ref{prop:ko6_hierarchy} &
+Heavy-only weights give $18/20$ commuting endpoints. Each light-weight suite gives $20/20$ connected endpoints. &
+The Pfaffian identity is exact. The weighted proxy is qualitative and the counts describe starts at $N=6$.\\
+\addlinespace
+Two-sphere\newline Thm.~\ref{thm:s2_exact_spec}, Prop.~\ref{prop:s2_inflation} &
+The exact kernel has dimension four. At baseline, four-axis candidates have lower energies for $N=5,\ldots,10$. &
+Both fixed-$Nc_F$ scans give a negative quadrupole curvature already at $N=4$.\\
+\addlinespace
+Hessian and HMC\newline Props.~\ref{prop:full_hessian}, \ref{prop:euclidean_hmc} &
+The physical mode counts are $42$ and $99$. The $N=6$ hot and cold deficits decrease through $\beta=400$. &
+Baseline couplings only. Short chains and three ordered temperatures at $N=6$ limit the scaling test.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Remaining open frontiers.}
+Four focused problems define the next step of Part~III:
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Large-$N$ geometry of the four-axis configurations.} Extending Proposition~\ref{prop:s2_inflation} beyond $N=10$ (and proving the $l=2$ tachyon sign analytically for all $N \ge 5$) to test whether $\lambda_4/\lambda_1 \to 1$, $\Delta R^2/\bar R^2 \to 0$, and the spectral dimension $d_s(\sigma) \to 3$ emerge cleanly in the large-$N$ limit, and identifying the exact algebraic family of these minimal-nullity four-axis crystals.
+  \item \emph{Physical nature of the soft mode at $N=6$.} Determining whether the isolated soft Hessian eigenvalue $\lambda_{46} = 0.01472$ (well below the gap at $4.335$) represents a discrete-to-continuum breathing/shape deformation mode that scales toward a continuum field mode at large $N$, or a finite-$N$ symmetry-breaking artifact.
+  \item \emph{Stabilizing $A_\mu$ or explaining the self-modular projection.} Theorem~\ref{thm:nogo_h} proves that unconstrained relative anticommutators $A_\mu$ admit exact flat-squared global minima for every $N$ and, for even $N$, even on the traceless and normalized steered submanifolds (with free $h_\mu$). For odd $N$ under the traceless or normalized-steered constraints the question is open: the two-axis ansatz $a_1 = h_1$, $a_2 = -h_2$ requires $(a_1 \pm a_2)^2 \propto \one$ with $\Tr a_\mu = 0$, forcing even $N$, and its normalized-steered version acquires unequal trace shifts $b_1 \neq b_2$ and a non-flat spectrum at odd $N$ (Remark~\ref{rem:even}). Identifying a principled modular or spectral-action mechanism (such as coupling $A_\mu$ to a separate kinetic weight or matching condition~\cite{XX}) that keeps $A_\mu$ suppressed or geometric remains open.
+  \item \emph{Fluctuations around the emergent crystal and infrared contact with Part~I.} Extracting effective gauge and metric perturbations around the four-axis fuzzy crystal and testing their low-energy focusing behavior against Part~I's causal-diamond bounds~\cite{VII,VIII} remains the overarching target of Part~III.
+\end{enumerate}
+
+\paragraph{Ancillary reproducibility.}
+Three Python scripts in \path{anc/} accompany the paper. Script~1 checks collapse, representation counts, phase lines and the finite-regulator energies. Script~2 checks the mass sum, exact two-sphere spectrum, transverse Hessians and optimization suites. Script~3 checks the full Hessians, soft-mode quadratures and HMC diagnostics. The reference environment used Python~3.12.10, NumPy~2.5.3 and SciPy~1.18.1 with single-threaded BLAS. The commands in \path{anc/README.md} use \texttt{python -O -B -W error} with \texttt{PYTHONHASHSEED=0}. Every verification guard remains active under optimization. \path{anc/SHA256SUMS.txt} covers the scripts, their LF-terminated JSON outputs and the README. Last-bit changes in linear algebra can change optimization paths and HMC trajectories on other platforms.
+
+\paragraph{Disclosure.}
+Generative AI disclosure. The author used language models from OpenAI (Generative Pre-trained Transformer), Anthropic (Claude) and Google (Gemini) to assist with mathematical derivations, symbolic and numerical verification scripting, literature cross-checking, manuscript preparation, translation and language editing. The ancillary material provides deterministic symbolic checks and numerical evaluations of the reported identities and benchmarks. The author assumes full responsibility for the entire content, accuracy and integrity of the manuscript. Generative AI tools are not listed as authors.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{2pt plus 0.5pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{AzumaEtAl2004} T.~Azuma, S.~Bal, K.~Nagao, and J.~Nishimura, \emph{Nonperturbative studies of fuzzy spheres in a matrix model with the Chern--Simons term}, JHEP \textbf{05} (2004) 005, \href{https://arxiv.org/abs/hep-th/0401038}{hep-th/0401038}.
+\bibitem{Barrett2015} J.~W.~Barrett, \emph{Matrix geometries and fuzzy spaces as finite spectral triples}, J.\ Math.\ Phys.\ \textbf{56} (2015) 082301, \href{https://arxiv.org/abs/1502.05383}{arXiv:1502.05383}.
+\bibitem{Barrett2024} J.~W.~Barrett, \emph{Fermion integrals for finite spectral triples}, J.\ Phys.\ A:\ Math.\ Theor.\ \textbf{57} (2024) 455201, \href{https://arxiv.org/abs/2403.18428}{arXiv:2403.18428}.
+\bibitem{BarrettDruceGlaser2019} J.~W.~Barrett, P.~Druce, and L.~Glaser, \emph{Spectral estimators for finite non-commutative geometries}, J.\ Phys.\ A:\ Math.\ Theor.\ \textbf{52} (2019) 275203, \href{https://arxiv.org/abs/1902.03590}{arXiv:1902.03590}.
+\bibitem{BarrettGlaser2016} J.~W.~Barrett and L.~Glaser, \emph{Monte Carlo simulations of random non-commutative geometries}, J.\ Phys.\ A:\ Math.\ Theor.\ \textbf{49} (2016) 245001, \href{https://arxiv.org/abs/1510.01377}{arXiv:1510.01377}.
+\bibitem{CarowWatamuraWatamura1997} U.~Carow-Watamura and S.~Watamura, \emph{Chirality and Dirac operator on noncommutative sphere}, Commun.\ Math.\ Phys.\ \textbf{183} (1997) 365--382, \href{https://arxiv.org/abs/hep-th/9605003}{hep-th/9605003}.
+\bibitem{Connes1996} A.~Connes, \emph{Gravity coupled with matter and the foundation of non-commutative geometry}, Commun.\ Math.\ Phys.\ \textbf{182} (1996) 155--176, \href{https://arxiv.org/abs/hep-th/9603053}{hep-th/9603053}.
+\bibitem{DelgadilloBlandoOConnorYdri2008} R.~Delgadillo-Blando, D.~O'Connor, and B.~Ydri, \emph{Geometry in transition: A model of emergent geometry}, Phys.\ Rev.\ Lett.\ \textbf{100} (2008) 201601, \href{https://arxiv.org/abs/0712.3011}{arXiv:0712.3011}.
+\bibitem{DolanOConnor2003} B.~P.~Dolan and D.~O'Connor, \emph{A fuzzy three sphere and fuzzy tori}, JHEP \textbf{10} (2003) 060, \href{https://arxiv.org/abs/hep-th/0306231}{hep-th/0306231}.
+\bibitem{Duane1987} S.~Duane, A.~D.~Kennedy, B.~J.~Pendleton, and D.~Roweth, \emph{Hybrid Monte Carlo}, Phys.\ Lett.\ B \textbf{195} (1987) 216--222.
+\bibitem{Glaser2017} L.~Glaser, \emph{Scaling behaviour in random non-commutative geometries}, J.\ Phys.\ A:\ Math.\ Theor.\ \textbf{50} (2017) 275201, \href{https://arxiv.org/abs/1612.00713}{arXiv:1612.00713}.
+\bibitem{GlaserStern2021} L.~Glaser and A.~B.~Stern, \emph{Reconstructing manifolds from truncations of spectral triples}, J.\ Geom.\ Phys.\ \textbf{159} (2021) 103921 (preprint entitled \emph{Reconstructing manifolds from truncated spectral triples}), \href{https://arxiv.org/abs/1912.09227}{arXiv:1912.09227}.
+\bibitem{GrosseKlimcikPresnajder1995} H.~Grosse, C.~Klim\v{c}\'{\i}k, and P.~Pre\v{s}najder, \emph{Field theory on a supersymmetric lattice}, Commun.\ Math.\ Phys.\ \textbf{185} (1997) 155--175, \href{https://arxiv.org/abs/hep-th/9507074}{hep-th/9507074}.
+\bibitem{GuralnikRamgoolam2001} Z.~Guralnik and S.~Ramgoolam, \emph{On the polarization of unstable D0-branes into non-commutative odd spheres}, JHEP \textbf{02} (2001) 032, \href{https://arxiv.org/abs/hep-th/0101001}{hep-th/0101001}.
+\bibitem{HessamEtAl2022} H.~Hessam, M.~Khalkhali, N.~Pagliaroli, and L.~S.~Verhoeven, \emph{From noncommutative geometry to random matrix theory}, J.\ Phys.\ A:\ Math.\ Theor.\ \textbf{55} (2022) 413002, \href{https://arxiv.org/abs/2204.14216}{arXiv:2204.14216}.
+\bibitem{KhalkhaliPagliaroli2021} M.~Khalkhali and N.~Pagliaroli, \emph{Phase transition in random noncommutative geometries}, J.\ Phys.\ A:\ Math.\ Theor.\ \textbf{54} (2021) 035202, \href{https://arxiv.org/abs/2006.02891}{arXiv:2006.02891}.
+\bibitem{KhalkhaliPagliaroliVerhoeven2024} M.~Khalkhali, N.~Pagliaroli, and L.~S.~Verhoeven, \emph{Large $N$ limit of fuzzy geometries coupled to fermions}, J.\ Math.\ Phys.\ \textbf{66} (2025) 053502, \href{https://arxiv.org/abs/2405.05056}{arXiv:2405.05056}.
+\bibitem{Madore1992} J.~Madore, \emph{The fuzzy sphere}, Class.\ Quant.\ Grav.\ \textbf{9} (1992) 69--87.
+\bibitem{OConnorDolanVachovski2013} D.~O'Connor, B.~P.~Dolan, and M.~Vachovski, \emph{Critical behaviour of the fuzzy sphere}, JHEP \textbf{12} (2013) 085, \href{https://arxiv.org/abs/1308.6512}{arXiv:1308.6512}.
+\bibitem{Ramgoolam2001} S.~Ramgoolam, \emph{On spherical harmonics for fuzzy spheres in diverse dimensions}, Nucl.\ Phys.\ B \textbf{610} (2001) 461--488, \href{https://arxiv.org/abs/hep-th/0105006}{hep-th/0105006}.
+\bibitem{Ramgoolam2002} S.~Ramgoolam, \emph{Higher dimensional geometries related to fuzzy odd-dimensional spheres}, JHEP \textbf{10} (2002) 064, \href{https://arxiv.org/abs/hep-th/0207111}{hep-th/0207111}.
+\bibitem{VII} \AuthorName, \emph{Matter-Coupled Causal-Diamond Area-Deficit Squares, Non-Abelian Characteristic Ward Identities, and Species-Scale Survival Bounds}, companion preprint~VII (2026).
+\bibitem{VIII} \AuthorName, \emph{Unified Fuzzy-Horizon Spectral Geometry, Exact Nonlinear Einstein-Frame Focusing, and Nonlocal Resummed Spectral-Action Gravity Bounds}, companion preprint~VIII (2026).
+\bibitem{XV} \AuthorName, \emph{Ghost-Free Entire Spectral Action, Two-Stage Pati--Salam Stability, and the 4D Matrix-Geometry Phase Diagram}, companion preprint~XV (2026).
+\bibitem{XVII} \AuthorName, \emph{An Entire-Function Spectral Action for Ghost-Free Quantum Gravity and Pati--Salam Unification}, companion Flagship preprint~XVII (2026).
+\bibitem{XX} \AuthorName, \emph{The Spectral Unitarity Trilemma: Single-Trace and Lichnerowicz No-Go Theorems (Levels 1--3) and a Clifford-Graded Tomboulis--Kuz'min Super-Renormalizable Completion}, companion preprint~XX (2026).
+\bibitem{XXI} \AuthorName, \emph{Modular-Register Realization of Barrett Spectral Geometry: Single-Factor Rigidity, Bott-Periodic Dimension Constraints, the Entropic Ghost Obstruction, and Chiral Spherical Condensation}, companion Part~III preprint~XXI (2026).
+
+\end{thebibliography}
+\end{document}

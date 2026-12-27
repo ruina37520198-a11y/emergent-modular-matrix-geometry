@@ -1,0 +1,811 @@
+\pdfoutput=1
+\ifdefined\XeTeXversion\pdfoutput=0\relax\fi
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+
+\numberwithin{equation}{section}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{numresult}[theorem]{Numerical Result}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Srel}{S_{\mathrm{rel}}}
+\newcommand{\lent}{\lambda_{\mathrm{ent}}}
+\newcommand{\Vpert}{\mathcal{V}}
+
+\newcommand{\AuthorName}{ruina37520198-a11y}
+\newcommand{\AuthorAffiliation}{Independent Researcher, Taiwan}
+
+\hypersetup{
+  pdftitle={Coincident-Brane Chiral Repulsion, Local Relative-Entropy Stabilization in a Parameter Window, Exact Fuzzy-Sphere Tachyon Mechanics, and Fixed-Background Dirac Propagation Fronts and Commutator Bounds},
+  pdfauthor={ruina37520198-a11y}
+}
+
+\title{\large\bfseries Coincident-Brane Chiral Repulsion,\\[2pt]
+Local Relative-Entropy Stabilization in a Parameter Window,\\[2pt]
+Exact Fuzzy-Sphere Tachyon Mechanics, and\\[2pt]
+Fixed-Background Dirac Propagation Fronts\\[2pt]and Commutator Bounds\\[8pt]
+\normalsize\mdseries Part~III-A, Proof Module~3 (Paper~XXIII) \\[1pt]of the Entire-Function Spectral Action Program}
+
+\author{\normalsize \AuthorName\\[3pt]\small\emph{\AuthorAffiliation}\\[2pt]\small\href{https://orcid.org/0009-0005-2916-6121}{ORCID: 0009-0005-2916-6121}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study a finite matrix Dirac operator with an entire spectral action and a regulated fermion determinant. We add a Umegaki relative-entropy penalty for the local stability test and hold the geometry fixed for propagation.
+(i) For $k$ coincident copies of a three-axis background of size $N_0$ and Dirac nullity $n_0$, separation along the fourth axis produces a curvature pole $-kn_0c_F/(N_0\delta^2)$. The curvature is negative at radial stationarity for $\delta^2<kN_0c_F$. On fixed four-axis backgrounds every separation axis is unstable for sufficiently small $\delta$. At $N=12$ the energy ordering of a reducible two-sheet configuration and an irreducible crystal reverses as the regulator decreases.
+(ii) For a minimal Dirac kernel, traceless anticommutator perturbations cancel the pole. Local relative-entropy stabilization of the fuzzy sphere $S^2_4$ requires a parameter window. At $\alpha=1$ and $\delta^2=0.005$ the Schur threshold diverges as $c_F$ approaches the estimated quadrupole crossing $0.27728$ from below.
+(iii) An exact Wigner-$6j$ formula for the transverse Hessian gives numerical tachyon onsets for $L=2,3,4$ at $N=5,7,9$ at the baseline point $c_F=0.25$ with the same $\alpha,\delta^2$. The sign beyond the scan through $N=50$ remains open.
+(iv) We derive commutator bounds and compute fixed-background Dirac propagation fronts. A diagonal quadrupole deformation shifts wavepacket arrival times while preserving the pole-to-pole Connes distance. Threshold crossings establish neither microcausality nor a universal speed.
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% ===========================================================================
+\section{Introduction and Series Context}
+\label{sec:intro}
+
+Part~III of the \emph{Modular Fuzzy-Null Quantum Gravity} series asks how much of a four-dimensional spectral geometry can be generated from a finite observable algebra $\Acal=M_N(\mathbb{C})$, faithful modular states, and an explicit modular-register Dirac operator, without presupposing a metric or causal structure. Preprint~1 (Paper~XXI~\cite{Ou2026XXI}) realized Barrett's $(4,0)$ finite spectral triples~\cite{Barrett2015} in a $k=2$ modular register and identified chiral spherical condensation under the entire-function master action of Papers~XV and~XVII~\cite{Ou2026XV,Ou2026XVII}. Preprint~2 (Paper~XXII~\cite{Ou2026XXII}) then proved two structural no-go theorems (No-Go~H: exact flat-spectrum collapse once the relative anticommutators $A_\mu$ are restored; No-Go~I: an $SO(4)$-equivariant zero-mode obstruction on Guralnik--Ramgoolam fuzzy three-spheres~\cite{GuralnikRamgoolam2001}), identified the infrared regulator $\delta^2$ with internal KO-$6$ squared masses, observed numerical transverse $l=2$ tachyons of Madore's fuzzy two-sphere $S^2_N$~\cite{Madore1992,GrosseKlimcikPresnajder1996} at $N=5,6,7$, and tested local and finite-chain Euclidean HMC~\cite{Duane1987} stability of the $N=6$ four-axis Phase~III crystal. All operator conventions, optimization recipes and analytic arguments needed below are stated self-containedly in this manuscript.
+
+The present Preprint~3 of Part~III addresses the four frontiers that Preprint~2 left open:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(Q\arabic{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \emph{Coincident branes.} Can stacking $k$ coincident copies of a fuzzy geometry, the matrix-model route to non-Abelian $U(k)$ gauge symmetry~\cite{Witten1996,Myers1999}, survive the chiral fermion determinant, and how do reducible two-sheet configurations compete with irreducible crystals at $N=12$?
+  \item \emph{Regulating eight-matrix collapse.} No-Go~H showed that unconstrained $A_\mu$ admits exact flat-squared global minima. Where exactly does the destabilizing $O(1/\delta^2)$ chiral force act on the $A_\mu$ sector, and can the Umegaki quantum relative entropy~\cite{Umegaki1962} on the normalized steered modular submanifold stabilize it?
+  \item \emph{Analytic tachyon mechanics.} Can the numerical $S^2_N$ transverse tachyons be derived in closed form for all $N$, what symmetry do the resulting four-axis crystals select, and what is the nature of the isolated $N=6$ soft mode?
+  \item \emph{Real-time causal structure.} Does the self-modular Dirac operator $D_K$, used as a Lorentzian generator, obey short-time and separation-dependent commutator bounds, produce operational (threshold-based) propagation fronts compatible with the Connes spectral distance~\cite{Connes1994,IochumKrajewskiMartinetti2001}, and exhibit antipodal focusing on the emergent geometries?
+\end{enumerate}
+
+The answers are organized as four proved theorems (plus a general four-axis corollary and a revival lemma) and four finite-$N$ numerical results, backed by three self-contained NumPy/SciPy verification scripts in \texttt{anc/}:
+\begin{itemize}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{No-Go~J (Theorem~\ref{thm:nogo_j}, Corollary~\ref{cor:nogo_j_general}) and the $N=12$ branch-ordering reversal (Proposition~\ref{prop:n12}).} For $k$ coincident copies of any three-axis background, brane separation along axis~$4$ anticommutes with $D_K$, giving a closed-form energy profile whose curvature carries the exact pole $-kn_0c_F/(N_0\delta^2)$, $n_0=\dim\ker D^{(0)}\ge4$, and is strictly negative at every radially stationary stack with $\delta^2<kN_0c_F$. Corollary~\ref{cor:nogo_j_general} extends the instability to arbitrary four-axis backgrounds $h^{(0)}\in\Herm(N_0)^4$ and every separation axis $\mu$, proving $S'(0)=0$ and $S''(0)=-(kc_F/(N_0\delta^2))\|P_0(\Gamma^\mu\otimes\one)P_0\|_F^2+O(1)$ with $\|P_0(\Gamma^\mu\otimes\one)P_0\|_F^2\ge4$. At each fixed background, stacked geometric branes are therefore chirally repulsive for sufficiently small $\delta$. The faithful order-zero bimodule $M_k(\mathbb{C})$ with $J_F(Y)=Y^\dagger$ tested in Paper~XXIV~\cite{Ou2026XXIV}, obstruction~(iii), reproduces No-Go~J identically. Whether a non-Abelian internal factor can evade it while preserving the real structure remains open. Among the tested $N=12$ branches, the reducible two-sheet $S^2_6\oplus S^2_6$ configuration beats the irreducible Kramers crystal at $\delta^2=0.005$ while the order reverses at $\delta^2=5\times10^{-4}$.
+  \item \textbf{Exact pole cancellation (Theorem~\ref{thm:pole_cancel}) and Umegaki stabilization (Proposition~\ref{prop:umegaki}).} On minimal-kernel backgrounds ($\ker D_K=\mathbb{C}^4\otimes\one_N$), the $O(1/\delta^2)$ pole of the anticommutator sector is carried entirely by the traces $\Tr a_\mu$; traceless directions have finite curvature as $\delta\to0$. A relative-entropy penalty on the normalized steered submanifold gives a fixed-configuration flat-versus-$S^2_4$ crossing lower bound $\lent=44.799015$ and an estimated local threshold hierarchy $9.3479\le 45.8082\le 32292.48$ for $N=4$ at the baseline point. The coupled threshold diverges as the quadrupole crossing is approached from below.
+  \item \textbf{Exact Wigner-$6j$ Daleckii--Krein formula (Theorem~\ref{thm:dk6j}) and spontaneous Kramers crystals (Proposition~\ref{prop:kramers}).} The transverse $h_4$ Hessian of $S^2_N$ reduces to an exact closed-form sum over Wigner $6j$ symbols~\cite{Edmonds1957} with $O(N)$ terms for fixed $L$. Double-precision evaluation of this closed form for $N=3,\dots,50$ confirms the exact $L=1$ Goldstone zero mode, places the $L=2,3,4$ tachyon onsets at $N=5,7,9$ at the baseline point, and reveals higher-$L$ crossovers from $N=14$. The $N=6,8,10,12$ four-axis crystals carry an anti-unitary $K^2=-1$ Kramers symmetry~\cite{Kramers1930} verified to residual $<10^{-10}$ with sign pattern $(-1,-1,-1,+1)$ on the centered principal Gram axes (together with a rotation-invariant $K^2=+1$ partner on the degenerate Gram pair at $N=6,8,12$), and their spectral-dimension peaks climb monotonically. The $N=6$ soft mode is a transverse, non-breathing, quartically stiffened shape mode.
+  \item \textbf{Causal freeze-out, commutator bounds, and Connes distance (Theorem~\ref{thm:lightcone}, Lemma~\ref{lem:revival}) and operational propagation fronts (Numerical Result~\ref{res:focusing}).} Commuting Phase~I configurations freeze signalling between mutually commuting projections in their commutant (in particular, their joint spectral projections); the Heisenberg commutator of orthogonal projections obeys the universal short-time Lipschitz bound $C(t)\le\min(\frac12,|t|\,L_{D_K}(P_0))$ (which, unlike lattice Lieb--Robinson bounds~\cite{LiebRobinson1972}, is independent of the target projection and becomes vacuous for $|t|\ge1/(2L_{D_K}(P_0))$) together with a separation-dependent ladder-nilpotency bound of order $2|m-m'|-1$ on $S^2_N$; on $S^2_N$, $[D_K,\pi(f)]$ reduces $L_{D_K}$ to the Grosse--Pre\v{s}najder / Grosse--Klim\v{c}\'ik--Pre\v{s}najder spinorial fuzzy-sphere Dirac seminorm~\cite{GrossePresnajder1995,GrosseKlimcikPresnajder1997}, recovering the exact $J_3$-eigenstate Connes distance $\sum_{k=1}^{N-1}(k(N-k))^{-1/2}\to\pi$ of D'Andrea, Lizzi and V\'arilly~\cite{DAndreaLizziVarilly2013}; and this pole-to-pole distance is proved to be invariant under diagonal quadrupole deformation, even though wavepacket arrival times shift. Throughout, \emph{propagation front} (or operational light-cone) means the threshold-crossing time observed numerically (Section~\ref{sec:lightcone}); exact microcausality and a universal metric velocity are not claimed.
+\end{itemize}
+
+\paragraph{Scope boundaries.}
+Theorems~\ref{thm:nogo_j}, \ref{thm:pole_cancel}, \ref{thm:dk6j} and~\ref{thm:lightcone}, Corollary~\ref{cor:nogo_j_general}, Lemma~\ref{lem:revival}, and Proposition~\ref{prop:umegaki}(1)--(2) are analytic statements, each cross-checked numerically to near machine precision. Propositions~\ref{prop:n12}, \ref{prop:umegaki}(3) and~\ref{prop:kramers} and Numerical Result~\ref{res:focusing} report deterministic \texttt{fp64} finite-$N$ computations ($N\le 12$ for optimizations, $N\le 50$ for the closed-form scan). The sign of the $S^2_N$ tachyon is obtained by double-precision evaluation of the exact closed form for $N\le 50$ only (not by an interval-arithmetic certificate); beyond that we offer an asymptotic heuristic whose constant-$\kappa$ premise remains untested. The dynamical origin of $\lent$, coupled eight-matrix HMC, odd-$N$ and continuum limits, gravitational backreaction, and the coupling to $\Acal_F$ remain open (Section~\ref{sec:conclusions}).
+
+\subsection{Conventions and the Daleckii-Krein second variation}
+\label{sec:conventions}
+
+We fix all operator and coordinate conventions self-containedly (matching Preprints~1 and~2 of Part~III~\cite{Ou2026XXI,Ou2026XXII}). The modular-register bimodule is $\Hcal_M=\mathbb{C}^4\otimes M_N(\mathbb{C})$, equipped with the Hilbert--Schmidt (Frobenius) inner product $\langle\Psi,\Phi\rangle=\Tr(\Psi^\dagger\Phi)$, Jordan--Wigner Clifford matrices $\gamma^1,\dots,\gamma^4=(\sigma_x\otimes\one_2,\sigma_y\otimes\one_2,\sigma_z\otimes\sigma_x,\sigma_z\otimes\sigma_y)$, chirality $\gamma_5=\sigma_z\otimes\sigma_z$, and Hermitian axials $\Gamma^\mu:=i\gamma^\mu\gamma_5$ satisfying $\{\Gamma^\mu,\Gamma^\nu\}=2\delta^{\mu\nu}\one_4$ and $\{\Gamma^\mu,\gamma_5\}=0$. Left and right multiplications on $M_N(\mathbb{C})$ are $L(a)X=aX$ and $R(b)X=Xb$, and $\ad_h=L(h)-R(h)$. The self-modular and full eight-matrix Dirac operators are
+\begin{equation}
+  D_K[h]=\sum_{\mu=1}^4\Gamma^\mu\otimes\ad_{h_\mu},\qquad
+  D_{\mathrm{mod}}[a,h]=\sum_{\mu=1}^4\gamma^\mu\otimes\{a_\mu,\cdot\}+D_K[h],
+  \label{eq:dirac_ops}
+\end{equation}
+with $a_\mu,h_\mu\in\Herm(N)$, and the regulated chiral entire-function action is
+\begin{equation}
+\begin{aligned}
+  S_{\mathrm{pure}}[D]&=\frac{1}{4N}\Tr\bigl(D^2e^{\alpha D^2}\bigr)-\frac{c_F}{4}\ln\det\bigl(D^2+\delta^2\one\bigr)=\sum_i V_{\delta,N}(\lambda_i^2),\\
+  V_{\delta,N}(x)&=\frac{xe^{\alpha x}}{4N}-\frac{c_F}{4}\ln(x+\delta^2),
+\end{aligned}
+  \label{eq:action}
+\end{equation}
+where $\lambda_i$ runs over the $4N^2$ eigenvalues of $D$, and $V'_{\delta,N}(x)=\frac{(1+\alpha x)e^{\alpha x}}{4N}-\frac{c_F}{4(x+\delta^2)}$. Throughout, $(\alpha,c_F)=(1.0,0.25)$ and $\delta^2=0.005$ unless stated otherwise. A Hermitian matrix $A\in\Herm(N)$ is packed into $N^2$ real coordinates $(A_{11},\dots,A_{NN},\mathrm{Re}\,A_{12},\mathrm{Im}\,A_{12},\dots)$, so that $\Tr(A^2)=\sum_r w_r x_r^2$ with diagonal weights $w_r=1$ and off-diagonal weights $w_r=2$; orthonormal Frobenius coordinates are $y_r=\sqrt{w_r}\,x_r$, in which all Hessians below are reported. We write $\Delta_{\mathrm{mod}}[h]:=\sum_\mu\ad_{\tilde h_\mu}^2$ for the modular Laplacian on $M_N(\mathbb{C})$ ($\tilde h_\mu=h_\mu-\frac{\Tr h_\mu}{N}\one_N$), whose kernel is the commutant of $\{h_\mu\}$, and use the shorthand $\ker=p/q$ for $(\dim\ker\Delta_{\mathrm{mod}},\dim\ker D_K)=(p,q)$. Thus $\ker=1/4$ denotes an irreducible configuration with minimal Dirac kernel $\ker D_K=\mathbb{C}^4\otimes\one_N$, and $\ker=2/8$ a two-block reducible one.
+
+At fixed $N$, set $y=\alpha x$. Then
+\[
+  4N\alpha V_{\delta,N}(x)=ye^y-(\alpha Nc_F)\ln(y+\alpha\delta^2)
+                          +(\alpha Nc_F)\ln\alpha .
+\]
+Thus in coordinates $\sqrt{\alpha}\,D$ the stationary points and Hessian signs of the pure action depend on the couplings only through $\alpha Nc_F$ and $\alpha\delta^2$. Equivalently, for $s=Nc_F/12>0$ put $x=s x_m$. Dividing $4NV$ by $s$ gives the master potential $x_m e^{\alpha_m x_m}-12\ln(x_m+\delta_m^2)$ up to a constant, with
+$\alpha_m=\alpha Nc_F/12$ and $\delta_m^2=12\delta^2/(Nc_F)$. The baseline scan therefore moves along $\alpha_m=N/48$.
+
+Write $g(\lambda):=V_{\delta,N}(\lambda^2)$, so that $S_{\mathrm{pure}}=\Tr g(D)$, $g'(\lambda)=2\lambda V'_{\delta,N}(\lambda^2)$ and $g''(0)=2V'_{\delta,N}(0)$. For a Hermitian perturbation $D(\varepsilon)=D_0+\varepsilon\Vpert$ with $D_0=\sum_\alpha\lambda_\alpha|u_\alpha\rangle\langle u_\alpha|$, the Daleckii--Krein formula~\cite{DaleckiiKrein1965,Bhatia1997} gives the divided-difference second variation of the trace~\cite{vanSuijlekom2011},
+\begin{equation}
+  \frac{\dd^2}{\dd\varepsilon^2}\Tr g\bigl(D(\varepsilon)\bigr)\Big|_{\varepsilon=0}=\sum_{\alpha,\beta}\bigl|\langle u_\alpha|\Vpert|u_\beta\rangle\bigr|^2\,g^{[1]}(\lambda_\alpha,\lambda_\beta),
+  \label{eq:dk}
+\end{equation}
+where, for brevity, $g^{[1]}:=(g')^{[1]}$ denotes the first divided difference of $g'$: $(g')^{[1]}(x,y)=\frac{g'(x)-g'(y)}{x-y}$ for $x\neq y$ and $(g')^{[1]}(x,x)=g''(x)$.
+Splitting the spectrum into the kernel $Z=\ker D_0$ (projector $P_Z$) and its complement, and using $g''(0)=\frac{1}{2N}-\frac{c_F}{2\delta^2}$ and $g^{[1]}(0,\lambda)=2V'_{\delta,N}(\lambda^2)$ for $\lambda\neq 0$, gives the three-block decomposition
+\begin{equation}
+\begin{aligned}
+  \frac{\dd^2 S_{\mathrm{pure}}}{\dd\varepsilon^2}\Big|_0
+  &=\|P_Z\Vpert P_Z\|_F^2\Bigl(\frac{1}{2N}-\frac{c_F}{2\delta^2}\Bigr)
+  +4\sum_{z\in Z,\,n\notin Z}|\langle u_z|\Vpert|u_n\rangle|^2\,V'_{\delta,N}(\lambda_n^2)\\
+  &\quad+\sum_{n,n'\notin Z}|\langle u_n|\Vpert|u_{n'}\rangle|^2\,g^{[1]}(\lambda_n,\lambda_{n'}).
+\end{aligned}
+  \label{eq:three_block}
+\end{equation}
+At a fixed background whose nonzero spectrum is bounded away from zero, the last two blocks stay bounded as $\delta\to 0$. Hence the entire $O(1/\delta^2)$ part of the second variation of any linear family $D_0+\varepsilon\Vpert$ is $-\frac{c_F}{2\delta^2}\|P_Z\Vpert P_Z\|_F^2$. We call this the \emph{pole principle}; it drives Sections~\ref{sec:nogo_j} and~\ref{sec:pole_umegaki}.
+
+% ===========================================================================
+\section{Coincident-Brane Chiral Repulsion and Branch-Ordering Reversal}
+\label{sec:nogo_j}
+
+\subsection{No-Go J: exact chiral repulsion of coincident branes}
+
+In matrix models, $k$ coincident copies of a background $h^{(0)}$, realized as $h_\nu=\one_k\otimes h^{(0)}_\nu$, carry an unbroken $U(k)$ that rotates the copies; the block-off-diagonal fluctuations are the would-be non-Abelian gauge and adjoint Higgs fields~\cite{Witten1996,Myers1999}. Theorem~\ref{thm:nogo_j} proves exact chiral repulsion in closed form for three-axis stacks (including strict negativity at every finite $\delta^2<kN_0c_F$ when the stack is radially stationary), and Corollary~\ref{cor:nogo_j_general} extends the $O(1/\delta^2)$ instability to arbitrary four-axis backgrounds and every separation axis. (For non-stationary fixed backgrounds at fixed $\delta>0$, a sufficiently large radial rescaling can make the positive $V'$ terms dominate, so the fixed-background statement is not uniform in $\|h^{(0)}\|$.)
+
+\begin{theorem}[No-Go~J: Coincident-Brane Chiral-Repulsion Theorem]
+\label{thm:nogo_j}
+Let $N_0\ge 2$, let $h^{(0)}_1,h^{(0)}_2,h^{(0)}_3\in\Herm(N_0)$ be arbitrary with $h^{(0)}_4=0$, and let $D^{(0)}=\sum_{a=1}^3\Gamma^a\otimes\ad_{h^{(0)}_a}$ act on $\mathbb{C}^4\otimes M_{N_0}(\mathbb{C})$ with $n_0:=\dim\ker D^{(0)}\ge 4$. For $k\ge 2$ and $N=kN_0$ consider the coincident stack $h_a=\one_k\otimes h^{(0)}_a$ ($a=1,2,3$), $h_4=0$, with $D_0=D_K[h]$, and a brane-separation direction $\delta h_4=\varepsilon\,T\otimes\one_{N_0}$ with $T\in\Herm(k)$ traceless and $\|T\otimes\one_{N_0}\|_F=1$, i.e.\ $N_0\Tr T^2=1$. Let $\Vpert_T:=\Gamma^4\otimes\ad_{T\otimes\one_{N_0}}$ and let $t_1,\dots,t_k$ be the eigenvalues of $T$. Then:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item $\{D_0,\Vpert_T\}=0$, and the energy profile along the separation is exactly
+  \begin{equation}
+    S(\varepsilon)=\sum_{i,j=1}^{k}\;\sum_{\lambda\in\mathrm{Spec}\,D^{(0)}}V_{\delta,N}\bigl(\lambda^2+\varepsilon^2(t_i-t_j)^2\bigr)\qquad(\varepsilon\in\mathbb{R}),
+    \label{eq:nogoj_profile}
+  \end{equation}
+  with eigenvalues counted with multiplicity.
+  \item $S'(0)=0$ and the second variation is
+  \begin{equation}
+    S''(0)=\frac{4k}{N_0}\sum_{\lambda\in\mathrm{Spec}\,D^{(0)}}V'_{\delta,kN_0}(\lambda^2).
+    \label{eq:nogoj_curv}
+  \end{equation}
+  \item Separating the kernel,
+  \begin{equation}
+    S''(0)=-\frac{k\,n_0\,c_F}{N_0\,\delta^2}+\frac{n_0}{N_0^2}+\frac{4k}{N_0}\sum_{\lambda\neq 0}V'_{\delta,kN_0}(\lambda^2).
+    \label{eq:nogoj_pole}
+  \end{equation}
+  Hence $S''(0)=-\frac{kn_0c_F}{N_0\delta^2}+O(1)$ as $\delta\to 0$ at fixed $h^{(0)}$, so $S''(0)\to-\infty$ and the separation is tachyonic for all sufficiently small $\delta$. Moreover, if the stack is radially stationary for the $N=kN_0$ action ($\sum_\lambda\lambda^2V'_{\delta,kN_0}(\lambda^2)=0$) and $\delta^2<kN_0c_F$, then $S''(0)<0$ strictly at that finite $\delta$ without any small-$\delta$ restriction. For a minimal-kernel background ($\ker D^{(0)}=\mathbb{C}^4\otimes\one_{N_0}$, $n_0=4$) the pole is $-4kc_F/(N_0\delta^2)$; in general $n_0\ge4$ and the pole coefficient is at most $-4kc_F/N_0$. (Irreducibility alone does not force $n_0=4$: $h^{(0)}=(\sigma_x,\sigma_y,0)$ on $M_2(\mathbb{C})$ is irreducible with $n_0=8$.)
+  \item The value~\eqref{eq:nogoj_curv} is the same for every normalized traceless $T$, so the Hessian at the stack has at least $k^2-1$ eigenvalues $\le S''(0)$. If $h^{(0)}_a=rJ_a$ is the fuzzy sphere $S^2_{N_0}$, the subspace $\mathfrak{su}(k)\otimes\one_{N_0}$ on the fourth axis is an exact Hessian eigenspace with eigenvalue $S''(0)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Identify $M_N(\mathbb{C})=M_k(\mathbb{C})\otimes M_{N_0}(\mathbb{C})$. For matrix units $E_{ij}$ of $M_k$ in an eigenbasis of $T$, $\ad_{\one_k\otimes h^{(0)}_a}(E_{ij}\otimes X)=E_{ij}\otimes[h^{(0)}_a,X]$ and $\ad_{T\otimes\one}(E_{ij}\otimes X)=\tau_{ij}E_{ij}\otimes X$ with $\tau_{ij}:=t_i-t_j$. Each subspace $\Hcal_{ij}:=\mathbb{C}^4\otimes E_{ij}\otimes M_{N_0}$ is therefore invariant under both $D_0$ and $\Vpert_T$, with $D_0|_{\Hcal_{ij}}\cong D^{(0)}$ and $\Vpert_T|_{\Hcal_{ij}}\cong\tau_{ij}\,\Gamma^4\otimes\one$. Since $\{\Gamma^a,\Gamma^4\}=0$ for $a=1,2,3$, we get $\{D^{(0)},\Gamma^4\otimes\one\}=0$, hence $\{D_0,\Vpert_T\}=0$ and $(D_0+\varepsilon\Vpert_T)^2|_{\Hcal_{ij}}\cong (D^{(0)})^2+\varepsilon^2\tau_{ij}^2\one$. The eigenvalues of $D(\varepsilon)^2$ are thus $\lambda^2+\varepsilon^2\tau_{ij}^2$, and since $S_{\mathrm{pure}}$ depends only on the spectrum of $D^2$, \eqref{eq:nogoj_profile} follows, proving~(a). Profile~\eqref{eq:nogoj_profile} is even in $\varepsilon$, so $S'(0)=0$ and $S''(0)=2\sum_{ij}\tau_{ij}^2\sum_\lambda V'_{\delta,N}(\lambda^2)$. With $\Tr T=0$ we have $\sum_{ij}\tau_{ij}^2=2k\Tr T^2-2(\Tr T)^2=2k/N_0$, which gives~\eqref{eq:nogoj_curv} and~(b). For~(c), the $n_0$ zero eigenvalues contribute $\frac{4k}{N_0}n_0V'_{\delta,N}(0)=\frac{4kn_0}{N_0}\bigl(\frac{1}{4N}-\frac{c_F}{4\delta^2}\bigr)$, which equals the first two terms of~\eqref{eq:nogoj_pole} because $N=kN_0$. The nonzero eigenvalues of the fixed $D^{(0)}$ are bounded away from zero, so the last sum stays bounded as $\delta\to 0$, while the first term diverges to $-\infty$. Finally $n_0\ge 4$ because $\mathbb{C}^4\otimes\one_{N_0}\subset\ker D^{(0)}$. If in addition $\sum_\lambda\lambda^2V'_{\delta,N}(\lambda^2)=0$ and $\delta^2<N c_F$, then $V'_{\delta,N}(0)<0<\lim_{x\to\infty}V'_{\delta,N}(x)$ and $V''_{\delta,N}(x)=\frac{\alpha(2+\alpha x)e^{\alpha x}}{4N}+\frac{c_F}{4(x+\delta^2)^2}>0$ on $[0,\infty)$, so $V'_{\delta,N}$ has a unique zero $x_*>0$ and $(\lambda^2-x_*)V'_{\delta,N}(\lambda^2)\ge0$ for all $\lambda$, strictly for $\lambda=0$; hence $x_*\sum_\lambda V'_{\delta,N}(\lambda^2)=-\sum_\lambda(\lambda^2-x_*)V'_{\delta,N}(\lambda^2)<0$, giving $S''(0)<0$. For~(d), the curvature depends on $T$ only through $N_0\Tr T^2=1$, so the restriction of the Hessian quadratic form to the $(k^2-1)$-dimensional space $\{\Gamma^4\otimes\ad_{T\otimes\one}\}$ is $S''(0)$ times the identity, and the Courant--Fischer theorem gives at least $k^2-1$ eigenvalues $\le S''(0)$. For $S^2_{N_0}$, the action is invariant under $h_4\mapsto-h_4$, implemented on $\mathbb{C}^4$ by the unitary $\chi_3=-i\Gamma^1\Gamma^2\Gamma^3$, which commutes with $\Gamma^{1,2,3}$ and anticommutes with $\Gamma^4$; hence the Hessian does not mix the $h_4$ block with $h_{1,2,3}$. Within the $h_4$ block the quadratic form is invariant under conjugation by $SU(k)\otimes SU(2)$ (combined with the compensating $SO(3)$ rotation of the axes $1$--$3$, which fixes the background), and $\mathfrak{su}(k)\otimes\one_{N_0}$ is the unique (adjoint $\otimes$ singlet) isotypic component of $M_k\otimes M_{N_0}$, so Schur's lemma makes it an exact eigenspace.
+\end{proof}
+
+\begin{corollary}[Universal Four-Axis Coincident-Brane Instability]
+\label{cor:nogo_j_general}
+Let $h^{(0)}=(h^{(0)}_1,\dots,h^{(0)}_4)\in\Herm(N_0)^4$ be an arbitrary four-axis background ($N_0\ge2$) with $D^{(0)}=D_K[h^{(0)}]$, kernel projector $P_0$ onto $\ker D^{(0)}$, and $n_0:=\dim\ker D^{(0)}\ge4$. For $k\ge2$, $N=kN_0$, any separation axis $\mu\in\{1,2,3,4\}$, and any traceless $T\in\Herm(k)$ with $N_0\Tr T^2=1$, set $h_\nu=\one_k\otimes h^{(0)}_\nu$ and perturb $\delta h_\mu=\varepsilon\,T\otimes\one_{N_0}$ ($\Vpert_{T,\mu}=\Gamma^\mu\otimes\ad_{T\otimes\one_{N_0}}$). Then $S(-\varepsilon)=S(\varepsilon)$, so $S'(0)=0$, and
+\begin{equation}
+  S''(0)=\Bigl(\frac{1}{N_0^2}-\frac{k\,c_F}{N_0\,\delta^2}\Bigr)\|P_0(\Gamma^\mu\otimes\one)P_0\|_F^2+R_{\delta,\mu}(h^{(0)}),
+  \quad 4\le\|P_0(\Gamma^\mu\otimes\one)P_0\|_F^2\le n_0,
+  \label{eq:nogoj_cor}
+\end{equation}
+where $R_{\delta,\mu}(h^{(0)})$ is independent of $T$ and stays bounded as $\delta\to0$. In particular, the $1/\delta^2$ pole coefficient is at most $-4kc_F/N_0<0$ (equalling $-4kc_F/N_0$ whenever $n_0=4$ and $-kn_0c_F/N_0$ whenever $(\Gamma^\mu\otimes\one)\ker D^{(0)}\subset\ker D^{(0)}$), so the stack Hessian has at least $k^2-1$ eigenvalues $\le S''(0)<0$ along axis $\mu$ for all sufficiently small $\delta$.
+\end{corollary}
+
+\begin{proof}
+On each invariant block $\Hcal_{ij}=\mathbb{C}^4\otimes E_{ij}\otimes M_{N_0}(\mathbb{C})$, $D(\varepsilon)|_{\Hcal_{ij}}\cong D^{(0)}+\varepsilon\tau_{ij}(\Gamma^\mu\otimes\one)$ with $\tau_{ji}=-\tau_{ij}$; pairing $(i,j)$ with $(j,i)$ gives $S(-\varepsilon)=S(\varepsilon)$ and $S'(0)=0$. The stack kernel projector is $P_Z=\bigoplus_{i,j}(\one_{E_{ij}}\otimes P_0)$, so $\|P_Z\Vpert_{T,\mu}P_Z\|_F^2=(\sum_{ij}\tau_{ij}^2)\|P_0(\Gamma^\mu\otimes\one)P_0\|_F^2=\frac{2k}{N_0}\|P_0(\Gamma^\mu\otimes\one)P_0\|_F^2$, and~\eqref{eq:three_block} yields the decomposition~\eqref{eq:nogoj_cor} with $R_{\delta,\mu}$ equal to $\frac{2k}{N_0}$ times the single-copy zero--nonzero and nonzero--nonzero Daleckii--Krein blocks of $\Gamma^\mu\otimes\one$. Finally, let $P_{\mathrm{triv}}\le P_0$ project onto $\mathbb{C}^4\otimes\mathbb{C}\one_{N_0}\subset\ker D^{(0)}$; orthogonal compression to a subprojection cannot increase the Frobenius norm, so $\|P_0(\Gamma^\mu\otimes\one)P_0\|_F^2\ge\|P_{\mathrm{triv}}(\Gamma^\mu\otimes\one)P_{\mathrm{triv}}\|_F^2=\Tr((\Gamma^\mu)^2)=4$, while $\|P_0(\Gamma^\mu\otimes\one)P_0\|_F^2\le\|(\Gamma^\mu\otimes\one)P_0\|_F^2=\Tr P_0=n_0$.
+\end{proof}
+
+\paragraph{Verification.}
+Ancillary Script~1 evaluates~\eqref{eq:nogoj_curv} and~\eqref{eq:nogoj_cor} and compares them with direct Richardson-extrapolated central finite differences of the exact chiral-block energy (Table~\ref{tab:nogoj}). The stack spectra reproduce the $k^2$-fold single-copy spectra to $\le 5.22\times10^{-15}$, $\|\{D_0,\Vpert_T\}\|=0.0$ on the three-axis stacks (including $T=\mathrm{diag}(1,1,-2)/\sqrt{12}$ on $3\times S^2_2$), and the scaled Richardson errors are $\le 1.71\times10^{-8}$ for the fuzzy-sphere rows ($\le 3.88\times10^{-8}$ for the Phase~III rows). For $2\times\mathrm{PhaseIII}_{N_0=5}$ ($N=10$, seed $205$, $n_0=4$, $\ker D_K=16$, radially rescaled by $s_*=1.174514$ for the $N=10$ action), all four axes are tachyonic: Corollary~\ref{cor:nogo_j_general} gives a zero--zero block $-79.84$ ($-80.0$ from $-4kc_F/(N_0\delta^2)$), a vanishing zero--nonzero block ($\le 4.32\times10^{-29}$), and positive nonzero--nonzero parts $11.108174$, $12.952211$, $5.893126$ and $4.985633$ on axes $1$--$4$. Script~1 also verifies $n_0>4$ directly: an irreducible three-axis background $0.25(\sigma_x,\sigma_y,0,0)$ on $M_2(\mathbb{C})$ ($k=2$, $n_0=8$, curvature $-397.014232$, pole $-400.0$, Richardson error $5.66\times10^{-10}$), and a genuine Gram-rank-$4$ four-axis background $(0.30\sigma_x\oplus0.25\sigma_x,0.30\sigma_y\oplus0.25\sigma_y,0\oplus0.25\sigma_z,0.10\one_2\oplus(0.20\sigma_z-0.10\one_2))$ on $M_4(\mathbb{C})$ ($k=2$, $n_0=12$, centered Gram eigenvalues $(0.305,0.305,0.2225,0.0225)$, nonzero Dirac gap $0.1562$), where $\|P_0(\Gamma^\mu\otimes\one)P_0\|_F^2=(8,8,12,12)$ exercises the strict bounds $4<8<12$ with curvatures $(-199.776023,-199.776023,-294.928180,-292.317052)$ and Richardson errors $\le 3.29\times10^{-8}$.
+
+\begin{table}[t]
+\centering
+\caption{No-Go~J (Theorem~\ref{thm:nogo_j} and Corollary~\ref{cor:nogo_j_general}) benchmarks from Ancillary Script~1 ($\alpha=1.0$, $c_F=0.25$, $\delta^2=0.005$). Top: exact separation curvature~\eqref{eq:nogoj_curv}--\eqref{eq:nogoj_cor} versus Richardson finite differences; the pole column is the $1/\delta^2$ term ($-4kc_F/(N_0\delta^2)$ for these $n_0=4$ backgrounds). The $2\times\mathrm{PhaseIII}_5$ rows ($h_4^{(0)}\neq0$) use the exact Daleckii--Krein evaluation of Corollary~\ref{cor:nogo_j_general}. Bottom: full $144\times144$ orthonormal Frobenius Hessian of $2\times S^2_3$ ($N=6$, $E=18.310487$, $\|g\|_\infty=1.45\times10^{-14}$, finite-difference step $10^{-5}$).}
+\label{tab:nogoj}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} l c c c r r r @{}}
+\toprule
+Configuration & $N$ & $\ker D_K$ & $r_*$ & Pole & Exact curvature & Richardson FD \\
+\midrule
+$2\times S^2_3$ & $6$ & $16$ & $0.314796$ & $-133.3333$ & $-144.956383$ & $-144.956380$ \\
+$2\times S^2_4$ & $8$ & $16$ & $0.254176$ & $-100.0000$ & $-117.540404$ & $-117.540405$ \\
+$3\times S^2_2$ & $6$ & $36$ & $0.463567$ & $-300.0000$ & $-306.972987$ & $-306.972986$ \\
+$2\times\mathrm{PhaseIII}_5$, axis 1 & $10$ & $16$ & --- & $-80.0000$ & $-68.731826$ & $-68.731824$ \\
+$2\times\mathrm{PhaseIII}_5$, axis 2 & $10$ & $16$ & --- & $-80.0000$ & $-66.887789$ & $-66.887788$ \\
+$2\times\mathrm{PhaseIII}_5$, axis 3 & $10$ & $16$ & --- & $-80.0000$ & $-73.946874$ & $-73.946872$ \\
+$2\times\mathrm{PhaseIII}_5$, axis 4 & $10$ & $16$ & --- & $-80.0000$ & $-74.854367$ & $-74.854364$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{8.2cm} @{}}
+\toprule
+Full Hessian of $2\times S^2_3$ & Verified outcome \\
+\midrule
+Inertia (negative, zero, positive) & $(21,39,84)$ \\
+Symmetry tangent space & rank $39$ ($4$ translations $+$ $32$ independent $\mathfrak{su}(6)$ commutators $+$ $3$ rotations $h_a\to h_4$); $\|HQ_{\mathrm{sym}}\|_F=6.96\times10^{-8}$; projector difference $5.92\times10^{-9}$ \\
+Higgs separation $\mathfrak{su}(2)\otimes\one_3$, axis 4 & $-144.95638$ ($\times3$); relative error $9.98\times10^{-9}$ versus the exact value \\
+Tangential $T\otimes\one_3$, axes 1--3 & exact Daleckii--Krein curvature $-119.32515$ (tachyonic); full-Hessian $9$-fold eigenvalue $-119.396093$ \\
+Further negative modes & $-10.75947$ ($\times9$) \\
+Relative breathing $T\otimes J_a$ & $+25.391541$ ($\times3$, stabilizing); Daleckii--Krein $25.391541$, FD $25.391540$ \\
+Lowest positive eigenvalue & $3.631593$ (at least $10$-fold) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Anatomy of the $144\times144$ Hessian.}
+At the stationary stack $2\times S^2_3$ the full Hessian has $21$ negative, $39$ zero and $84$ positive eigenvalues. The $39$ zero modes coincide with an explicitly constructed symmetry tangent space: $4$ translations, the $35$ $\mathfrak{su}(6)$ commutators $i[T,h_\mu]$ of which $32$ are independent because of the $\mathfrak{su}(2)\otimes\one_3$ stabilizer inside $\mathfrak{su}(6)$, and $3$ rotations $h_a\to h_4$. The three rotations among $h_{1,2,3}$ are already generated by conjugation. The $21$ negative modes split as follows:
+\begin{itemize}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item a $3$-fold Higgs (transverse separation) multiplet at $-144.95638$, the exact eigenspace of Theorem~\ref{thm:nogo_j}(d);
+  \item tangential $\mathfrak{su}(2)\otimes\one_3$ directions on axes $1$--$3$, whose exact Daleckii--Krein curvature is $-119.32515$. On each block $\Hcal_{ij}$, $(D^{(0)}+\varepsilon\tau_{ij}(\Gamma^a\otimes\one))^2=(D^{(0)})^2+\varepsilon^2\tau_{ij}^2\one+2\varepsilon\tau_{ij}(\one_4\otimes\ad_{h^{(0)}_a})$; since $V''_{\delta,N}>0$ on $[0,\infty)$, $M\mapsto\Tr V_{\delta,N}(M)$ is convex, so pairing $\pm\tau_{ij}$ proves $S_{\mathrm{axis}\,a}(\varepsilon)\ge S_{\mathrm{axis}\,4}(\varepsilon)$ for all $\varepsilon$ and tangential curvature exceeds axis-$4$ curvature by a nonnegative divided-difference sum. The restricted $9\times9$ block has eigenvalues $-119.325149$ to $-119.325148$. Because this subspace is not invariant, the corresponding full-Hessian $9$-fold eigenvalue is $-119.396093$, slightly below the Rayleigh quotient as Courant--Fischer requires;
+  \item a further $9$-fold multiplet at $-10.75947$.
+\end{itemize}
+The relative breathing triplet $T\otimes J_a$ is stabilizing at $+25.391541$. Its kernel block vanishes ($\|P_Z\Vpert P_Z\|_F^2=1.3\times10^{-30}$, so there is no pole), and its zero--nonzero ($-1.476815$) and nonzero--nonzero ($+26.868356$) Daleckii--Krein parts sum to the eigenvalue.
+
+\paragraph{Physical implication.}
+A coincident stack has $\dim\ker D_K=k^2n_0$ (equal to $4k^2$ for minimal-kernel backgrounds, for example $16$ for $k=2$), and by Theorem~\ref{thm:nogo_j} and Corollary~\ref{cor:nogo_j_general} any separation $\delta h_\mu=\varepsilon T\otimes\one$ along any axis $\mu$ carries a negative $1/\delta^2$ curvature pole of magnitude at least $4kc_F/(N_0\delta^2)$. Under the chiral fermion determinant, zero-mode lifting along the brane-separation channel is energetically favourable without bound as $\delta\to 0$. At each fixed background $h^{(0)}\in\Herm(N_0)^4$ and sufficiently small $\delta$ (and at every finite $\delta^2<kN_0c_F$ for radially stationary three-axis stacks), unbroken $U(k)$ symmetry carried by stacked geometric branes is therefore not a stable phase of the chiral modular action at finite $N$. The finite remainder matters away from this limit. For $2\times\mathrm{PhaseIII}_5$ in Table~\ref{tab:nogoj}, subtracting the singular pole $-80$ gives $O(1)$ remainders from $+5.15$ to $+13.11$.
+
+Stack stability depends on the action and the diagnostic. In the matrix-model setting reviewed by Steinacker~\cite{Steinacker2010,Steinacker2024}, Anagnostopoulos et al.~\cite{Anagnostopoulos2005} found unstable coincident spheres in a supersymmetric model with a cubic term. Azuma et al.~\cite{Azuma2004} found metastable multi-sphere states in a bosonic Yang--Mills--Chern--Simons model. In another regime the two-loop calculation of Imai et al.~\cite{Imai2003} favoured $U(n)$. The contribution of No-Go~J is the closed-form $1/\delta^2$ zero-mode pole in the separation curvature of the regulated chiral determinant.
+
+An internal algebra in an almost-commutative product~\cite{Connes1996,ChamseddineConnes1997,ChamseddineConnesMarcolli2007} raises the same issue. For the faithful order-zero bimodule $M_k(\mathbb C)$ with $J_F(Y)=Y^\dagger$, symmetrization by $J_M\otimes J_F$ produces $\Gamma^\mu\otimes\ad_{A\otimes T}$ on $M_N\otimes M_k\simeq M_{kN}$. The background $h_\mu\otimes\one_k$ consists of identical copies, reproducing No-Go~J exactly (Paper~XXIV~\cite{Ou2026XXIV}, obstruction~(iii)). A real-structure-preserving non-Abelian internal factor that avoids this obstruction remains an open problem.
+
+\subsection{Observed N=12 branch-ordering reversal}
+
+No-Go~J shows that coincident branes repel. Two questions follow: where do separated sheets end up, and do they compete with irreducible crystals? We test this at $N=12$ with the exact $\gamma_5$ chiral-block energy $E=2\Tr V(BB^\dagger)$, where $D=\bigl(\begin{smallmatrix}0&B\\B^\dagger&0\end{smallmatrix}\bigr)$, verified at physical energy scales ($E\in[11.5,87.7]$) against the full $4N^2$ operator to absolute energy discrepancy $\le 1.43\times10^{-14}$ and gradient discrepancy $\le 5.47\times10^{-14}$ (with a genuine recomputation of the chiral objective at $c_F(1+10^{-5})$ shifting $E$ by $\ge 1.09\times10^{-4}$ against the unperturbed full reference, matching the analytic $\ln\det$ shift and confirming full double-precision sensitivity to the fermionic determinant). We also use the exact two-latitude ansatz $h_a=r_1J^{(n_1)}\oplus r_2J^{(n_2)}$, $h_4=c\,\one_{n_1}\oplus(-cn_1/n_2)\one_{n_2}$: two fuzzy spheres separated along the fourth axis, i.e.\ a candidate separated endpoint of the No-Go~J instability.
+
+\begin{proposition}[Observed $N=12$ Branch-Ordering Reversal among Tested Branches]
+\label{prop:n12}
+At $N=12$, $(\alpha,c_F)=(1.0,0.25)$ (Ancillary Script~1):
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Tested branches.} Unconstrained L-BFGS-B from seeds $212$--$215$ at $\delta^2=0.005$ gives the irreducible four-axis Kramers crystal ($\ker\Delta_{\mathrm{mod}}/\ker D_K=1/4$, $E=43.236975$, $\lambda_4/\lambda_1=0.9575$) individually on each of seeds $213,214,215$, with centered principal-axis $a_4$ doublet splitting $\le 1.25\times10^{-6}$, $K^2=-1$ conjugation residual $\le 3.63\times10^{-6}$ and $\|U_K\bar U_K+\one\|_F\le 1.44\times10^{-14}$ (polished to $6.13\times10^{-13}$ splitting and $1.39\times10^{-12}$ conjugation residual in Proposition~\ref{prop:kramers}). Seed $212$ instead converges to a separated two-sheet configuration ($\ker=2/8$, $E=43.216293$) consistent with $S^2_5\oplus S^2_7$, whose odd sheet sizes break $a_4$ doublet pairing (splitting $0.5678$). The two-latitude partitions $(6,6),(5,7),(4,8),(3,9)$ give $43.194677$, $43.216293$, $43.295724$ and $43.482425$ at $\delta^2=0.005$, and $44.829857$, $44.856497$, $44.951377$ and $45.164834$ at $\delta^2=5\times10^{-4}$. All have $\ker=2/8$ and strictly interior optima, and $S^2_6\oplus S^2_6$ is the lowest partition at both $\delta^2$. Every accepted solution converges under L-BFGS-B (\texttt{ftol} or projected-gradient \texttt{gtol} termination, \texttt{success} $=$ \texttt{True}) with full-space $\|g\|_\infty\le 1.53\times10^{-6}$ (maximum at seed $215$), below the acceptance threshold $2.5\times10^{-6}$.
+  \item \textbf{Reversal.} At $\delta^2=0.005$, $S^2_6\oplus S^2_6$ ($43.194677$, lowest of the four partitions) beats the Kramers crystal ($43.236975$, $\ker=1/4$): $E_{\mathrm{Kr}}-E_{6\oplus6}=+0.042299$. At $\delta^2=5\times10^{-4}$, the converged Kramers crystal ($44.484218$, $\ker=1/4$, $\|g\|_\infty=8.11\times10^{-7}$, $a_4$ doublet splitting $1.94\times10^{-7}$) beats $S^2_6\oplus S^2_6$ ($44.829857$, $\ker=2/8$): $E_{\mathrm{Kr}}-E_{6\oplus6}=-0.345639$.
+  \item \textbf{Intra-sheet stability.} Along the Frobenius-normalized $l=2$ deformation $Y_{2,0}\propto\mathrm{diag}(m^2-j(j+1)/3)$ ($j=5/2$) on the fourth axis, $S^2_6\oplus S^2_6$ is locally stable: the Richardson gradient-FD symmetric, single-sheet and antisymmetric curvatures are $10.528062$, $12.036305$ and $13.544547$ at $\delta^2=0.005$, and $10.547942$, $12.106877$ and $13.665812$ at $\delta^2=5\times10^{-4}$.
+\end{enumerate}
+\end{proposition}
+
+The reversal is driven by the zero-mode count. The reducible two-sheet configuration carries $\dim\ker D_K=8$, four more chiral zero modes than the irreducible crystal. Each zero mode contributes $\frac{c_F}{4}\ln(1/\delta^2)$ to~\eqref{eq:action}, so the zero-mode terms alone shift $E_{\mathrm{Kr}}-E_{6\oplus6}$ by $-c_F\ln 10=-0.575646$ when $\delta^2$ is lowered by a factor $10$. This is a zero-mode-only estimate: the nonzero-eigenvalue terms $-\frac{c_F}{4}\ln(\lambda^2+\delta^2)$ also depend on $\delta$, even at frozen configurations. The observed shift is $-0.387937$; we attribute the remainder to this nonzero-spectrum $\delta$-dependence together with possible relaxation of the branches, without separating the two contributions. Both branches lie far below the single fuzzy sphere $S^2_{12}$ ($46.030194$ at $\delta^2=0.005$ and $47.316738$ at $5\times10^{-4}$). Note also that each sheet of $S^2_6\oplus S^2_6$ is stable along $l=2$, whereas an isolated $S^2_6$ carries the $l=2$ tachyon $-3.917335$ (Theorem~\ref{thm:dk6j}). This is an \emph{observed} ordering among the tested branches; we do not claim an exhaustive global phase-boundary proof.
+
+% ===========================================================================
+\section{Exact Pole Cancellation and Local Relative-Entropy Stabilization}
+\label{sec:pole_umegaki}
+
+\subsection{Exact cancellation of the anticommutator pole}
+
+No-Go~H of Paper~XXII showed that restoring $A_\mu=\{a_\mu,\cdot\}$ allows exact flat collapse $D_{\mathrm{mod}}^2=x_*\one$. The pole principle locates the destabilizing chiral force precisely.
+
+\begin{theorem}[Exact $O(1/\delta^2)$ Pole Cancellation for Traceless Anticommutator Modes]
+\label{thm:pole_cancel}
+Let $h=(h_1,\dots,h_4)$ have minimal Dirac kernel, $\ker D_K[h]=\mathbb{C}^4\otimes\one_N$ (as for every $\ker=1/4$ configuration), fix $\mu$, and perturb $a_\mu=\varepsilon a$ with $a\in\Herm(N)$, $\|a\|_F=1$, all other $a_\nu=0$, so that $\Vpert_A=\gamma^\mu\otimes(L(a)+R(a))$. Then:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item $P_Z\Vpert_AP_Z=\frac{2\Tr a}{N}\,\gamma^\mu\otimes\Pi_{\one}$, where $\Pi_{\one}$ is the orthogonal projector onto $\mathbb{C}\one_N\subset M_N(\mathbb{C})$, and $\|P_Z\Vpert_AP_Z\|_F^2=16(\Tr a)^2/N^2$.
+  \item The second variation of $S_{\mathrm{pure}}$ at $a=0$ is
+  \begin{equation}
+    \frac{\dd^2S_{\mathrm{pure}}}{\dd\varepsilon^2}\Big|_0=-\frac{8c_F(\Tr a)^2}{N^2\delta^2}+\frac{8(\Tr a)^2}{N^3}+R_\delta(a),
+    \label{eq:pole_a}
+  \end{equation}
+  where $R_\delta(a)$, the zero--nonzero and nonzero--nonzero blocks of~\eqref{eq:three_block}, stays bounded as $\delta\to 0$ at fixed $h$. For the unit scalar direction $a=\one_N/\sqrt N$ the pole is $-8c_F/(N\delta^2)$, which is $-2c_F/\delta^2$ at $N=4$.
+  \item For every traceless $a$, $\{a,\one_N\}=2a\perp\one_N$, hence $P_Z\Vpert_AP_Z=0$ identically: the chiral pole $-8c_F(\Tr a)^2/(N^2\delta^2)$ of~\eqref{eq:pole_a} cancels exactly and the curvature has a finite limit as $\delta\to 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+An orthonormal basis of $Z$ is $e_s\otimes\one_N/\sqrt N$ ($s=1,\dots,4$). With the Frobenius inner product,
+$\langle e_s\otimes\tfrac{\one}{\sqrt N},\Vpert_A\,e_t\otimes\tfrac{\one}{\sqrt N}\rangle=(\gamma^\mu)_{st}\,\frac{1}{N}\Tr\bigl(\{a,\one_N\}\bigr)=(\gamma^\mu)_{st}\,\frac{2\Tr a}{N}$,
+which gives~(a), with $\|P_Z\Vpert_AP_Z\|_F^2=\Tr(\gamma^\mu)^2\cdot 4(\Tr a)^2/N^2=16(\Tr a)^2/N^2$. Substituting into the first block of~\eqref{eq:three_block} gives the first two terms of~\eqref{eq:pole_a}. Because $h$ is fixed, the nonzero spectrum of $D_K[h]$ is bounded away from zero, so the remaining blocks are bounded as $\delta\to 0$. For $a=\one_N/\sqrt N$, $(\Tr a)^2=N$. Part~(c) is the case $\Tr a=0$, for which $\{a,\one_N\}=2a$ is Frobenius-orthogonal to $\one_N$.
+\end{proof}
+
+Ancillary Script~1 checks Theorem~\ref{thm:pole_cancel} on $S^2_4$ (radially re-optimized at each $\delta^2$; $r_*(\delta^2\to 0)=0.216503$), comparing Daleckii--Krein values with finite differences (scaled errors $\le 5.83\times10^{-8}$ on the axis-$1$ sweep and $\le 1.61\times10^{-7}$ including the axis-$4$ cross-check). For the scalar direction $\one_4/2$ the kernel block satisfies $\|P_Z\Vpert_AP_Z\|_F=2.0$ and the curvature diverges. For the traceless directions $U/2$ ($U=\mathrm{diag}(1,1,-1,-1)$), $J_1/\|J_1\|_F$ and $J_3/\|J_3\|_F$ we find $\|P_Z\Vpert_AP_Z\|_F\le 8.35\times10^{-15}$, and the curvature converges to finite, direction-dependent limits ($a_1$ breaks the $SO(3)$ symmetry of $S^2_4$):
+\begin{equation}
+  \begin{array}{c|r|rrr}
+  \delta^2 & \mathrm{scalar}\;\one_4/2 & \mathrm{traceless}\;U/2 & J_1/\|J_1\|_F & J_3/\|J_3\|_F \\
+  \hline
+  5\times10^{-2} & 13.994087 & -0.081717 & 1.796863 & -2.038153 \\
+  5\times10^{-3} & -68.693040 & -2.336965 & -0.139286 & -5.648273 \\
+  5\times10^{-4} & -967.558487 & -2.851383 & -0.642356 & -6.411355 \\
+  5\times10^{-5} & -9967.437867 & -2.908378 & -0.698716 & -6.495294 \\
+  5\times10^{-6} & -99967.425728 & -2.914138 & -0.704418 & -6.503771 \\
+  \hline
+  \to0 & -\infty & -2.914779 & -0.705053 & -6.504713
+  \end{array}
+  \label{eq:sweep}
+\end{equation}
+The scalar curvature times $\delta^2$ equals $-0.49983713$ at $\delta^2=5\times10^{-6}$, consistent with the pole $-2c_F/\delta^2=-0.5/\delta^2$, and an analogous cross-check along axis~$\mu=4$ at $\delta^2=0.005$ confirms $\|P_Z\Vpert_AP_Z\|_F=2.0$ (scalar) versus $\le 8.35\times10^{-15}$ numerically (exact theoretical zero) for the traceless directions. The traceless $U/2$ value at $5\times10^{-6}$ is within $6.41\times10^{-4}$ of the finite Daleckii--Krein limit $-2.914779$.
+
+\subsection{Umegaki relative-entropy stabilization on the steered modular submanifold}
+
+For a general eight-matrix perturbation $\Vpert=\sum_\mu\gamma^\mu\otimes\{a_\mu,\cdot\}+\sum_\mu\Gamma^\mu\otimes\ad_{h_\mu}$ on a minimal-kernel background ($\ker D_K=\mathbb{C}^4\otimes\one_N$), $\ad_{h_\mu}(\one_N)=0$ and $\Tr(\gamma^\mu\gamma^\nu)=4\delta^{\mu\nu}$ extend Theorem~\ref{thm:pole_cancel} directly to $\|P_Z\Vpert P_Z\|_F^2=\frac{16}{N^2}\sum_{\mu=1}^4(\Tr a_\mu)^2$, singling out the four traces $\Tr a_\mu$ as the sole carriers of the $O(1/\delta^2)$ force. The normalized steered modular submanifold removes those traces at first order. Let $\rho_0=\one_N/N$, $\rho'_\mu=e^{-H'_\mu}/Z_\mu$ with $Z_\mu=\Tr e^{-H'_\mu}$, and set
+\begin{equation}
+\begin{aligned}
+  a_\mu&=H'_\mu+(\ln Z_\mu-\ln N)\one_N,\\
+  \Srel(\rho'_\mu\|\rho_0)&=\Tr\rho'_\mu(\ln\rho'_\mu-\ln\rho_0)=\ln N-\ln Z_\mu-\Tr(\rho'_\mu H'_\mu),
+\end{aligned}
+  \label{eq:umegaki}
+\end{equation}
+which is Umegaki's quantum relative entropy~\cite{Umegaki1962}. Here $a_\mu=h'_\mu-h_0$ with $\Tr e^{-h'_\mu}=\Tr e^{-h_0}=1$ and $h_0=(\ln N)\one_N$. The regularized eight-matrix energy is
+\begin{equation}
+  E_{\mathrm{tot}}[H',h]=S_{\mathrm{pure}}\bigl[D_{\mathrm{mod}}[a(H'),h]\bigr]+\lent\sum_{\mu=1}^4\Srel(\rho'_\mu\|\rho_0),\qquad\lent\ge 0.
+  \label{eq:etot}
+\end{equation}
+$\Srel\ge 0$, with equality iff $H'_\mu\propto\one_N$ (i.e.\ $a_\mu=0$); it is invariant under $H'_\mu\mapsto H'_\mu+c\one_N$; and for traceless $H'_\mu$ an expansion of~\eqref{eq:umegaki} gives $\ln Z_\mu=\ln N+\Tr H'^2_\mu/(2N)+O(H'^3)$ and $\Tr\rho'_\mu H'_\mu=-\Tr H'^2_\mu/N+O(H'^3)$. Hence
+\begin{equation}
+  \Srel(\rho'_\mu\|\rho_0)=\frac{\Tr H'^2_\mu}{2N}+O(\|H'\|^3),\qquad a_\mu=H'_\mu+O(\|H'\|^2)\one_N,
+  \label{eq:srel_quad}
+\end{equation}
+so the relative-entropy Hessian at $H'=0$ is $\frac{1}{N}\one$ on the traceless subspace, and the scalar part of $a_\mu$ is second order. Exactly, with $\langle X\rangle_\mu:=\Tr(\rho'_\mu X)$ and $G_{a_\mu}:=\partial S_{\mathrm{pure}}/\partial a_\mu$ the Frobenius gradient of the pure action, the gradients used by Ancillary Script~1 are
+\begin{equation}
+\begin{aligned}
+  \nabla_{H'_\mu}\Srel&=\rho'_\mu\bigl(H'_\mu-\langle H'_\mu\rangle_\mu\one_N\bigr),\\
+  \nabla_{H'_\mu}E_{\mathrm{tot}}&=G_{a_\mu}-\Tr(G_{a_\mu})\,\rho'_\mu+\lent\,\nabla_{H'_\mu}\Srel,
+\end{aligned}
+  \label{eq:umegaki_grad}
+\end{equation}
+the second following from the chain rule $\dd a_\mu=\dd H'_\mu-\Tr(\rho'_\mu\,\dd H'_\mu)\one_N$.
+
+\begin{proposition}[Umegaki Relative-Entropy Stabilization of the Eight-Matrix System at $N=4$]
+\label{prop:umegaki}
+At $N=4$, $(\alpha,c_F,\delta^2)=(1.0,0.25,0.005)$ (Ancillary Script~1; analytic $128$-coordinate gradient verified against finite differences to $2.44\times10^{-9}$):
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Fixed flat-versus-$S^2_4$ crossing (a lower bound only).} With $U=\mathrm{diag}(1,1,-1,-1)$ ($U^2=\one_4$), the two-axis steered family $H'_{1,2}=\pm cU$ ($a_{1,2}=\pm cU+b(c)\one_4$, $b(c)=\ln\cosh c$) and $h_{1,2}=cU$, $H'_{3,4}=h_{3,4}=0$, satisfies $D_{\mathrm{mod}}^2=8(c^2+b(c)^2)\one_{64}$. Setting $8(c_*^2+b_*^2)=x_*=0.441279$ (the unique root of $V'_{\delta,4}(x_*)=0$) gives $c_*=0.233307$, $b_*=0.026973$, the global pure-action minimum $E_{\mathrm{flat}}=64V_{\delta,4}(x_*)=5.971460$, and $S_{\mathrm{flat}}=2(c_*\tanh c_*-b_*)=0.052986$, while $E(S^2_4)=8.345179$ with $\Srel=0$. The crossing
+  \begin{equation}
+    \lent^{\mathrm{cross}}=\frac{E(S^2_4)-E_{\mathrm{flat}}}{S_{\mathrm{flat}}}=44.799015
+    \label{eq:lcross}
+  \end{equation}
+  is a strict lower bound on any global stabilization threshold $\lent^{\mathrm{glob}}$, and is not itself a global threshold: along the flat family, for every $\lent>0$, $\dd E_{\mathrm{tot}}/\dd c|_{c_*}=\lent S'(c_*)>0$ with $S'(c_*)=2c_*\,\mathrm{sech}^2c_*=0.442110$. Moreover every scanned $\lent\le 1000$ admits a converged configuration with $E_{\mathrm{tot}}<E(S^2_4)$ (maximum gap $-0.007462$), so $\lent^{\mathrm{glob}}>1000$ if it exists.
+  \item \textbf{Local stability hierarchy at $S^2_4$.} $(H'=0,h=S^2_4)$ is stationary for $E_{\mathrm{tot}}$ ($\|g\|_\infty=2.81\times10^{-14}$), and the traceless Hessian is $H_{\mathrm{tot}}=H_{\mathrm{pure}}+\frac{\lent}{N}\one_{H'}$ (the relative-entropy Hessian matches $\one/N$ to $\le6.26\times10^{-12}$). Here $H_{\mathrm{pure}}$ is the Hessian of $S_{\mathrm{pure}}\circ a(H')$ in the $(H',h)$ coordinates; its $H'H'$ block differs from the bare $a$-block $H_{aa}$ by the second-order chain-rule term, because $\dd^2a_\mu[X,Y]=(\Tr(XY)/N)\one_N$ at $H'=0$ adds $(\Tr G_{a_\mu}/N)\,\one$ (about $-4.365\,\one$ on axis $4$). Local stability requires $\lent\ge\lambda_{\mathrm{loc}}$ with
+  \begin{equation}
+    \lambda^{U/2}=9.347861\;\le\;\lambda^{\mathrm{pure}\,a}=45.808159\;\le\;\lambda^{\mathrm{Schur}}=32292.48,
+    \label{eq:hierarchy}
+  \end{equation}
+  for, respectively, the single mode $U/2$ (curvature $-2.336965$), the whole traceless $a$ block (lowest eigenvalue $-11.452040$; the $H'$ block gives the same threshold $45.808159$), and the estimated coupled $(H',h)$ Schur complement $H_{H'H'}-H_{H'h}H_{hh}^+H_{hH'}$ of the pure Hessian (lowest eigenvalue $-8073.1194$, giving the estimated threshold $32292.48$). The Schur hypotheses are checked numerically: $H_{hh}\succeq0$ (minimum eigenvalue $3.48\times10^{-9}$), exactly $18$ numerical zero modes ($15$ from $\mathfrak{su}(4)$ and $3$ from $SO(4)/SO(3)$, $|\mathrm{ev}|\le10^{-5}$), and the range compatibility $H_{H'h}Q_{\ker H_{hh}}=0$, which holds up to the numerical residual $\|H_{H'h}Q_{\ker H_{hh}}\|_F=3.41\times10^{-7}$. The threshold is finite-difference-step stable (relative change $1.52\times10^{-7}$ between steps $10^{-5}$ and $5\times10^{-6}$) and bracketed by the minimum eigenvalues of the symmetry-projected physical Hessian (the full $H'$ block together with the range of $H_{hh}$; the unrestricted Hessian retains the $18$ symmetry zero modes): $-2.86\times10^{-4}$ at $0.99\,\lambda^{\mathrm{Schur}}$ and $+2.81\times10^{-4}$ at $1.01\,\lambda^{\mathrm{Schur}}$.
+  \item \textbf{Regimes.} The converged multi-start scan $\lent\in[0,1000]$ (Table~\ref{tab:umegaki}) passes through flat-spectrum collapse ($0$), a disconnected $\ker4/16$ configuration ($20$), the reducible two-sheet regime $\ker2/8$ ($50$--$200$), an irreducible four-axis crystal $\ker1/4$ ($260$), and a weakly deformed neighbourhood of $S^2_4$ ($400$--$1000$) with $E_{\mathrm{tot}}<E(S^2_4)$, $\|H'\|_F\to0.0108$, $g_4/g_1\to0.1441$ and $\mathrm{su2res}\to0.0897$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Parts~(1) and~(2) are proved analytically (with the numerical Schur inputs noted in~(2)); part~(3) summarizes the deterministic multi-start scan. (1) At $c_*$, $D_{\mathrm{mod}}^2=x_*\one$ is the global minimum of $S_{\mathrm{pure}}$, so $c\mapsto S_{\mathrm{pure}}(c)$ along the smooth flat family $a_{1,2}=\pm cU+b(c)\one$, $h_{1,2}=cU$ is stationary at $c_*$. Along the family $\Srel(c)=2(c\tanh c-\ln\cosh c)$ with $S'(c)=2c\,\mathrm{sech}^2c>0$. Hence, for every $\lent>0$, $\dd E_{\mathrm{tot}}/\dd c|_{c_*}=\lent S'(c_*)>0$, and $E_{\mathrm{tot}}(c_*-\eta)<E_{\mathrm{flat}}+\lent S_{\mathrm{flat}}$ for small $\eta>0$. At $\lent=\lent^{\mathrm{cross}}$ the right-hand side equals $E(S^2_4)$, so $S^2_4$ is not a global minimizer there. Because $E_{\mathrm{tot}}(x)-E(S^2_4)$ is nondecreasing in $\lent$ for each fixed $x$ ($\Srel\ge0$), the set of $\lent$ at which $S^2_4$ is a global minimizer is an up-set; continuity in $\lent$ then gives $\lent^{\mathrm{glob}}>\lent^{\mathrm{cross}}$ strictly. The same monotonicity applied to the scanned configurations gives $\lent^{\mathrm{glob}}>1000$. (2) By~\eqref{eq:srel_quad} the entropy contributes $\frac{\lent}{N}\one$ to the traceless $H'$ block and nothing to the $h$ block. For a single direction, positivity requires $\kappa+\lent/N\ge0$, i.e.\ $\lent\ge -N\kappa$. Write the pure Hessian as $\bigl(\begin{smallmatrix}A & B\\ B^T & C\end{smallmatrix}\bigr)$ with $A=H_{H'H'}$, $B=H_{H'h}$, $C=H_{hh}$. For $\bigl(\begin{smallmatrix}A+\frac{\lent}{N}\one & B\\ B^T & C\end{smallmatrix}\bigr)$ with $C\succeq0$ and $BQ_{\ker C}=0$, the generalized Schur-complement criterion states that positive semidefiniteness is equivalent to $A+\frac{\lent}{N}\one-BC^+B^T\succeq0$, i.e.\ $\lent\ge -N\lambda_{\min}(A-BC^+B^T)$. Subtracting the positive semidefinite $BC^+B^T$ and enlarging the subspace can only lower the minimum eigenvalue, which gives the ordering~\eqref{eq:hierarchy} (the pure-$a$ and $H'$-block thresholds coincide numerically, both $45.808159$). Since the hypotheses on $C$ and $B$ hold only to finite-difference accuracy, $32292.48$ is a numerical estimate of the Schur threshold.
+\end{proof}
+
+The large Schur threshold has a transparent origin. The smallest positive eigenvalue of $H_{hh}$ is $0.028323$, the marginal $l=2$ mode of $S^2_4$ found in Paper~XXII. The leading unit Schur mode $v$ induces the optimal $h$-response $-H_{hh}^+H_{hH'}v$ (with $H_{hH'}=H_{H'h}^T$), whose norm is $533.53$ times that of its $H'$ component, a soft coupled $(a,h)$ mode routed through the $l=2$ quadrupole. Consequently $S^2_4$ is not even a local minimizer of $E_{\mathrm{tot}}$ below the estimated Schur threshold $32292.48$, and the configurations labelled \emph{near $S^2_4$} in Table~\ref{tab:umegaki} are weakly deformed neighbours, not exact rank-three fuzzy spheres.
+
+\paragraph{Parameter window for local stabilization.}
+Fix $\alpha=1$ and $\delta^2=0.005$ and solve for the stationary radius at each $c_F$. Define $c_F^\star$ by $H_4(2;4)=0$ in~\eqref{eq:h4_6j} on this branch. Direct divided differences and the $6j$ formula give $c_F^\star\simeq0.277276803$ ($0.27728$ to five decimals). Script~1 estimates the Schur threshold using Richardson extrapolation of Hessians at steps $2\times10^{-4}$ and $10^{-4}$.
+\[
+\begin{array}{c|rrrrrr}
+c_F&0.20&0.24&0.25&0.26&0.27&0.276\\ \hline
+H_4(2;4)&0.07725&0.03844&0.02832&0.01806&0.00765&0.00135\\
+\lambda^{\mathrm{Schur}}&9247&22724&32292&52951&130421&759472
+\end{array}
+\]
+For a unit transverse quadrupole $q$, write $Cq=\eta q$ with $\eta=H_4(2;4)$. As $\eta\downarrow0$, the mixed norm $\|Bq\|$ remains nonzero (estimated at $16.04$ at the crossing). Testing the Schur complement on $Bq/\|Bq\|$ gives
+$\lambda^{\mathrm{Schur}}\ge N(\|Bq\|^2/\eta-\|A\|_{\mathrm{op}})$.
+Thus the required weight diverges from below. At the crossing range compatibility fails. On the negative side $c_F>c_F^\star$ ($\eta=-0.002881$ at $0.28$), the pure $h$ direction alone precludes a local minimum for any entropy weight. This conclusion applies wherever $\eta<0$.
+
+\begin{table}[t]
+\centering
+\caption{Umegaki relative-entropy scan at $N=4$ (Proposition~\ref{prop:umegaki}(3); Ancillary Script~1; $E(S^2_4)=8.345179$). Every winner is \texttt{ftol}-converged under L-BFGS-B ($\|g\|_\infty\le2.29\times10^{-6}$, overflow guard never activated, maximum $\alpha x=81.0$). Regime labels are resolved by connectivity of $h$ ($\ker\Delta_{\mathrm{mod}}/\ker D_K$); in the script they are \texttt{flat\_\allowbreak spectrum\_\allowbreak collapse} ($0$), \texttt{other\_\allowbreak connectivity\_\allowbreak ker\_\allowbreak 4\_\allowbreak 16} ($20$), \texttt{reducible\_\allowbreak two\_\allowbreak sheet\_\allowbreak ker\_\allowbreak 2\_\allowbreak 8} ($50$--$200$), \texttt{irreducible\_\allowbreak 4axis\_\allowbreak crystal\_\allowbreak ker\_\allowbreak 1\_\allowbreak 4} ($260$) and \texttt{near\_\allowbreak S2\_\allowbreak 4\_\allowbreak weakly\_\allowbreak deformed} ($400$--$1000$). $S_{\mathrm{rel}}$ is the total relative entropy in units of $10^{-3}$; $g_4/g_1$ is the Gram ratio $\lambda_4/\lambda_1$; su2res is the best-fit $\mathfrak{su}(2)$ commutator residual on the three leading principal axes ($0$ for an exact fuzzy sphere).}
+\label{tab:umegaki}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} r l c r r r r r r @{}}
+\toprule
+$\lambda_{\mathrm{ent}}$ & Regime & $\ker$ & $E_{\mathrm{tot}}$ & $E_{\mathrm{tot}}-E(S^2_4)$ & $S_{\mathrm{rel}}$ & $\|H'\|_F$ & $g_4/g_1$ & su2res \\
+\midrule
+$0$    & flat collapse      & $4/16$ & $5.971460$ & $-2.373719$ & $53.091$ & $0.6599$ & $0.0000$ & $1.0000$ \\
+$20$   & disconnected       & $4/16$ & $6.830215$ & $-1.514964$ & $33.664$ & $0.5231$ & $0.0000$ & $1.0000$ \\
+$50$   & two-sheet          & $2/8$  & $7.442238$ & $-0.902941$ & $7.765$  & $0.2495$ & $0.4753$ & $1.0000$ \\
+$80$   & two-sheet          & $2/8$  & $7.643822$ & $-0.701357$ & $5.836$  & $0.2164$ & $0.4701$ & $0.9998$ \\
+$120$  & two-sheet          & $2/8$  & $7.843239$ & $-0.501940$ & $4.269$  & $0.1850$ & $0.4653$ & $0.9999$ \\
+$200$  & two-sheet          & $2/8$  & $8.110521$ & $-0.234658$ & $2.626$  & $0.1450$ & $0.4595$ & $0.9999$ \\
+$260$  & four-axis crystal  & $1/4$  & $8.226495$ & $-0.118684$ & $1.206$  & $0.0981$ & $0.4919$ & $0.4047$ \\
+$400$  & near $S^2_4$       & $1/4$  & $8.301170$ & $-0.044009$ & $0.219$  & $0.0418$ & $0.3289$ & $0.2104$ \\
+$600$  & near $S^2_4$       & $1/4$  & $8.325086$ & $-0.020093$ & $0.064$  & $0.0227$ & $0.2287$ & $0.1444$ \\
+$1000$ & near $S^2_4$       & $1/4$  & $8.337717$ & $-0.007462$ & $0.015$  & $0.0108$ & $0.1441$ & $0.0897$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{Exact Fuzzy-Sphere Tachyon Mechanics, Spontaneous Kramers Symmetry, and Soft-Mode Anatomy}
+\label{sec:dk6j}
+
+\subsection{Exact Wigner-6j Daleckii-Krein formula for the transverse tachyon}
+
+Chu, Madore and Steinacker~\cite{Chu2001} used $6j$ symbols in a one-loop fuzzy-sphere two-point function. Here the recoupling weights enter the transverse Hessian of $\Tr g(D_K)$. Consider $S^2_N$ with $h_a=rJ_a$ ($a=1,2,3$) in the spin-$s=\frac{N-1}{2}$ irrep and $h_4=0$, and the transverse perturbation $\delta h_4=\varepsilon Y_{L,0}$. Here $Y_{L,0}$ is the real diagonal, Frobenius-normalized ($\Tr Y^2=1$) element of the adjoint multiplet $V_L\subset M_N(\mathbb{C})$, and $\Vpert_L=\Gamma^4\otimes\ad_{Y_{L,0}}$. Let $\chi_3=-i\Gamma^1\Gamma^2\Gamma^3$ and $S_a=\frac12\chi_3\Gamma^a$. Because $\chi_3^2=\one_4$, $[\chi_3,\Gamma^{1,2,3}]=0$ and $\Gamma^a\Gamma^b=i\epsilon_{abc}\chi_3\Gamma^c$ ($a\neq b$), $\chi_3$ splits $\mathbb{C}^4=W_+\oplus W_-$ into spin-$\frac12$ subspaces with $\Gamma^a|_{W_\pm}\cong\pm\sigma_a$, and $D_K[S^2_N]=2r\chi_3\,\mathbf{S}\cdot\mathbf{L}$ (with $L_a=\ad_{J_a}$). Coupling spin $\frac12$ to $V_l\subset M_N(\mathbb{C})$ ($l=0,\dots,N-1$) gives $2\mathbf{S}\cdot\mathbf{L}=j(j+1)-l(l+1)-\frac34$, so $D_K[S^2_N]$ has exact eigenvalues $\pm r\,d_{l,j}$ on $W_\pm\otimes(l,j)$, where $d_{l,l+1/2}=l$ and $d_{l,l-1/2}=-(l+1)$ (and $d_{0,1/2}=0$, giving the four zero modes).
+
+\begin{theorem}[Exact Wigner-$6j$ Daleckii--Krein Formula for the $S^2_N$ Transverse Tachyon]
+\label{thm:dk6j}
+For every $N\ge 2$, $r>0$ and $L\le N-1$, the transverse Hessian of $S_{\mathrm{pure}}$ at $S^2_N$ is block diagonal: it does not couple $h_4$ to $h_{1,2,3}$, and on the $h_4$ block it acts as the scalar $H_4(L;N)$ on each $(2L+1)$-plet $V_L$, with
+\begin{equation}
+\begin{aligned}
+  H_4(L;N)&=2\sum_{l,l'=0}^{N-1}A_{ll'}(N,L)\sum_{j\in J(l)}\sum_{j'\in J(l')}(2j+1)(2j'+1)
+  \begin{Bmatrix} l' & j' & \tfrac12\\ j & l & L\end{Bmatrix}^{\!2}\\
+  &\qquad\times g^{[1]}\bigl(r\,d_{l,j},\,-r\,d_{l',j'}\bigr),\\
+  A_{ll'}(N,L)&=\bigl[1-(-1)^{L+l+l'}\bigr]^2(2l+1)(2l'+1)\begin{Bmatrix} s & l' & s\\ l & s & L\end{Bmatrix}^{\!2},\qquad s=\tfrac{N-1}{2},
+\end{aligned}
+\label{eq:h4_6j}
+\end{equation}
+where $J(0)=\{\frac12\}$, $J(l)=\{l-\frac12,l+\frac12\}$ for $l\ge1$, $g(\lambda)=V_{\delta,N}(\lambda^2)$, and $g^{[1]}=(g')^{[1]}$ is the divided difference of~\eqref{eq:dk}. Since $g'$ is odd, explicitly
+\begin{equation}
+\begin{aligned}
+  g^{[1]}\bigl(r\,d,\,-r\,d'\bigr)&=\frac{g'(r\,d)+g'(r\,d')}{r\,(d+d')}&&(d+d'\neq0),\\
+  g^{[1]}\bigl(r\,d,\,-r\,d'\bigr)&=g''(r\,d)&&(d+d'=0),
+\end{aligned}
+  \label{eq:dd_explicit}
+\end{equation}
+with $d=d_{l,j}$, $d'=d_{l',j'}$. For fixed $L$ the double sum has $O(N)$ nonzero terms. Moreover:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \emph{Clifford--spin decoupling:} $[\Gamma^4,S_a]=0$ and $\{\Gamma^4,\chi_3\}=0$, so $\Vpert_L$ is a spin scalar that maps $W_\pm\to W_\mp$.
+  \item \emph{No pole:} $\Vpert_L$ annihilates $\ker D_K=\mathbb{C}^4\otimes\one_N$, so $|\Vpert_{\ker}|^2:=\|P_Z\Vpert_LP_Z\|_F^2=0$ and the zero--nonzero block vanishes; $H_4(L;N)$ has no $1/\delta^2$ pole.
+  \item \emph{Parity selection:} the orbital block $V_l\to V_{l'}$ of $\ad_{Y_{L,0}}$ is nonzero only if $(-1)^{L+l+l'+1}=+1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Decoupling.} The unitary $\chi_3$ commutes with $\Gamma^{1,2,3}$ and anticommutes with $\Gamma^4$, so $(\chi_3\otimes\one)D_K[h_1,h_2,h_3,h_4](\chi_3\otimes\one)=D_K[h_1,h_2,h_3,-h_4]$, and $S_{\mathrm{pure}}$ is even in $h_4$; all mixed $h_4$--$h_a$ second derivatives vanish at $h_4=0$. From $\Gamma^a\Gamma^b=i\epsilon_{abc}\chi_3\Gamma^c$ ($a\neq b$) we get $[S_a,S_b]=i\epsilon_{abc}S_c$ and $[S_a,\Gamma^b]=i\epsilon_{abc}\Gamma^c$, so $\mathcal{J}_a=S_a\otimes\one+\one\otimes\ad_{J_a}$ commutes with $D_K[S^2_N]$. Also $[\Gamma^4,S_a]=-\frac12\chi_3\{\Gamma^4,\Gamma^a\}=0$, proving~(a). Hence $\Vpert_{Y}$ transforms under $\mathcal{J}$ exactly as $Y$ does under the adjoint action. The $h_4$-block quadratic form is therefore $SU(2)$-invariant on $\Herm(N)\cong\bigoplus_{L=0}^{N-1}V_L$, which is multiplicity free, and Schur's lemma makes it the scalar $H_4(L;N)$ on $V_L$.
+
+\emph{No pole.} $\ad_Y(\one_N)=0$, so $\Vpert_L Z=0$. Since $\Vpert_L$ is Hermitian, both the zero--zero and zero--nonzero blocks of~\eqref{eq:three_block} vanish, proving~(b).
+
+\emph{Orbital and parity structure.} Let $\{T_{l,m}\}$ ($\Tr(T_{l,m}^\dagger T_{l',m'})=\delta_{ll'}\delta_{mm'}$, $T_{L,0}=Y_{L,0}$) be the polarization tensors in $\End(V_s)\cong\bigoplus_{l=0}^{N-1}V_l$. The Racah product expansion~\cite{Edmonds1957} gives $T_{L,M}T_{l,m}=\sum_{l'}(-1)^{2s+l'}\sqrt{(2L+1)(2l+1)}\{\begin{smallmatrix}L&l&l'\\s&s&s\end{smallmatrix}\}\langle L,M;l,m\mid l',M{+}m\rangle\,T_{l',M+m}$. Summing $\|P_{l'}L(T_{L,M})P_l\|_F^2$ over $M$ (all $2L+1$ components are equal by $SU(2)$ covariance) and using Clebsch--Gordan completeness $\sum_{M,m}|\langle L,M;l,m\mid l',m'\rangle|^2=1$ for each of the $2l'+1$ values of $m'$ gives $\|P_{l'}L(Y_{L,0})P_l\|_F^2=(2l+1)(2l'+1)\{\begin{smallmatrix}s&l'&s\\l&s&L\end{smallmatrix}\}^2$. Reversing the product order to $R(Y_{L,0})T_{l,m}=T_{l,m}T_{L,0}$ exchanges $(L,0)\leftrightarrow(l,m)$; by $6j$ column symmetry and Clebsch--Gordan exchange $\langle l,m;L,0\mid l',m\rangle=(-1)^{L+l-l'}\langle L,0;l,m\mid l',m\rangle=(-1)^{L+l+l'}\langle L,0;l,m\mid l',m\rangle$, we obtain $P_{l'}R(Y_{L,0})P_l=(-1)^{L+l+l'}P_{l'}L(Y_{L,0})P_l$. Therefore $\|P_{l'}\ad_{Y_{L,0}}P_l\|_F^2=A_{ll'}(N,L)$. The factor $[1-(-1)^{L+l+l'}]^2\in\{0,4\}$ implements~(c), and $\sum_{l,l'}A_{ll'}=\|\ad_Y\|_F^2=2N\Tr Y^2-2(\Tr Y)^2=2N(1-\delta_{L,0})$ confirms the normalization.
+
+\emph{Spin recoupling.} On $W_+\otimes V_l$ the $D_K$ eigenvectors are the coupled states $|(\frac12\,l)\,j\,m_j\rangle$. By~(a), $\Vpert_L$ acts on the orbital factor only, so the standard formula for a tensor operator acting on the second subsystem of a coupled pair~\cite{Edmonds1957} gives the weights $(2j+1)(2j'+1)\{\begin{smallmatrix}l'&j'&1/2\\j&l&L\end{smallmatrix}\}^2A_{ll'}$ for the block $(l,j)\to(l',j')$; these weights sum over $j,j'$ to $2A_{ll'}$. The image lies in $W_-$, where the eigenvalue is $-r\,d_{l',j'}$. Inserting into~\eqref{eq:dk} and counting both $W_+\to W_-$ and $W_-\to W_+$ (factor $2$) gives~\eqref{eq:h4_6j}. The $6j$ symbol vanishes unless $|l-l'|\le L$, leaving $O(NL)$ terms, i.e.\ $O(N)$ for fixed $L$.
+\end{proof}
+
+\paragraph{Numerical verification and finite-N scan.}
+Ancillary Script~2 evaluates the $6j$ symbols by the exact rational Racah formula and checks the following. The Clifford--spin identities hold with error $0.0$. The selection rules (with equality of observed and allowed $|l-l'|$ sets) hold for $N=4,\dots,7$: $|\Vpert_{\ker}|^2=0.0$ on the exact kernel, squared forbidden-block norms $\le 7.4\times10^{-29}$, and the $6j$ orbital weights match direct block norms to $\le 1.83\times10^{-14}$. Across all $N=3,\dots,50$, the $L=1$ rotation Goldstone mode ($h_a\to h_4$) vanishes to $|H_4(1;N)|\le 3.56\times10^{-14}$, testing kernel decoupling, normalization and radial stationarity simultaneously. The closed form~\eqref{eq:h4_6j} agrees with the full $4N^2\times4N^2$ Daleckii--Krein evaluation to a maximum absolute discrepancy $\le 2.14\times10^{-14}$ across $N\in\{3,4,5,6,7,10\}$ and $L\in\{2,3,4\}$ ($L\le N-1$), taken over total, bosonic and fermionic parts, and reproduces Preprint~2's numerical $l=2$ entries to $\le 8.52\times10^{-7}$ and its three-decimal $l=3,4$ entries to $\le 4.61\times10^{-4}$ (within the $5\times10^{-4}$ rounding bound). Double-precision evaluation of~\eqref{eq:h4_6j} for $N=3,\dots,50$ (Table~\ref{tab:dk6j}) gives the onsets $L=2\to N=5$, $L=3\to N=7$, $L=4\to N=9$, and each displayed multiplet ($L=2,3,4$) stays tachyonic from its onset through $N=50$. The marginal $N=4$, $L=2$ value $+0.0283$ arises from a $0.3\%$ cancellation ($B=+10.0066$ against $F=-9.9783$), so the onset $N=5$ is specific to $(\alpha,c_F,\delta^2)=(1.0,0.25,0.005)$; every other $L=2,3,4$ entry exceeds $0.81$ in magnitude. Evaluating all $2\le L\le N-1$ further shows higher-$L$ crossovers: $H_4(3;N)<H_4(2;N)$ from $N=14$, $H_4(4;N)<H_4(2;N)$ from $N=17$, and $H_4(4;N)<H_4(3;N)$ from $N=21$ (at $N=50$ the most negative channel is $L=6$ at $-62.0276$).
+
+For comparison, Script~2 holds $Nc_F$ fixed at $1.0$, $1.5$ and $12$ in turn, with $\alpha=1$ and $\delta^2=0.005$. Scanning from $N=L+1$ through $9$ gives first negative sizes $(5,7,9)$, $(4,7,9)$ and $(4,7,9)$, respectively, in order $L=2,3,4$. Only the quadrupole onset changes. At $N=4$ the crossing is $Nc_F=4c_F^\star\simeq1.1091$, and both tested products above it give onset at $N=4$.
+
+\begin{table}[t]
+\centering
+\caption{Transverse eigenvalues $H_4(L;N)$ of $S^2_N$ from numerical evaluation of the exact closed form~\eqref{eq:h4_6j} at the radius $r_*(N)$ ($\alpha=1.0$, $c_F=0.25$, $\delta^2=0.005$; Ancillary Script~2; selected rows of the full $N=3,\dots,50$ scan). Bold entries mark the tachyon onsets. At $N=50$, $L=2$ the bosonic and fermionic parts are $+28.8441$ and $-69.4144$.}
+\label{tab:dk6j}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{} r r c r r r @{}}
+\toprule
+$N$ & $r_*$ & $r_*N/\sqrt{\ln N}$ & $H_4(2;N)$ & $H_4(3;N)$ & $H_4(4;N)$ \\
+\midrule
+$3$  & $0.263597$ & $0.7545$ & $+2.7697$ & --- & --- \\
+$4$  & $0.215029$ & $0.7305$ & $+0.0283$ & $+6.6214$ & --- \\
+$5$  & $0.182752$ & $0.7203$ & $\mathbf{-2.1206}$ & $+3.5083$ & $+9.7762$ \\
+$6$  & $0.159572$ & $0.7153$ & $-3.9173$ & $+0.8155$ & $+6.7818$ \\
+$7$  & $0.142032$ & $0.7127$ & $-5.4837$ & $\mathbf{-1.5757}$ & $+4.0371$ \\
+$8$  & $0.128247$ & $0.7115$ & $-6.8891$ & $-3.7375$ & $+1.4785$ \\
+$9$  & $0.117099$ & $0.7110$ & $-8.1766$ & $-5.7185$ & $\mathbf{-0.9287}$ \\
+$10$ & $0.107879$ & $0.7109$ & $-9.3743$ & $-7.5533$ & $-3.2070$ \\
+$12$ & $0.093473$ & $0.7116$ & $-11.5726$ & $-10.8820$ & $-7.4398$ \\
+$16$ & $0.074301$ & $0.7140$ & $-15.4623$ & $-16.5989$ & $-14.9104$ \\
+$20$ & $0.062022$ & $0.7167$ & $-18.9493$ & $-21.5216$ & $-21.4360$ \\
+$30$ & $0.044436$ & $0.7228$ & $-26.7569$ & $-31.9672$ & $-35.2638$ \\
+$40$ & $0.034947$ & $0.7278$ & $-33.8638$ & $-40.9903$ & $-47.0547$ \\
+$50$ & $0.028951$ & $0.7319$ & $-40.5703$ & $-49.2339$ & $-57.6970$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Finite-N numerical facts versus asymptotic scaling.}
+The following are \emph{finite-$N$ numerical facts} from the scan ($N\le 50$). First, $r_*N/\sqrt{\ln N}\in[0.7109,0.7319]$ on $N=10,\dots,50$ ($0.7545$ at $N=3$), attaining a shallow minimum at $N=10$ and rising slowly thereafter. Second, $\kappa_N:=(r_*N)^2e^{(r_*N)^2}/N$, for which $(r_*N)^2=W(\kappa_NN)$ with $W$ the Lambert function, decreases monotonically from $0.3896$ ($N=3$) and $0.3726$ ($N=10$) to $0.3407$ ($N=50$) with no observed plateau on $N\le 50$. Third, for $L=2$ the fermionic part dominates the bosonic one ($|F|/B$ rising from $1.2039$ at $N=5$ through $1.7275$ at $N=10$ to $2.4065$ at $N=50$, $B=+28.8441$ versus $F=-69.4144$ at $N=50$; log-log slopes $0.550$, $0.702$ and $0.820$ over $N=25,\dots,50$; $F\,(r_*N)^2/N$ moving from $-2.5906$ at $N=10$ to $-2.9091$ at $N=50$), while higher-$L$ channels overtake $L=2$ from $N=14$ onward. The \emph{asymptotic heuristic}---whose premise that $\kappa_N$ tends to a positive constant is untested on $N\le 50$---is that $r_*N=O(\sqrt{\ln N})$ keeps the fermionic contribution dominant in $H_4(2;N)$ as $N\to\infty$. A rigorous all-$N$ sign proof from~\eqref{eq:h4_6j} remains open.
+
+\subsection{Spontaneous Kramers symmetry, spectral dimension climbing, and the N=6 soft mode}
+
+\begin{proposition}[Spontaneous Kramers Symmetry, Spectral-Dimension Climbing, and $N=6$ Soft-Mode Anatomy]
+\label{prop:kramers}
+At $(\alpha,c_F,\delta^2)=(1.0,0.25,0.005)$ (Ancillary Script~2; L-BFGS-B on the exact chiral-block objective from packed normal starts $x_0\sim0.25\,\mathcal{N}(0,1)$ with \texttt{default\_rng} seeds $11,15,210,213$ at $N=6,8,10,12$, \texttt{maxiter} $600,500,350,300$, \texttt{gtol} $10^{-10},10^{-10},10^{-9},10^{-9}$, \texttt{ftol} $10^{-15},10^{-15},10^{-13},10^{-13}$, followed by gradient-only Newton--CG polish to $\|g\|_\infty\le10^{-11}$ at $N=6,8$ and $\le10^{-10}$ at $N=10,12$; reference $S^2_N$ energies $15.571244,24.403679,34.613048,46.030194$, reproducing Preprint~2 Phase~III energies $15.363204047,23.634795353,32.976301542$ at $N=6,8,10$):
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Kramers crystals and spectral dimension.} At $N=6,8,10,12$ the optimized crystals are irreducible ($\ker=1/4$), four-axis, and lie strictly below $S^2_N$ (Table~\ref{tab:kramers}). On the centered principal Gram axes $a_1,\dots,a_4$ (traceless $h_\mu$ rotated to the eigenbasis of $G_{mn}=\Tr(h_mh_n)$, descending), each crystal admits an anti-unitary $K=U_K\circ\mathcal{C}$ with $U_K^T=-U_K$ and $K^2=-1$ such that $Ka_aK^{-1}=-a_a$ ($a=1,2,3$) and $Ka_4K^{-1}=+a_4$, i.e.\ sign pattern $(-1,-1,-1,+1)$. The post-polar conjugation residual is $\le2.47\times10^{-12}$, and the spectrum of $a_4$ pairs into Kramers doublets with splitting $\le9.16\times10^{-13}$. The $32$-pattern scan ($K^2=\pm1$, $2^4$ signs each) verifies to residual $<10^{-10}$ this $O(3)$-invariant $K^2=-1$ pattern at every tested $N$. Ordering the three equatorial axes as $(\text{degenerate Gram pair}\mid\text{singlet}\mid a_4)$, a rotation-invariant $K^2=+1$ anti-unitary partner with signs $(+1,+1\mid-1\mid+1)$ also coexists at $N=6$ (pair $(a_1,a_2)$ gap $1.9\times10^{-13}$, pattern $(+1,+1,-1,+1)$, residual $4.71\times10^{-13}$, unique), $N=8$ (pair $(a_2,a_3)$ gap $5.9\times10^{-13}$, pattern $(-1,+1,+1,+1)$, residual $5.09\times10^{-11}$) and $N=12$ (pair $(a_1,a_2)$ gap $1.0\times10^{-14}$, pattern $(+1,+1,-1,+1)$, residual $9.59\times10^{-12}$), while at $N=10$ ($a_1$ within relative gap $1.03\times10^{-6}$ of $(a_2,a_3)$) the $K^2=+1$ patterns are only approximately resolved (residuals $6.99\times10^{-9}$ to $1.15\times10^{-8}$); only the two $K^2=+1$ patterns at $N=8,12$ with unequal signs on the degenerate pair are basis dependent within that $2\mathrm{D}$ Gram subspace. $N=6$ is a Hessian-certified local minimum (\texttt{hessian\_\allowbreak certified\_\allowbreak local\_\allowbreak minimum}); $N=8,10,12$ are stationary candidates (\texttt{stationary\_\allowbreak candidate}, $\|g\|_\infty\le8.47\times10^{-12}$). The spectral-dimension peaks climb strictly: $d_s(D_K^2)=1.7439\to1.9423\to2.0759\to2.1697$ (exceeding $2$ from $N=10$) and $d_s(\Delta_{\mathrm{mod}})=2.0889\to2.2272\to2.3074\to2.3600$.
+  \item \textbf{$N=6$ soft-mode anatomy.} The $144\times144$ Frobenius Hessian of the $N=6$ crystal has $0$ negative eigenvalues, $45$ zero modes (largest $|\mathrm{ev}|$ $7.40\times10^{-9}$, matching the rank-$45$ symmetry orbit to projector difference $7.61\times10^{-8}$) and $99$ positive modes, the lowest six being $0.014718$, $4.335005$ ($\times2$), $4.727798$, $5.444514$ and $6.710015$. Mode $45$ (0-based Hessian index; $\lambda_{46}$ in 1-based labelling) has $\lambda_{45}=0.014718$ and is the following:
+  \begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+    \item \emph{transverse} (as for every mode orthogonal to the $\mathfrak{su}(6)$ gauge orbit): Lorenz-gauge residual $\|\sum_\mu i[h_\mu,\delta h_\mu]\|_F=1.63\times10^{-16}$;
+    \item \emph{non-breathing:} $|\Tr\,\delta R^2|=1.84\times10^{-12}$ with $\delta R^2=\sum_\mu\{h_\mu,\delta h_\mu\}$;
+    \item \emph{shape-changing:} $\|\delta G_{\mathrm{raw}}\|_F=0.0549$;
+    \item \emph{quartically stiffened:} numerically even energy profile with cubic coefficient $c_3=8.08\times10^{-11}$ and quartic coefficient $c_4=11.6172$ ($11.6172$ also on the restricted fit range $|t|\le0.05$).
+  \end{itemize}
+  Along each soft mode the energy profile is fitted as
+  \begin{equation}
+    V(q)=\tfrac12\lambda q^2+c_3q^3+c_4q^4+\cdots.
+    \label{eq:mode_profile}
+  \end{equation}
+  At $\beta=200$ the one-dimensional thermal expectation $2\beta\langle V\rangle$ of the even-quartic truncation $\frac12\lambda q^2+c_4q^4$ of mode $45$ is $0.5102$, a deficit of $0.4898$ relative to quadratic equipartition. A direct one-dimensional integral of the exact action along the mode (composite Simpson rule, $241$ points on $q\in[-0.30,0.30]$) gives $0.5165$. Summed over modes $45$--$50$ in the independent even-quartic approximation, the deficit is $0.5273$ at $\beta=200$ ($0.5648$ at $\beta=100$ and $0.5048$ at $\beta=400$); mode $49$ carries a cubic term $c_3=2.950$, and its two-sided cubic-plus-quartic value at $\beta=200$ is $0.9967$ versus $0.9931$ in the even-quartic model.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[t]
+\centering
+\caption{Spontaneous Kramers crystals (Proposition~\ref{prop:kramers}(a); Ancillary Script~2). Cert.: H $=$ Hessian-certified local minimum, S $=$ stationary candidate. $\|g\|_\infty$ in units of $10^{-12}$; $\rho_K$ $=$ post-polar conjugation residual of the signed $K^2=-1$ pattern $(-1,-1,-1,+1)$ in units of $10^{-12}$; $\Delta a_4$ $=$ maximal Kramers-doublet splitting of the centered principal axis $a_4$ in units of $10^{-13}$. Spectral dimension $d_s(\sigma)=2\sigma\Tr(Xe^{-\sigma X})/\Tr(e^{-\sigma X})$ (full trace, $\sigma\in[10^{-4},10^5]$, $1801$ log points); peaks are listed.}
+\label{tab:kramers}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{} r r c r r r r r r r r @{}}
+\toprule
+$N$ & Seed & Cert. & $E_{\mathrm{crystal}}$ & $E-E_{S^2_N}$ & $\lambda_4/\lambda_1$ & $\|g\|_\infty$ & $\rho_K$ & $\Delta a_4$ & $d_s(D_K^2)$ & $d_s(\Delta_{\mathrm{mod}})$ \\
+\midrule
+$6$  & $11$  & H & $15.363204$ & $-0.208040$ & $0.5431$ & $4.10$ & $0.38$ & $1.42$ & $1.7439$ & $2.0889$ \\
+$8$  & $15$  & S & $23.634795$ & $-0.768883$ & $0.7695$ & $8.47$ & $2.47$ & $9.15$ & $1.9423$ & $2.2272$ \\
+$10$ & $210$ & S & $32.976302$ & $-1.636746$ & $0.8959$ & $0.39$ & $0.22$ & $0.89$ & $2.0759$ & $2.3074$ \\
+$12$ & $213$ & S & $43.236975$ & $-2.793218$ & $0.9575$ & $1.16$ & $1.39$ & $6.13$ & $2.1697$ & $2.3600$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Why the Kramers pattern is $(-1,-1,-1,+1)$ and its $K^2=+1$ partner]
+For even $N$ the fuzzy sphere $S^2_N$ carries half-integer spin $j=\frac{N-1}{2}$. Its $SU(2)$ time reversal $K=e^{-i\pi J_2}\mathcal{C}$ ($\mathcal{C}$ complex conjugation in the $J_3$ basis) satisfies $K^2=e^{-2\pi iJ_2}=(-1)^{2j}=-1$ and $KJ_aK^{-1}=-J_a$. Under this $K$ the $L=2$ quadrupole $Y_{2,0}\propto3J_3^2-j(j+1)\one$ is $K$-even, $KY_{2,0}K^{-1}=+Y_{2,0}$. An $L=2$ dimensional inflation $(rJ_1,rJ_2,rJ_3,\varepsilon Y_{2,0})$, the onset channel of Theorem~\ref{thm:dk6j}, therefore preserves $K$ with signature $(-1,-1,-1,+1)$, and also preserves the axial $\pi$-rotation $e^{i\pi J_3}$, whose composition $K_+:=e^{i\pi J_3}K$ is anti-unitary with $K_+^2=e^{i\pi J_3}(Ke^{i\pi J_3}K^{-1})K^2=e^{2\pi iJ_3}K^2=(-1)(-1)=+1$ and signature $(+1,+1\mid-1\mid+1)$ on $(J_1,J_2\mid J_3\mid Y_{2,0})$ (accounted for by the rotation-invariant $K^2=+1$ partner at $N=6,8,12$). The action is invariant under every anti-unitary relabelling $h_\mu\mapsto s_\mu Kh_\mu K^{-1}$: complex conjugation maps $\Gamma^\mu\to\pm\Gamma^\mu$, and any sign flip of the $\Gamma^\mu$ is an inner automorphism of the irreducible Clifford algebra, so the spectrum of $D_K$ is unchanged. The $K$-fixed subspace is thus invariant under the gradient flow. By Kramers' theorem~\cite{Kramers1930}, $[K,a_4]=0$ with $K^2=-1$ locks the spectrum of $a_4$ into exact doublets. This explains the signatures verified to residual $<10^{-10}$ near $S^2_N$; that the crystals found from random seeds select them is a numerical observation, not a proof.
+\end{remark}
+
+\paragraph{Comparison with the Euclidean HMC deficits.}
+Paper~XXII~\cite{Ou2026XXII} (Proposition~4.2, Table~6) compares $2\beta\Delta E$ at $N=6$ with $Q_\beta=99-1+2b_\beta$, where $b_\beta$ is the thermal mean of $\beta V$ for the single soft mode. Its eigenvalue $0.014718$ and quartic coefficient $11.61727$ identify mode~$45$ here. Write $d_i=1-2\beta\langle V_i\rangle$ for each independent even-quartic deficit. To fit accuracy,
+\[
+ Q_\beta\simeq99-d_{45},\qquad
+ P_\beta=99-\sum_{i=45}^{50}d_i\simeq Q_\beta-\sum_{i=46}^{50}d_i .
+\]
+At $\beta=200$ the total $0.5273$ already includes $0.4898$ from mode~$45$. Only $0.0375$ is additional. Subtracting $0.5273$ from $Q_\beta$ would count the soft mode twice.
+
+The $180$-trajectory comparisons use the unrounded Paper~XXII measurements and Sokal-corrected Monte Carlo standard errors (MCSE). The last two columns give $(\mathrm{prediction}-\mathrm{measurement})/\mathrm{MCSE}$ for hot and cold starts in that order, without pooling chains.
+\[
+\begin{array}{c|cc|cc|cc}
+\beta & \mathrm{hot} & \mathrm{cold} & Q_\beta & P_\beta & z_Q & z_P\\ \hline
+100 &95.88\pm1.49&94.88\pm1.56&98.507&98.4352&1.77,\,2.32&1.72,\,2.27\\
+200 &96.55\pm1.60&96.90\pm2.45&98.510&98.4727&1.22,\,0.66&1.20,\,0.64\\
+400 &97.52\pm2.48&98.29\pm1.78&98.514&98.4952&0.40,\,0.13&0.39,\,0.11
+\end{array}
+\]
+The largest remaining discrepancy occurs for the cold start at $\beta=100$. Coupled anharmonicities, orbit-volume effects and finite-chain fluctuations remain untested explanations. The individual contributions of degenerate modes $46$ and $47$ depend on the basis.
+
+% ===========================================================================
+\section{Causal Freeze-Out, Connes Spectral Distance, and Operational Dirac Propagation Fronts}
+\label{sec:lightcone}
+
+We now use $D_K$ as a real-time Lorentzian generator, $i\partial_t\psi=D_K\psi$, so that $\psi(t)=e^{-itD_K}\psi(0)$ and Heisenberg observables evolve as $\pi(a)(t)=e^{itD_K}\pi(a)e^{-itD_K}$ with $\pi(a)=\one_4\otimes L(a)$. For orthogonal projections $P_0,P_1\in M_N(\mathbb{C})$ ($P_0P_1=0$) define the Heisenberg causal commutator and the Connes--Lipschitz seminorm
+\begin{equation}
+  C(t)=\bigl\|[\pi(P_0)(t),\pi(P_1)]\bigr\|,\qquad L_{D}(f)=\bigl\|[D,\pi(f)]\bigr\|,
+  \label{eq:ct}
+\end{equation}
+and the Connes spectral distance on finite spaces~\cite{Connes1994,IochumKrajewskiMartinetti2001} $d_D(\omega,\omega')=\sup\{|\omega(f)-\omega'(f)|:f=f^*,\ L_D(f)\le1\}$. Since $[R(h),L(f)]=0$, we have $[D_K,\pi(f)]=\sum_\mu\Gamma^\mu\otimes L([h_\mu,f])$, so $L_{D_K}(f)=\|\sum_\mu\Gamma^\mu\otimes[h_\mu,f]\|$. On $S^2_N$ we fix $h_a=rJ_a$ ($a=1,2,3$), $h_4=0$ with raw spin-$j$ generators ($j=\frac{N-1}{2}$, $\sum_a h_a^2=r^2j(j+1)\one_N$) and radius $r>0$, set to $r=1$ unless stated otherwise, so that $\mathrm{Spec}\,D_K\subset\mathbb{Z}$ and $\|D_K\|=N$. The Bloch--Perelomov coherent poles~\cite{Perelomov1972} are $\omega_0=\langle j|\cdot|j\rangle$ and $\omega_\pi=\langle -j|\cdot|-j\rangle$ in the $J_3$ basis.
+
+\paragraph{Operational meaning of propagation front.}
+In this section an \emph{operational propagation front} (or operational light-cone) is the threshold-crossing time observed numerically: the first time at which an arrival probability or Heisenberg commutator crosses a fixed threshold ($0.10$), as a function of the target angle. Theorem~\ref{thm:lightcone} proves a target-independent short-time Lipschitz bound, a separation-dependent ladder-nilpotency bound on $S^2_N$, and exact Connes-distance statements, whereas exact microcausality (vanishing commutators outside a cone) and a universal metric propagation velocity are not claimed.
+
+\begin{theorem}[Causal Freeze-Out, Short-Time Lipschitz and Ladder-Nilpotency Commutator Bounds, Fuzzy-Sphere Connes Distance Reduction, and Quadrupole Distance Invariance]
+\label{thm:lightcone}
+Let $D_K$ of~\eqref{eq:dirac_ops} act as the real-time generator, with $C(t)$, $L_D$ and $d_D$ as in~\eqref{eq:ct}. Then:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Commuting causal freeze-out.} Let $\{P_i\}$ be mutually commuting nonzero projections ($[P_i,P_j]=0$ for all $i,j$), for example the joint spectral projections of a commuting (Phase~I) configuration, with $[h_\mu,P_i]=0$ for all $\mu$ and $i$. Then $[D_K,\pi(P_i)]=0$, so $C_{ij}(t)\equiv\|\pi([P_i,P_j])\|=0$ for all $t$. (Commutation with the $h_\mu$ alone does not suffice: for $h_\mu=0$, $P_1=|0\rangle\langle0|$ and $P_2=|{+}\rangle\langle{+}|$ with $|{+}\rangle=(|0\rangle+|1\rangle)/\sqrt2$ do not commute.) If moreover $P_iP_j=0$ for $i\neq j$, the transition probability $P_{i\to j}(t)=\langle\psi(t)|\pi(P_j)|\psi(t)\rangle$ with $\psi(0)=s\otimes\mathrm{vec}(P_i)/\|P_i\|_F$ satisfies $P_{i\to j}(t)\equiv0$ for $i\neq j$.
+  \item \textbf{Short-time Lipschitz and $S^2_N$ ladder-nilpotency commutator bounds.} For orthogonal projections $P_0P_1=0$ and every Hermitian $D$,
+  \begin{equation}
+    C(t)=\max_k c_k\sqrt{1-c_k^2}\le\min\bigl(\tfrac12,\;|t|\,L_D(P_0)\bigr),
+    \label{eq:speed}
+  \end{equation}
+  where the $c_k$ are the cosines of the principal angles between $\mathrm{ran}\,\pi(P_0)(t)$ and $\mathrm{ran}\,\pi(P_1)$ (Halmos two-projection reduction~\cite{Halmos1969}). The constant $1$ in $|t|\,L_D(P_0)$ is optimal; unlike lattice Lieb--Robinson bounds~\cite{LiebRobinson1972}, $|t|\,L_D(P_0)$ is independent of $P_1$ and becomes vacuous for $|t|\ge1/(2L_D(P_0))$ (on $S^2_N$ at $r=1$, $L_{D_K}(|j\rangle\langle j|)=\sqrt{N-1}$, so $|t|\ge1/(2\sqrt{N-1})$). On $S^2_N$ at radius $r>0$, for $J_3$-eigenprojectors $P_m=|m\rangle\langle m|$ and $P_{m'}=|m'\rangle\langle m'|$ with $\Delta m:=|m-m'|\ge1$, one has $\pi(P_{m'})D_K^k\pi(P_m)=0$ for all $0\le k<2\Delta m-1$, $\|D_K\|=rN$, and the separation-dependent bound
+  \begin{equation}
+    C_{m,m'}(t)\le\bigl\|\pi(P_{m'})e^{itD_K}\pi(P_m)\bigr\|\le\frac{(rN|t|)^{2\Delta m-1}}{(2\Delta m-1)!}.
+    \label{eq:nilp_bound}
+  \end{equation}
+  In particular, for the antipodal pair ($\Delta m=N-1$, $r=1$), $C_\pi(t)\le\min\bigl(\frac12,(N|t|)^{2N-3}/(2N-3)!\bigr)$ and $C_\pi(t)=\frac{(N-1)!(N-2)!\sqrt{N-1}}{(2N-3)!}|t|^{2N-3}+O(|t|^{2N-2})$ as $t\to0$.
+  \item \textbf{Fuzzy-sphere Connes distance reduction.} On $S^2_N$ at radius $r>0$, $[D_K,\pi(f)]$ reduces $L_{D_K}(f)$ to $r\|\sum_{a=1}^3\sigma_a\otimes[J_a,f]\|$, the Lipschitz seminorm of the Grosse--Pre\v{s}najder / Grosse--Klim\v{c}\'ik--Pre\v{s}najder spinorial fuzzy-sphere Dirac operator~\mbox{\cite{GrossePresnajder1995,GrosseKlimcikPresnajder1997}} (eq.~(3.6) and Proposition~3.6 of~\cite{DAndreaLizziVarilly2013}), thereby recovering for $D_K$ the exact $J_3$-eigenstate Connes distance of D'Andrea, Lizzi and V\'arilly~\cite{DAndreaLizziVarilly2013} (Proposition~4.4 and Corollary~4.5, with $N_{\mathrm{DLV}}=N-1$): at $r=1$,
+  \begin{equation}
+    d_{D_K}(\omega_0,\omega_\pi)=\sum_{k=1}^{N-1}\frac{1}{\sqrt{k(N-k)}}\;\xrightarrow{\;N\to\infty\;}\;\pi,
+    \label{eq:connes_closed}
+  \end{equation}
+  and for general $r>0$ the distance is divided by $r$.
+  \item \textbf{Quadrupole distance invariance.} For $D_\varepsilon=D_K[J_1,J_2,J_3,\varepsilon Y]$ with $Y$ diagonal in the $J_3$ basis (in particular $Y=Y_{2,0}$), $d_{D_\varepsilon}(\omega_0,\omega_\pi)=d_{D_0}(\omega_0,\omega_\pi)$ for all $\varepsilon\in\mathbb{R}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $[D_K,\pi(P_i)]=\sum_\mu\Gamma^\mu\otimes L([h_\mu,P_i])=0$, so $\pi(P_i)(t)=\pi(P_i)$ and $C_{ij}(t)=\|\pi([P_i,P_j])\|=0$ by $[P_i,P_j]=0$. Since $\pi(P_j)$ also commutes with $D_K$, $P_{i\to j}(t)=P_{i\to j}(0)=\Tr(P_iP_jP_i)/\Tr P_i=0$ for $i\neq j$.
+
+(ii) Let $A(t)=\pi(P_0)(t)$ and $B=\pi(P_1)$. Since $P_0P_1=P_1P_0=0$, $[A(0),B]=0$ and $[A(t),B]=[A(t)-A(0),B-\frac12\one]$. Now $\|B-\frac12\one\|=\frac12$ for a projection, and $\|A(t)-A(0)\|\le\int_0^{|t|}\|e^{isD}[D,\pi(P_0)]e^{-isD}\|\,\dd s=|t|L_D(P_0)$, so $\|[X,Y]\|\le2\|X\|\|Y\|$ yields $C(t)\le|t|L_D(P_0)$. For two projections with isometric range bases $Y_1,Y_2$, the nonzero singular values of $[Y_1Y_1^\dagger,Y_2Y_2^\dagger]$ are $c_k\sqrt{1-c_k^2}$, each twice, with $c_k$ the singular values of $Y_2^\dagger Y_1$~\cite{Halmos1969}; hence $C(t)\le\min(\frac12,\max_k c_k)$. \emph{Optimality:} take $D=\sigma_x$ on $\mathbb{C}^2$, $P_0=|0\rangle\langle0|$, $P_1=|1\rangle\langle1|$; then $L_D(P_0)=1$ and $C(t)=|\sin t\cos t|=|t|+O(|t|^3)$. On $S^2_N$, $L_{D_K}(|j\rangle\langle j|)=\sqrt{N-1}$ follows from~\eqref{eq:lip_diag} with $f_m=\delta_{mj}$, and $\|D_K\|=r\max_{1\le l\le N-1}(l+1)=rN$ from Section~\ref{sec:dk6j}. For~\eqref{eq:nilp_bound}, set $\Gamma_\pm=\frac12(\Gamma^1\pm i\Gamma^2)$ and $J_\pm=J_1\pm iJ_2$; then $\Gamma_\pm^2=0$, $\{\Gamma_+,\Gamma_-\}=\one_4$, $\{\Gamma^3,\Gamma_\pm\}=0$, and
+\begin{equation*}
+  D_K=r\bigl(\Gamma_+\otimes L(J_-)-\Gamma_+\otimes R(J_-)+\Gamma_-\otimes L(J_+)-\Gamma_-\otimes R(J_+)+\Gamma^3\otimes\ad_{J_3}\bigr).
+\end{equation*}
+Because $\Gamma^3$ anticommutes with $\Gamma_\pm$ and $(\Gamma^3)^2=\one_4$, any product of factors from $\{\Gamma_+,\Gamma_-,\Gamma^3\}$ with two $\Gamma_+$ and no intervening $\Gamma_-$ (or vice versa) contains $\Gamma_+(\Gamma^3)^q\Gamma_+=(-1)^q(\Gamma^3)^q\Gamma_+^2=0$ and vanishes. Assume $m-m'=\Delta m\ge1$ (take adjoints if $m'-m\ge1$). Only $\Gamma_+\otimes L(J_-)$ lowers the left-$J_3$ weight $m_L$ by $1$ (the other four summands shift $m_L$ by $0$ or $+1$), so any nonzero word in $D_K^k$ mapping $m_L=m$ to $m'=m-\Delta m$ contains at least $\Delta m$ factors of $\Gamma_+\otimes L(J_-)$ separated by at least $\Delta m-1$ factors of $\Gamma_-$, forcing $k\ge2\Delta m-1$. Thus $F(t):=\pi(P_{m'})e^{itD_K}\pi(P_m)$ has $F^{(k)}(0)=0$ for $0\le k<K:=2\Delta m-1$, and Taylor's integral remainder gives $\|F(t)\|\le\int_0^{|t|}\frac{(|t|-s)^{K-1}}{(K-1)!}\|D_K\|^K\,\dd s=\frac{(rN|t|)^K}{K!}$. Since $\max_l c_l=\|U_{m'}^\dagger e^{itD_K}U_m\|=\|F(t)\|$, \eqref{eq:nilp_bound} follows. For $\Delta m=N-1$ ($r=1$) and $k=2N-3$, every factor is accounted for, leaving the unique nonzero word $(-1)^{N-2}\Gamma_+\otimes L(J_-)^{N-1}R(J_+)^{N-2}$, whose norm is $\|\Gamma_+\|\,\|P_\pi J_-^{N-1}P_0\|\,\|J_+^{N-2}\|=(N-1)!\,(N-2)!\,\sqrt{N-1}$.
+
+(iii) Restricted to $a\le3$, $\Gamma^a|_{W_\pm}\cong\pm\sigma_a$, so $L_{D_K}(f)=r\|\sum_{a=1}^3\sigma_a\otimes[J_a,f]\|$, matching the spinorial commutator seminorm of~\cite{GrossePresnajder1995,GrosseKlimcikPresnajder1997} and Proposition~3.6 of~\cite{DAndreaLizziVarilly2013}. Following~\cite{DAndreaLizziVarilly2013} (Proposition~4.4 and Corollary~4.5, included here for completeness), let $u_\phi=e^{i\phi J_3}$ and $R_\phi=e^{i\phi\sigma_3/2}$ ($r=1$); covariance $(R_\phi\otimes u_\phi)(\sum_a\sigma_a\otimes[J_a,f])(R_\phi\otimes u_\phi)^\dagger=\sum_a\sigma_a\otimes[J_a,u_\phi fu_\phi^\dagger]$ and convexity give $L_{D_K}(\bar f)\le L_{D_K}(f)$ for the $J_3$-diagonal $U(1)$ average $\bar f$, while $\omega_{0,\pi}(\bar f)=\omega_{0,\pi}(f)$. For diagonal $f=\sum_mf_m|m\rangle\langle m|$, $[J_3,f]=0$ and $[J_+,f]=\sum_m(f_m-f_{m+1})c_m|m{+}1\rangle\langle m|=:\mathcal{A}$ with $c_m=\sqrt{j(j+1)-m(m+1)}$, so $\sum_a\sigma_a\otimes[J_a,f]=\sigma_-\otimes\mathcal{A}-\sigma_+\otimes\mathcal{A}^\dagger$ has the weighted-shift norm
+\begin{equation}
+  L_{D_K}(f)=\max_{-j\le m\le j-1}c_m\,|f_m-f_{m+1}|.
+  \label{eq:lip_diag}
+\end{equation}
+Maximizing $f_j-f_{-j}=\sum_m(f_{m+1}-f_m)\le\sum_m1/c_m$ (attained at $f_{m+1}-f_m=1/c_m$) with $k=j-m$ and $c_m^2=k(N-k)$ yields~\eqref{eq:connes_closed}, and monotone Riemann-sum comparison of the convex function $(x(1-x))^{-1/2}$ on $(0,\frac12]$ gives the limit $\int_0^1\dd x/\sqrt{x(1-x)}=\pi$.
+
+(iv) Write $H_\varepsilon(f)=[D_\varepsilon,\pi(f)]=H_0(f)+\varepsilon\Gamma^4\otimes L([Y,f])$. \emph{Upper bound:} the unitary $\chi_3=-i\Gamma^1\Gamma^2\Gamma^3$ of Section~\ref{sec:dk6j} commutes with $\Gamma^{1,2,3}$ and anticommutes with $\Gamma^4$, so $(\chi_3\otimes\one)H_\varepsilon(f)(\chi_3\otimes\one)^\dagger=H_{-\varepsilon}(f)$ and $H_0(f)=\frac12\bigl(H_\varepsilon(f)+(\chi_3\otimes\one)H_\varepsilon(f)(\chi_3\otimes\one)^\dagger\bigr)$. The triangle inequality and unitary invariance give $L_0(f)\le L_\varepsilon(f)$ for every $f$, hence $d_\varepsilon\le d_0$ for all pairs of states. \emph{Lower bound:} the optimizer $f_*$ of~(iii) is diagonal, so $[Y,f_*]=0$ and $L_\varepsilon(f_*)=L_0(f_*)=1$, whence $d_\varepsilon\ge|\omega_0(f_*)-\omega_\pi(f_*)|=d_0$.
+\end{proof}
+
+\paragraph{Verification of Theorem~\ref{thm:lightcone}.}
+Ancillary Script~3 checks the following.
+\begin{itemize}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \emph{Freeze-out (i):} diagonal and unitarily rotated Phase~I configurations at $N=6,8$ (seeds $5101$, $5102$), at $t\in\{0.5,1,2.5,5,10\}$, give $\max C(t)=5.23\times10^{-14}$ (at the dense-\texttt{eigh} roundoff floor) and transition densities $\le1.18\times10^{-28}$.
+  \item \emph{Commutator bounds (ii):} \eqref{eq:speed} and~\eqref{eq:nilp_bound} hold at every sampled time, and the Halmos form agrees with brute-force commutator norms to $\le7.8\times10^{-16}$. For adjacent $J_3$ eigenprojectors on $S^2_6$ and $S^2_8$, $C(t)/(|t|L)\to1$ ($0.99999996$ and $0.99999995$ at $t=10^{-4}$, $L=\sqrt5,\sqrt7$; vacuity thresholds $1/(2L)=0.2236,0.1890$). Across all $\Delta m=1,\dots,N-1$ on $S^2_6$ and $S^2_8$, $\pi(P_{m'})D_K^k\pi(P_m)=0$ holds for $k<2\Delta m-1$, the exact antipodal leading norm $(N-1)!(N-2)!\sqrt{N-1}$ matches to relative error $\le5.65\times10^{-16}$ (non-vacuous up to $|t|=0.6400$ and $0.6717$), and the first resolved finite-$t$ two-point log-log secant slopes above the $10^{-10}$ floor are $8.89$ ($t\in[0.2,0.4]$ at $N=6$) and $12.44$ ($t\in[0.4,0.8]$ at $N=8$), approaching the proved $t\to0$ order $2N-3=9,13$.
+  \item \emph{Connes distance (iii):} self-concordant log-barrier primal-dual SDP solves~\cite{NesterovNemirovskii1994} in \texttt{fp64} (strictly feasible at $x=0$ by Slater's condition, compact feasible set with constraint Gram $\lambda_{\min}=8$, conservative primal rescaling and outward dual PSD/residual allowances; not interval arithmetic) give $d_D(0,\pi)=1.9348673$ at $N=6$ and $2.0996770$ at $N=8$, matching~\eqref{eq:connes_closed} to $\le5.62\times10^{-10}$ and $\le9.04\times10^{-10}$ inside each dual enclosure.
+  \item \emph{Invariance (iv):} verified at $\varepsilon\in\{0.1,0.2,0.3,0.4\}$ on $S^2_8$; the $\chi_3$ relations and $[Y,f_{\mathrm{diag}}]=0$ hold to machine precision, and the averaging identity holds to $\le4.6\times10^{-16}$.
+\end{itemize}
+
+\begin{lemma}[Exact $2\pi$ Revival and Chiral Time Reflection on $S^2_N$]
+\label{lem:revival}
+On $S^2_N$ at $r=1$, let $\psi(t)=e^{-itD_K}(s_0\otimes\mathrm{vec}(P_0))$ with $\gamma_5s_0=\pm s_0$, $\|s_0\|=1$, $\|P_0\|_F=1$, and $P(t;Q):=\langle\psi(t)|\pi(Q)|\psi(t)\rangle$ for any $Q\in\Herm(N)$. Then $P(t+2\pi;Q)=P(t;Q)=P(2\pi-t;Q)$ for all $t\in\mathbb{R}$.
+\end{lemma}
+
+\begin{proof}
+At $r=1$, $\mathrm{Spec}\,D_K\subset\mathbb{Z}$, so $e^{-2\pi iD_K}=\one$ and $P(t+2\pi;Q)=P(t;Q)$. Since $\{\gamma_5\otimes\one,D_K\}=0$ and $[\gamma_5\otimes\one,\pi(Q)]=0$, $(\gamma_5\otimes\one)\psi(t)=e^{+itD_K}(\gamma_5s_0\otimes\mathrm{vec}(P_0))=\pm\psi(-t)$, whence $P(-t;Q)=P(t;Q)$ and $P(2\pi-t;Q)=P(t;Q)$.
+\end{proof}
+
+\paragraph{Phase~III propagation recipes, rescaling, and oriented-frame convention.}
+To keep Script~3 self-contained without importing external checkpoints, its Phase~III propagation configurations at $N=6,8$ are generated directly by L-BFGS-B from packed $0.25\,\mathcal{N}(0,1)$ starts (distinct from Script~2's Newton--CG-polished crystals in Table~\ref{tab:kramers}): at $N=6$ (seed~$11$, \texttt{maxiter} $500$, \texttt{gtol} $10^{-10}$, \texttt{ftol} $10^{-15}$), giving $E=15.363204047$ and $\|g\|_\infty\le1.4\times10^{-7}$; at $N=8$ (seed~$15$, initial \texttt{maxiter} $180$, followed if L-BFGS-B did not report \texttt{success} with $\|g\|_\infty<10^{-6}$ by up to $3$ L-BFGS-B restarts with \texttt{maxiter} $400$, \texttt{gtol} $10^{-9}$, \texttt{ftol} $10^{-14}$ accepted only when $E\le E_{\mathrm{prev}}+10^{-12}$), reaching $E=23.634795347$ and $\|g\|_\infty\le3.0\times10^{-7}$ in $2$ restarts ($\ell_\infty$ shift $9.3\times10^{-6}$), both matching the Preprint~2 reference energies $15.363204047328015$ and $23.634795352609835$ to $<10^{-8}$. Each configuration is centered ($\tilde h_\mu=h_\mu-\frac{\Tr h_\mu}{N}\one_N$) and rotated to principal Gram axes $h_k^{\mathrm{pr}}=\sum_\mu O_{\mu k}\tilde h_\mu$, where $G_{\mu\nu}=\frac{1}{N}\Tr(\tilde h_\mu\tilde h_\nu)=O\,\mathrm{diag}(w_0,w_1,w_2,w_3)O^T$ ($w_0\ge w_1\ge w_2\ge w_3$) with each column of $O$ oriented so its component of largest $|O_{\mu k}|$ (first index on ties) is positive. Defining the $S^2_N$-equivalent effective radius
+\begin{equation}
+  r_{\mathrm{eff}}:=\sqrt{\frac{\Tr\sum_{\mu=0}^3(h_\mu^{\mathrm{pr}})^2}{N\,j(j+1)}},\qquad j=\frac{N-1}{2},
+  \label{eq:reff}
+\end{equation}
+we evolve $D_K[h^{\mathrm{pr}}/r_{\mathrm{eff}}]$ (raw time $=t/r_{\mathrm{eff}}$) on uniform grids: $t\in[0,6]$ with $241$ points ($\Delta t=0.025$) on $S^2_N$, and $t\in[0,4\pi]$ with $503$ points ($\Delta t\approx0.025$) for Phase~III densities and $252$ points ($\Delta t\approx0.05$) for Phase~III Heisenberg commutators. Directly on Script~3's unscaled principal axes, constructing the skew-symmetric unitary $U_K$ ($K=U_K\circ\mathcal{C}$, $\|U_K\bar U_K+\one\|_F\le1.21\times10^{-14}$) for signature $(-1,-1,-1,+1)$ gives conjugation residuals $4.55\times10^{-8}$ ($N=6$) and $3.19\times10^{-7}$ ($N=8$).
+
+\begin{numresult}[Operational Propagation Fronts, Antipodal Focusing, and Geometric Probes]
+\label{res:focusing}
+For the \texttt{fp64} evolution $\psi(t)=e^{-itD_K}(s_0\otimes\mathrm{vec}(P_0))$ with fixed spinor $s_0=e_0$ ($\gamma_5=+1$) and arrival probability $P(t;\theta)=\langle\psi(t)|\pi(P_\theta)|\psi(t)\rangle$ along a great circle in the plane $(m,n)$ of two centered principal Gram axes (Ancillary Script~3; Table~\ref{tab:lightcone}; 0-based axis and spinor indices), the target projectors are the rank-one projectors $P_\theta=|n_\theta\rangle\langle n_\theta|$~\cite{Perelomov1972}. Here $|n_\theta\rangle$ is the top eigenvector of $\cos\theta\,h_m+\sin\theta\,h_n$ for $0\le\theta<\pi$ and $|n_\pi\rangle$ is the bottom eigenvector of $h_m$ (orthogonal to $|n_0\rangle$). Every retained rank-one target is guarded by a top-eigenvalue gap $>10^{-3}$; on Phase~III planes $(m,3)$ containing axis~$3$ ($a_4$), $\theta=\pi/2$ yields $h_3$, whose top pair forms an exact Kramers doublet in the $K$-symmetric limit and a numerical Kramers doublet on Script~3's configurations (rescaled splittings $1.10\times10^{-7}$ at $N=6$ and $1.05\times10^{-6}$ at $N=8$, isolated from the third eigenvalue by $1.4214$ and $1.8754$), so rank-one selection is ill-defined there and $\theta=\pi/2$ is excluded from rank-one front sets (its canonical rank-two doublet observables are recorded in the JSON). Crossing times $t_{\mathrm{rise}}$ and $t_C$ are the first linearly interpolated crossings, on the sampled grid, of threshold $0.10$ by $P(t;\theta)$ and by the Heisenberg commutator $C(t;\theta)$, among well-gapped target angles with $t=0$ value $<0.05$ (\emph{resolved} angles). The coverage is: $S^2_6,S^2_8$, wavepacket $+$ commutator $+$ SDP Connes distance; $S^2_{12}$, wavepacket; Phase~III $N=6$, wavepacket $+$ commutator; Phase~III $N=8$, wavepacket. Then:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Fuzzy-sphere fronts.} Arrival is delayed and ordered by angle ($t_{\mathrm{rise}}$ and $t_C$ strictly increasing in $\theta$ among resolved target angles; SDP distance ordering agrees with $t_{\mathrm{rise}}$). The antipodal pole focuses with refined peaks $0.6288$, $0.6155$ and $0.6026$ at $t_{\mathrm{peak}}=3.7273$, $3.6470$ and $3.5527$ for $N=6,8,12$ (mirror peaks at $2\pi-t_{\mathrm{peak}}$; Lemma~\ref{lem:revival} residuals $\le3.34\times10^{-16}$ and $\le5.3\times10^{-15}$). On the sampled positive-time grid $\mathcal{G}$, the early antipodal commutator is strongly suppressed, $\max_{t\in\mathcal{G},\,0\le t\le0.8}C_\pi(t)=1.59\times10^{-3}\to5.08\times10^{-5}$ ($N=6\to8$), while the sampled maximum $C_{\max}$ reaches the Halmos cap $\frac12$ to four decimals ($0.499996$ at $N=6$).
+  \item \textbf{Phase~III crystals.} In $S^2_N$-equivalent units~\eqref{eq:reff} ($r_{\mathrm{eff}}=0.160984$ at $N=6$ and $0.129915$ at $N=8$), planes intersecting the degenerate $2\mathrm{D}$ Gram pair---$(0,1)$ at $N=6$ and $(1,2)$ at $N=8$---have basis-dependent target projectors, whereas the projectors on plane $(2,3)$ at $N=6$ and the axis-$0$ antipodal projector at $N=8$ are basis-independent. Because $D_K$ couples all four axes to fixed Clifford matrices and $s_0=e_0$ is not spin-isotropic, fixed-$e_0$ wavepacket curves are oriented-frame benchmarks (reversing $h_0\mapsto -h_0$ in the unused degenerate pair at $N=6$ leaves the $(2,3)$ projectors unchanged while shifting fixed-$e_0$ $t_{\mathrm{peak}}:8.3342\to2.7359$, $P_{\max}:0.6274\to0.6264$, $t_{\mathrm{rise}}:1.3810\to1.3193$), whereas both the Heisenberg commutator $C(t;\theta)$ and the unpolarized spin-averaged density $\frac14\sum_{s=0}^3P_{e_s}(t;\theta)$ on $(2,3)$ commute with $\mathrm{Pin}(4)$ spinor unitaries and are strictly $O(2)$-invariant across the degenerate pair (verified to $\le6.78\times10^{-15}$, giving spin-averaged grid peak $0.5729$ at $t=8.3108$ and monotone $t_{\mathrm{rise}}=1.0691,1.3141,1.3489$). In the oriented frame, $(2,3)$ at $N=6$ (Gram pattern $2{+}1{+}1$) focuses with $P_{\max}(\pi)=0.6274$, all three measured planes have $t_{\mathrm{rise}}$ strictly monotone among retained resolved rank-one angles, and $C_{\max}$ reaches $0.5000$. At $N=8$ (pattern $1{+}2{+}1$), $(0,1)$ and $(0,3)$ share the axis-$0$ antipode with $P_{\max}(\pi)=0.5350$, while intermediate-angle $t_{\mathrm{rise}}$ is not monotone for two distinct reasons: on the well-gapped plane $(0,1)$ (minimum gap $0.121$), the taller $\theta=\pi$ peak crosses the fixed threshold $0.10$ slightly before $5\pi/6$ ($1.5873<1.6348$), becoming strictly monotone ($1.0868,1.3633,1.6065$) under a $20\%$-of-peak relative threshold; on $(0,3)$, Kramers reflection $K:H(\theta)\mapsto H(\pi-\theta)$ (exact in the $K$-symmetric limit; unscaled numerical conjugation residual $3.19\times10^{-7}$, rescaled $2.46\times10^{-6}$) forces the $\theta=\pi/2$ doublet and maps simple mirrored eigenstates to orthogonal partners ($\langle v|Kv\rangle=0$) across $\pi/2$, while on $[0,\pi/6]$ the numerical configuration exhibits a narrow avoided crossing near $\theta=0.06455\;\mathrm{rad}$ (minimum rescaled top-two gap $2.49\times10^{-6}$, Weyl/Lipschitz $68$-leaf adaptive-subdivision lower bound $2.19\times10^{-7}>0$) that rotates the top eigenvector nearly orthogonally ($|\langle n_0|n_{\pi/6}\rangle|=1.16\times10^{-5}$).
+  \item \textbf{Geometric probes on $S^2_8$.} Radial rescaling $h\to(1+\varepsilon)h$, $\varepsilon\in\{-0.1,0.1,0.2\}$, is invariant in rescaled units: rescaled peak-time residuals $|(1+\varepsilon)t_{\mathrm{peak}}(\varepsilon)-t_{\mathrm{peak}}(0)|$ are $\le1.34\times10^{-15}$ and $|(1+\varepsilon)d_D(\varepsilon)-d_D(0)|\le1.81\times10^{-10}$. The quadrupole $h_4=\varepsilon Y_{2,0}$ ($\Tr Y_{2,0}^2/N=1$, $\varepsilon\le0.4$) advances the late peak, $t_{\mathrm{late}}:3.64695\to3.63603$, and lowers its height, $P_{\mathrm{late}}:0.6155\to0.5919$, while the primal-dual SDP enclosure width for $d_{D_\varepsilon}(0,\pi)$ is $\le2.42\times10^{-7}$ (primal shift $0.0$ in \texttt{fp64} because from $x=0$ both the diagonal objective and the log-barrier preserve the $U(1)$-invariant diagonal Gell-Mann subspace where $[Y_{2,0},f_{\mathrm{diag}}]=0$ and $H_\varepsilon(x)=H_0(x)$; exact invariance holds analytically by Theorem~\ref{thm:lightcone}(iv)).
+\end{enumerate}
+\end{numresult}
+
+\begin{table}[t]
+\centering
+\caption{Operational propagation-front benchmarks (Numerical Result~\ref{res:focusing}; Ancillary Script~3). Coverage: W $=$ wavepacket, HC $=$ Heisenberg causal commutator, C $=$ \texttt{fp64} primal-dual SDP Connes distance. $t_{\mathrm{peak}}$ is the late antipodal peak for $S^2_N$ and the rescaled peak time for Phase~III; $t_{\mathrm{rise}}(\pi)$ and $t_C(\pi)$ are first linearly interpolated crossings of threshold $0.10$ at $\theta=\pi$; $C_{\max}$ is the sampled antipodal maximum (four decimals); the tail column is $\max_{t\in\mathcal{G},\,0\le t\le0.8}C_\pi(t)$ over the sampled positive-time grid $\mathcal{G}$. Phase~III wavepacket columns ($P_{\max},t_{\mathrm{peak}},t_{\mathrm{rise}}$) are fixed-spinor ($s_0=e_0$) oriented-frame benchmarks on non-degenerate-axis plane $(2,3)$ at $N=6$ and axis-$0$ antipode on $(0,1)$ at $N=8$, while $t_C(\pi)$ and $C_{\max}$ on $(2,3)$ are $O(2)$-frame-invariant.}
+\label{tab:lightcone}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{} l l r r r r r r r @{}}
+\toprule
+Geometry & Coverage & $P_{\max}(\pi)$ & $t_{\mathrm{peak}}$ & $t_{\mathrm{rise}}(\pi)$ & $t_C(\pi)$ & $C_{\max}$ & Tail & $d_D(0,\pi)$ \\
+\midrule
+$S^2_6$ & W+HC+C & $0.6288$ & $3.7273$ & $1.9157$ & $1.3956$ & $0.5000$ & $1.59\times10^{-3}$ & $1.9348673$ \\
+$S^2_8$ & W+HC+C & $0.6155$ & $3.6470$ & $2.0896$ & $1.6384$ & $0.5000$ & $5.08\times10^{-5}$ & $2.0996770$ \\
+$S^2_{12}$ & W & $0.6026$ & $3.5527$ & $2.2904$ & --- & --- & --- & --- \\
+Phase~III, $N=6$ & W+HC & $0.6274$ & $8.3342$ & $1.3810$ & $0.8237$ & $0.5000$ & --- & --- \\
+Phase~III, $N=8$ & W & $0.5350$ & $3.7923$ & $1.5873$ & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three further remarks complete the propagation-front picture. First, the \texttt{fp64} primal-dual SDP distance profiles are strictly increasing with non-overlapping enclosures: $0.465343$, $0.912119$, $1.315642$, $1.643262$, $1.859212$, $1.934867$ for $\theta=\pi/6,\dots,\pi$ at $N=6$, and $0.484049$, $0.955652$, $1.393344$, $1.760854$, $2.010594$, $2.099677$ at $N=8$. The barrier solver uses an early-stop target $10^{-8}$, a reporting target $10^{-7}$, and a hard acceptance bound $10^{-5}$; all duality gaps are $\le2.42\times10^{-7}$ (three $N=8$ profile angles and several probe solves sit between $10^{-7}$ and $2.42\times10^{-7}$). Second, although $t_{\mathrm{rise}}(\pi)$ ($1.9157,2.0896,2.2904$ at $N=6,8,12$) lies numerically within $1\%$ of $d_{D_K}(\omega_0,\omega_\pi)$ ($1.9349,2.0997,2.2934$), $t_{\mathrm{rise}}$ depends explicitly on the chosen threshold $0.10$, and no parameter-free identity between threshold crossing time and Connes distance is claimed. Third, focusing depends on the initial spinor, split into two classes $\{e_0,e_1\}$ and $\{e_2,e_3\}$ by the horizontal spin generator $-i\Gamma^1\Gamma^2=\sigma_z\otimes\one_2$ (eigenvalues $+1,+1,-1,-1$; not by $\gamma_5=\mathrm{diag}(+1,-1,-1,+1)$): at $N=6$, $e_0,e_1$ attain refined peak $0.6288$ at $t=3.7273$ ($0.6288$ on the $\Delta t=0.025$ grid at $3.725$), whereas $e_2,e_3$ attain refined peak $0.8188$ at $t=\pi$ ($0.8186$ on the grid at $3.150$), and the spin-averaged state $\frac14\one_4\otimes P_0$ has grid maximum $0.6288$ at $t=3.725$; we report the $e_0$ convention throughout.
+
+The quadrupole probe makes the conceptual point of Theorem~\ref{thm:lightcone}(iv) concrete. A transverse $l=2$ deformation changes \emph{dynamical} focusing (arrival time and peak height), yet leaves the \emph{metric} Connes distance between the poles exactly unchanged. Wavepacket focusing therefore detects geometric data that the pole-to-pole spectral distance does not.
+
+% ===========================================================================
+\section{Synthesis Scorecard, Limitations, and Open Frontiers}
+\label{sec:conclusions}
+
+Table~\ref{tab:scorecard} separates what is proved, what is verified numerically at finite $N$, and what remains open.
+
+\begin{table}[tp]
+\centering
+\caption{Paper~XXIII (Part~III, Preprint~3) synthesis scorecard.}
+\label{tab:scorecard}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{4.3cm} @{}}
+\toprule
+Result & Reference & Proven / verified content & Scope boundary \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(1) Proved theorems}} \\
+No-Go~J (brane repulsion) & Thm.~\ref{thm:nogo_j}, Cor.~\ref{cor:nogo_j_general} & Exact 3-axis profile \& curvature $\frac{4k}{N_0}\sum V'$; general 4-axis pole $-\frac{kc_F}{N_0\delta^2}\|P_0(\Gamma^\mu\otimes\one)P_0\|_F^2\le-\frac{4kc_F}{N_0\delta^2}$; $-144.956383$, $-117.540404$, $-306.972987$ & All $h^{(0)}\in\Herm(N_0)^4$ at small $\delta$; all $\delta^2<kN_0c_F$ for radially stationary 3-axis stacks \\
+Pole cancellation & Thm.~\ref{thm:pole_cancel} & $P_Z\mathcal{V}_AP_Z=0$ for traceless $a$; $U/2$ limit $-2.914779$ vs.\ scalar $-99967.4$ at $5\times10^{-6}$ & Minimal-kernel backgrounds ($\ker D_K=4$) \\
+Wigner-$6j$ formula & Thm.~\ref{thm:dk6j} & Exact closed form, $O(N)$ terms for fixed $L$; $\le2.14\times10^{-14}$ vs.\ full $4N^2$; $L=1$ Goldstone $\le3.56\times10^{-14}$ & Formula for all $N$; signs from double-precision scan, $N\le50$ only \\
+Causal \& Connes bounds & Thm.~\ref{thm:lightcone}, Lem.~\ref{lem:revival} & Freeze-out; $C\le\min(\frac12,|t|L_D)$; $S^2_N$ bound $(rN|t|)^{2\Delta m-1}/(2\Delta m-1)!$; DLV reduction~\cite{DAndreaLizziVarilly2013}; quadrupole invariance; $2\pi$ revival & Universal bound vacuous for $|t|\ge1/(2L_D)$; $S^2_N$ poles; diagonal $h_4$; no microcausality claim \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(2) Verified finite-$N$ numerical results}} \\
+$N=12$ reversal & Prop.~\ref{prop:n12} & $E_{\mathrm{Kr}}-E_{6\oplus6}=+0.042299\to-0.345639$; intra-sheet $l=2$ stable & Tested branches only; not a phase-boundary proof \\
+Umegaki stabilization & Prop.~\ref{prop:umegaki} & Crossing lower bound $44.799015$; $9.3479\le45.8082\le32292.48$ (estimated Schur threshold); scan $\lambda_{\mathrm{ent}}\le1000$ & $N=4$; FD Hessians; $\lambda_{\mathrm{ent}}$ not derived \\
+Kramers \& soft mode & Prop.~\ref{prop:kramers} & $K^2=-1$ $(-,-,-,+)$ \& pair-invariant $K^2=+1$ $(+,+|-|+)$; $d_s$: $1.7439\to2.1697$; mode $45$: $c_4=11.6172$ & Symmetry residual $<10^{-10}$, Hessian tested at $N=6$; $8,10,12$ candidates; HMC gap open \\
+Propagation fronts & Num.\ Res.~\ref{res:focusing} & $P_{\max}=0.6288,0.6155,0.6026$; sampled tail $1.59\times10^{-3}\to5.08\times10^{-5}$ & Threshold-defined fronts; fixed-$e_0$ oriented-frame Phase~III densities; $\theta=\pi/2$ numerical Kramers doublet excluded on $b=3$ planes \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(3) Open frontiers}} \\
+Origin of $\lambda_{\mathrm{ent}}$ & Sec.~\ref{sec:pole_umegaki} & Only bounds and local thresholds & No modular derivation yet \\
+Coupled HMC & Sec.~\ref{sec:dk6j} & Pred.\ $98.44, 98.47, 98.50$ ($\beta{=}100,200,400$); H/C: $1.72/2.27,\,1.20/0.64,\,0.39/0.11\sigma$ & Eight-matrix HMC not run \\
+Odd $N$, continuum & Secs.~\ref{sec:dk6j}--\ref{sec:lightcone} & Even-$N$ Kramers only & No systematic odd-$N$ symmetry or stability analysis; $N\to\infty$ open \\
+Backreaction, area focusing & Sec.~\ref{sec:lightcone} & Fixed-$D_K$ operational light-cones & No dynamical metric response \\
+Coupling to $\mathcal{A}_F$ & Sec.~\ref{sec:nogo_j} & $\mathcal{A}_F$ as the motivated home of the gauge sector & Internal algebra not yet coupled \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scope and limitations.}
+(1) Corollary~\ref{cor:nogo_j_general} and Theorem~\ref{thm:pole_cancel} hold at a fixed background as $\delta\to0$ (while for radially stationary three-axis stacks Theorem~\ref{thm:nogo_j}(c) holds at every finite $\delta^2<kN_0c_F$). When backgrounds are re-optimized at each $\delta^2$ we verify convergence numerically, e.g.\ $r_*(\delta^2)\to0.216503$ on $S^2_4$, without a general proof. (2) Proposition~\ref{prop:n12} compares tested branches only; other reducible or irreducible $N=12$ families may exist. (3) The Umegaki weight $\lent$ is an external parameter: Proposition~\ref{prop:umegaki} establishes $\lent^{\mathrm{glob}}>1000$ and an estimated local Schur threshold $32292.48$ at $S^2_4$ (from finite-difference Hessians with Schur residual $3.41\times10^{-7}$), without a dynamical derivation of $\lent$. (4) The tachyon signs in Section~\ref{sec:dk6j} come from double-precision evaluation of~\eqref{eq:h4_6j} for $N\le50$, not interval arithmetic; $\kappa_N$ decreases monotonically on $N\le50$ with no observed plateau, and higher-$L$ channels cross below $L=2$ from $N=14$, so the large-$N$ heuristic is unproved. (5) Kramers symmetry is verified to residual $<10^{-10}$ only for even $N=6,8,10,12$ (with the pair-invariant $K^2=+1$ partner verified to the same tolerance at $N=6,8,12$ and only approximate at $N=10$), Hessian certification holds only at $N=6$, and odd-$N$ crystals have not been analysed systematically. (6) The real-time analysis uses fixed $D_K$ without backreaction; its propagation fronts are threshold-defined ($0.10$), exact microcausality and a universal velocity are not claimed, planes intersecting a degenerate $2\mathrm{D}$ Gram subspace have basis-dependent projectors, fixed-spinor ($s_0=e_0$) Phase~III wavepacket densities depend on the oriented Gram frame (whereas spin-averaged densities and Heisenberg commutators on non-degenerate planes are $O(2)$-invariant), and on Kramers-axis planes $\theta=\pi/2$ carries a numerical Kramers doublet (exact in the $K$-symmetric limit) where rank-one targets are excluded.
+
+\paragraph{Open frontiers.}
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Dynamical origin of $\lent$.} Derive the relative-entropy weight from modular data, e.g.\ from a matching condition of the spectral action~\cite{Ou2026XV}, and decide whether a value exceeding the local Schur threshold arises naturally.
+  \item \emph{Coupled eight-matrix HMC.} Extend the $180$-trajectory traceless Euclidean HMC of Paper~XXII to the full $(H',h)$ system with the Umegaki penalty, and test whether multi-mode anharmonic couplings account for the $O(1/\beta)$ low-$\beta$ equipartition shortfall ($2.56$--$3.55$ units [$1.72\sigma$ hot / $2.27\sigma$ cold] below the $\beta=100$ soft-multiplet prediction $98.44$, closing to $1.20\sigma/0.64\sigma$ against $98.47$ at $\beta=200$ and $0.39\sigma/0.11\sigma$ against $98.50$ at $\beta=400$).
+  \item \emph{Odd-$N$ crystals and the continuum limit.} For odd $N$ the fuzzy sphere has integer spin and $K^2=+1$; determine the replacement for Kramers locking, and track $d_s$ and $\lambda_4/\lambda_1$ as $N\to\infty$.
+  \item \emph{Gravitational backreaction and causal-diamond area focusing.} Promote the operational propagation fronts of Section~\ref{sec:lightcone} to dynamical $D_K$ and compare antipodal focusing with the causal-diamond area-deficit bounds of Part~I~\cite{Ou2026VII,Ou2026VIII}.
+  \item \emph{Coupling to the internal algebra.} Motivated by No-Go~J, couple the emergent four-axis crystal to a finite KO-$6$ algebra $\Acal_F$ carrying the non-Abelian gauge sector~\cite{ChamseddineConnesMarcolli2007}, and test whether the branch ordering of Proposition~\ref{prop:n12} survives.
+\end{enumerate}
+
+\paragraph{Ancillary reproducibility.}
+Three self-contained Python~3 verification scripts using only NumPy and SciPy accompany this manuscript. All runtime checks stay active under \texttt{-O}, and each script writes its JSON summary beside itself. Run each script with \texttt{python3 -O -B -W error} followed by its path; SHA-256 digests are in \texttt{anc/}:
+\begin{itemize}\raggedright
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \path{anc/verify_coincident_brane_nogo_and_umegaki_stabilization.py} verifies Theorems~\ref{thm:nogo_j} and~\ref{thm:pole_cancel}, Corollary~\ref{cor:nogo_j_general}, and Propositions~\ref{prop:n12} and~\ref{prop:umegaki}.
+  \item \path{anc/verify_daleckii_krein_s2_tachyon_and_soft_mode.py} verifies Theorem~\ref{thm:dk6j} and Proposition~\ref{prop:kramers}.
+  \item \path{anc/verify_emergent_dirac_lightcone_and_focusing.py} verifies Theorem~\ref{thm:lightcone}, Lemma~\ref{lem:revival}, and Numerical Result~\ref{res:focusing}.
+\end{itemize}
+
+\paragraph{Disclosure.}
+Generative AI disclosure. The author used language models from OpenAI (Generative Pre-trained Transformer), Anthropic (Claude) and Google (Gemini) to assist with mathematical derivations, symbolic and numerical verification scripting, literature cross-checking, manuscript preparation, translation and language editing. The ancillary material provides deterministic symbolic checks and numerical evaluations of the reported identities and benchmarks. The author assumes full responsibility for the entire content, accuracy and integrity of the manuscript. Generative AI tools are not listed as authors.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt plus 0.5pt minus 0.5pt}
+\small\raggedright
+\setlength{\itemsep}{2pt plus 0.5pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Anagnostopoulos2005} K.~N.~Anagnostopoulos, T.~Azuma, K.~Nagao, and J.~Nishimura, \emph{Impact of supersymmetry on the nonperturbative dynamics of fuzzy spheres}, JHEP \textbf{09} (2005) 046, \href{https://doi.org/10.1088/1126-6708/2005/09/046}{doi:10.1088/1126-6708/2005/09/046}, \href{https://arxiv.org/abs/hep-th/0506062}{arXiv:hep-th/0506062}.
+\bibitem{Azuma2004} T.~Azuma, S.~Bal, K.~Nagao, and J.~Nishimura, \emph{Nonperturbative studies of fuzzy spheres in a matrix model with the Chern-Simons term}, JHEP \textbf{05} (2004) 005, \href{https://doi.org/10.1088/1126-6708/2004/05/005}{doi:10.1088/1126-6708/2004/05/005}, \href{https://arxiv.org/abs/hep-th/0401038}{arXiv:hep-th/0401038}.
+\bibitem{Barrett2015} J.~W.~Barrett, \emph{Matrix geometries and fuzzy spaces as finite spectral triples}, J.\ Math.\ Phys.\ \textbf{56} (2015) 082301, \href{https://arxiv.org/abs/1502.05383}{arXiv:1502.05383}.
+\bibitem{Bhatia1997} R.~Bhatia, \emph{Matrix Analysis}, Graduate Texts in Mathematics \textbf{169}, Springer, New York (1997).
+\bibitem{ChamseddineConnes1997} A.~H.~Chamseddine and A.~Connes, \emph{The spectral action principle}, Commun.\ Math.\ Phys.\ \textbf{186} (1997) 731--750, \href{https://arxiv.org/abs/hep-th/9606001}{hep-th/9606001}.
+\bibitem{ChamseddineConnesMarcolli2007} A.~H.~Chamseddine, A.~Connes and M.~Marcolli, \emph{Gravity and the standard model with neutrino mixing}, Adv.\ Theor.\ Math.\ Phys.\ \textbf{11} (2007) 991--1089, \href{https://arxiv.org/abs/hep-th/0610241}{hep-th/0610241}.
+\bibitem{Chu2001} C.-S.~Chu, J.~Madore, and H.~Steinacker, \emph{Scaling limits of the fuzzy sphere at one loop}, JHEP \textbf{08} (2001) 038, \href{https://doi.org/10.1088/1126-6708/2001/08/038}{doi:10.1088/1126-6708/2001/08/038}, \href{https://arxiv.org/abs/hep-th/0106205}{arXiv:hep-th/0106205}.
+\bibitem{Connes1994} A.~Connes, \emph{Noncommutative Geometry}, Academic Press, San Diego (1994).
+\bibitem{Connes1996} A.~Connes, \emph{Gravity coupled with matter and the foundation of non-commutative geometry}, Commun.\ Math.\ Phys.\ \textbf{182} (1996) 155--176, \href{https://arxiv.org/abs/hep-th/9603053}{hep-th/9603053}.
+\bibitem{DaleckiiKrein1965} Ju.~L.~Daleckii and S.~G.~Krein, \emph{Integration and differentiation of functions of Hermitian operators and applications to the theory of perturbations}, Amer.\ Math.\ Soc.\ Transl.\ (2) \textbf{47} (1965) 1--30.
+\bibitem{DAndreaLizziVarilly2013} F.~D'Andrea, F.~Lizzi and J.~C.~V\'arilly, \emph{Metric properties of the fuzzy sphere}, Lett.\ Math.\ Phys.\ \textbf{103} (2013) 183--205, \href{https://arxiv.org/abs/1209.0108}{arXiv:1209.0108}.
+\bibitem{Duane1987} S.~Duane, A.~D.~Kennedy, B.~J.~Pendleton, and D.~Roweth, \emph{Hybrid Monte Carlo}, Phys.\ Lett.\ B \textbf{195} (1987) 216--222.
+\bibitem{Edmonds1957} A.~R.~Edmonds, \emph{Angular Momentum in Quantum Mechanics}, Princeton University Press, Princeton (1957).
+\bibitem{GrossePresnajder1995} H.~Grosse and P.~Pre\v{s}najder, \emph{The Dirac operator on the fuzzy sphere}, Lett.\ Math.\ Phys.\ \textbf{33} (1995) 171--181.
+\bibitem{GrosseKlimcikPresnajder1996} H.~Grosse, C.~Klim\v{c}\'ik and P.~Pre\v{s}najder, \emph{Towards finite quantum field theory in non-commutative geometry}, Int.\ J.\ Theor.\ Phys.\ \textbf{35} (1996) 231--244, \href{https://arxiv.org/abs/hep-th/9505175}{hep-th/9505175}.
+\bibitem{GrosseKlimcikPresnajder1997} H.~Grosse, C.~Klim\v{c}\'ik and P.~Pre\v{s}najder, \emph{Field theory on a supersymmetric lattice}, Commun.\ Math.\ Phys.\ \textbf{185} (1997) 155--175, \href{https://arxiv.org/abs/hep-th/9507074}{hep-th/9507074}.
+\bibitem{GuralnikRamgoolam2001} Z.~Guralnik and S.~Ramgoolam, \emph{On the polarization of unstable D0-branes into non-commutative odd spheres}, JHEP \textbf{02} (2001) 032, \href{https://arxiv.org/abs/hep-th/0101001}{hep-th/0101001}.
+\bibitem{Halmos1969} P.~R.~Halmos, \emph{Two subspaces}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{144} (1969) 381--389.
+\bibitem{Imai2003} T.~Imai, Y.~Kitazawa, Y.~Takayama, and D.~Tomino, \emph{Quantum corrections on fuzzy sphere}, Nucl.\ Phys.\ B \textbf{665} (2003) 520--544, \href{https://doi.org/10.1016/S0550-3213(03)00491-7}{doi:10.1016/S0550-3213(03)00491-7}, \href{https://arxiv.org/abs/hep-th/0303120}{arXiv:hep-th/0303120}.
+\bibitem{IochumKrajewskiMartinetti2001} B.~Iochum, T.~Krajewski and P.~Martinetti, \emph{Distances in finite spaces from noncommutative geometry}, J.\ Geom.\ Phys.\ \textbf{37} (2001) 100--125, \href{https://arxiv.org/abs/hep-th/9912217}{hep-th/9912217}.
+\bibitem{Kramers1930} H.~A.~Kramers, \emph{Th\'eorie g\'en\'erale de la rotation paramagn\'etique dans les cristaux}, Proc.\ Kon.\ Akad.\ Wetensch.\ Amsterdam \textbf{33} (1930) 959--972.
+\bibitem{LiebRobinson1972} E.~H.~Lieb and D.~W.~Robinson, \emph{The finite group velocity of quantum spin systems}, Commun.\ Math.\ Phys.\ \textbf{28} (1972) 251--257.
+\bibitem{Madore1992} J.~Madore, \emph{The fuzzy sphere}, Class.\ Quant.\ Grav.\ \textbf{9} (1992) 69--87.
+\bibitem{Myers1999} R.~C.~Myers, \emph{Dielectric-branes}, JHEP \textbf{12} (1999) 022, \href{https://arxiv.org/abs/hep-th/9910053}{hep-th/9910053}.
+\bibitem{NesterovNemirovskii1994} Yu.~Nesterov and A.~Nemirovskii, \emph{Interior-Point Polynomial Algorithms in Convex Programming}, SIAM, Philadelphia (1994).
+\bibitem{Perelomov1972} A.~M.~Perelomov, \emph{Coherent states for arbitrary Lie group}, Commun.\ Math.\ Phys.\ \textbf{26} (1972) 222--236.
+\bibitem{Steinacker2010} H.~C.~Steinacker, \emph{Emergent geometry and gravity from matrix models: an introduction}, Class.\ Quant.\ Grav.\ \textbf{27} (2010) 133001, \href{https://arxiv.org/abs/1003.4134}{arXiv:1003.4134}.
+\bibitem{Steinacker2024} H.~C.~Steinacker, \emph{Quantum Geometry, Matrix Theory, and Gravity}, Cambridge University Press, Cambridge (2024).
+\bibitem{Umegaki1962} H.~Umegaki, \emph{Conditional expectation in an operator algebra. IV. Entropy and information}, Kodai Math.\ Sem.\ Rep.\ \textbf{14} (1962) 59--85.
+\bibitem{vanSuijlekom2011} W.~D.~van Suijlekom, \emph{Perturbations and operator trace functions}, J.\ Funct.\ Anal.\ \textbf{260} (2011) 2483--2496, \href{https://doi.org/10.1016/j.jfa.2010.12.012}{doi:10.1016/j.jfa.2010.12.012}, \href{https://arxiv.org/abs/1012.3306}{arXiv:1012.3306}.
+\bibitem{Witten1996} E.~Witten, \emph{Bound states of strings and p-branes}, Nucl.\ Phys.\ B \textbf{460} (1996) 335--350, \href{https://arxiv.org/abs/hep-th/9510135}{hep-th/9510135}.
+\bibitem{Ou2026VII} \AuthorName, \emph{Matter-Coupled Causal-Diamond Area-Deficit Squares, Non-Abelian Characteristic Ward Identities, and Species-Scale Survival Bounds}, Part~I, Paper~VII in this series, preprint (2026).
+\bibitem{Ou2026VIII} \AuthorName, \emph{Unified Fuzzy-Horizon Spectral Geometry, Exact Nonlinear Einstein-Frame Focusing, and Nonlocal Resummed Spectral-Action Gravity Bounds}, Part~I, Paper~VIII in this series, preprint (2026).
+\bibitem{Ou2026XV} \AuthorName, \emph{Ghost-Free Entire Spectral Action, Two-Stage Pati--Salam Stability, and the 4D Matrix-Geometry Phase Diagram}, Part~II, Paper~XV in this series, Zenodo archive \href{https://doi.org/10.5281/zenodo.25442972}{doi:10.5281/zenodo.25442972} (2026).
+\bibitem{Ou2026XVII} \AuthorName, \emph{An Entire-Function Spectral Action for Ghost-Free Quantum Gravity and Pati--Salam Unification}, Part~II, Paper~XVII in this series, Zenodo archive \href{https://doi.org/10.5281/zenodo.25442972}{doi:10.5281/zenodo.25442972} (2026).
+\bibitem{Ou2026XXI} \AuthorName, \emph{Modular-Register Realization of Barrett Spectral Geometry: Single-Factor Rigidity, Bott-Periodic Dimension Constraints, the Entropic Ghost Obstruction, and Chiral Spherical Condensation}, Part~III, Preprint~1 (Paper~XXI) in this series, preprint (2026).
+\bibitem{Ou2026XXII} \AuthorName, \emph{Chiral Zero Modes, Fuzzy-Sphere Instabilities, and Finite-Chain Euclidean HMC in Modular Matrix Geometries}, Part~III, Preprint~2 (Paper~XXII) in this series, preprint (2026).
+\bibitem{Ou2026XXIV} \AuthorName, \emph{Spectator vs.\ Bimodule Internal Fluctuations, Exact $O(2)$ Crystal Reduction, Parameter-Dependent Higgs $\Xi$, and Matter Backreaction in Modular Matrix Geometries}, Part~III, Preprint~4 (Paper~XXIV) in this series, preprint (2026).
+
+\end{thebibliography}
+\end{document}
